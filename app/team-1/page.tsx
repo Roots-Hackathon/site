@@ -5,6 +5,8 @@
 import "./_components/about.css";
 import AboutHero from "./_components/AboutHero";
 import AboutStory from "./_components/AboutStory";
+import AboutPartners from "./_components/AboutPartners";
+import AboutPhotographers from "./_components/AboutPhotographers";
 import MemberCard from "./_components/MemberCard";
 import { members } from "./_components/members";
 
@@ -27,6 +29,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <AboutPhotographers />
+      <AboutPartners />
 
       <section className="t1-band">
         <div className="t1-wrap">
