@@ -207,7 +207,7 @@ async function adminRoute(request, env, url, path, admin) {
     return csvResponse((rows.results || []).map(parseLead));
   }
 
-  if (path.startsWith("/api/admin/content/") || path === "/api/admin/upload" || path === "/api/admin/file") {
+  if (path.startsWith("/api/admin/content/") || path === "/api/admin/upload" || path === "/api/admin/file" || path === "/api/admin/pages") {
     const res = await contentRoute(request, env, url, path, admin, json);
     if (res) return res;
   }
@@ -363,7 +363,7 @@ function asset(body, type, env = {}) {
     headers: {
       "Content-Type": type,
       "Content-Security-Policy":
-        `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:${site}; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
+        `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:${site}; frame-src ${site.trim() || "'none'"}; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
       ...SECURITY_HEADERS,
       ...noStore(),
     },

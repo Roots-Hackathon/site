@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>ניהול האתר | קבוצת שורשים</title>
-<link rel="stylesheet" href="/admin/app.css?v=2">
-<script src="/admin/app.js?v=2" defer></script>
-<script src="/admin/content.js?v=2" defer></script>
+<link rel="stylesheet" href="/admin/app.css?v=3">
+<script src="/admin/app.js?v=3" defer></script>
+<script src="/admin/content.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -27,6 +27,7 @@
   <a href="#members" data-view="members">חברי העמותה</a>
   <a href="#gallery" data-view="gallery">גלריה</a>
   <a href="#site" data-view="site">פרטי העמותה</a>
+  <a href="#pages" data-view="pages">עמודים</a>
 </nav>
 
 <main class="wrap" id="main" tabindex="-1">
@@ -140,6 +141,44 @@
     </div>
     <p class="status-line" data-msg="site" role="status" aria-live="polite"></p>
   </form>
+</section>
+
+<!-- עמודים: עריכת טקסטים על העמוד עצמו -->
+<section class="view" id="view-pages" data-view="pages" hidden>
+  <div id="pg-list-wrap">
+    <div class="view-head"><h1 class="title">עמודים</h1></div>
+    <p class="lead">עריכת הטקסטים ישירות על העמוד. רק עמודים שחוברו לעריכה מופיעים כאן.</p>
+    <ul class="items" id="pg-list"></ul>
+  </div>
+
+  <div class="pe" id="pe" hidden>
+    <div class="pe-bar" role="toolbar" aria-label="כלי עריכה">
+      <button type="button" class="btn btn-ghost" id="pe-back">חזרה לעמודים</button>
+      <h1 class="pe-title" id="pe-title"></h1>
+      <div class="pe-group" role="group" aria-label="גודל תצוגה">
+        <button type="button" class="seg" data-device="desktop" aria-pressed="true">מחשב</button>
+        <button type="button" class="seg" data-device="tablet" aria-pressed="false">טאבלט</button>
+        <button type="button" class="seg" data-device="mobile" aria-pressed="false">טלפון</button>
+      </div>
+      <div class="pe-group">
+        <button type="button" class="seg" id="pe-undo" disabled>ביטול פעולה</button>
+        <button type="button" class="seg" id="pe-redo" disabled>חזרה על פעולה</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="pe-discard" disabled>ביטול השינויים</button>
+      <button type="button" class="btn btn-accent" id="pe-save" disabled>שמירה ופרסום באתר</button>
+    </div>
+    <p class="status-line" id="pe-msg" role="status" aria-live="polite"></p>
+    <div class="pe-body">
+      <div class="pe-stage" id="pe-stage">
+        <iframe id="pe-frame" title="תצוגת העמוד לעריכה" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <aside class="pe-side" aria-labelledby="pe-side-title">
+        <h2 id="pe-side-title">הטקסטים בעמוד</h2>
+        <p class="hint">לוחצים על טקסט בעמוד ומקלידים, או עורכים כאן.</p>
+        <div id="pe-fields"></div>
+      </aside>
+    </div>
+  </div>
 </section>
 </main>
 

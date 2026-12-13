@@ -1,9 +1,10 @@
 // פיתוח מקומי: מעתיק את קבצי התוכן מהריפו לטבלת files ב-D1 המקומי.
 // הרצה: npm run db:seed
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 
-const files = ["content/people.json", "content/gallery.json", "content/site.json"];
+const pages = readdirSync(new URL("../../content/pages/", import.meta.url)).filter((f) => f.endsWith(".json"));
+const files = ["content/people.json", "content/gallery.json", "content/site.json", ...pages.map((f) => `content/pages/${f}`)];
 const q = (s) => "'" + s.replace(/'/g, "''") + "'";
 const lines = ["DELETE FROM files;"];
 for (const f of files) {

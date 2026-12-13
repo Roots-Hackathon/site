@@ -8,6 +8,18 @@ const FILES = {
   site: { path: "content/site.json", label: "פרטי העמותה" },
 };
 
+// עמודים שהטקסטים שלהם נערכים בפאנל, ישירות על העמוד. מוסיפים כאן עמוד אחרי שחיברו אותו באתר
+// (content/pages/<slug>.json + app/_shared/editable.ts). preview: כתובת באתר שמציגה את העמוד.
+const PAGES = {
+  "404": { label: "עמוד 404 (עמוד לא נמצא)", preview: "/__preview-404" },
+};
+function fileFor(name) {
+  if (FILES[name]) return FILES[name];
+  const m = name.match(/^pages\/([a-z0-9-]+)$/);
+  if (m && PAGES[m[1]]) return { path: `content/pages/${m[1]}.json`, label: `טקסטים ב${PAGES[m[1]].label}` };
+  return null;
+}
+
 const SITE_FIELDS = [
   "name", "tagline", "about_short", "phone", "email", "address",
   "whatsapp_group", "whatsapp_chat", "instagram", "facebook", "youtube", "linkedin",
@@ -27,11 +39,23 @@ export async function contentRoute(request, env, url, path, admin, json) {
   const m = request.method;
   const store = getStore(env);
 
+  // רשימת העמודים לעריכה
+  if (path === "/api/admin/pages" && m === "GET") {
+    const site = (env.SITE_URL || "").replace(/\/$/, "");
+    return json(
+      { site, pages: Object.entries(PAGES).map(([slug, p]) => ({ slug, label: p.label, preview: p.preview })) },
+      200,
+      { "Cache-Control": "no-store" },
+    );
+  }
+
   // קריאה
-  const read = path.match(/^\/api\/admin\/content\/(people|gallery|site)$/);
+  const found = path.match(/^\/api\/admin\/content\/(people|gallery|site|pages\/[a-z0-9-]+)$/);
+  if (found && !fileFor(found[1])) return json({ ok: false, error: "not_found" }, 404);
+  const read = found;
   if (read && m === "GET") {
     try {
-      const { text, sha } = await store.getText(FILES[read[1]].path);
+      const { text, sha } = await store.getText(fileFor(read[1]).path);
       return json({ data: JSON.parse(text), sha, store: store.kind }, 200, { "Cache-Control": "no-store" });
     } catch (e) {
       if (e instanceof NotFoundError) return json({ ok: false, error: "not_found" }, 404);
@@ -47,7 +71,7 @@ export async function contentRoute(request, env, url, path, admin, json) {
 
     let current;
     try {
-      current = await store.getText(FILES[name].path);
+      current = await store.getText(fileFor(name).path);
     } catch (e) {
       if (!(e instanceof NotFoundError)) throw e;
     }
@@ -58,9 +82,9 @@ export async function contentRoute(request, env, url, path, admin, json) {
     if (result.errors.length) return json({ ok: false, error: "invalid", errors: result.errors }, 422);
 
     try {
-      const { sha } = await store.put(FILES[name].path, textToB64(JSON.stringify(result.data, null, 2) + "\n"), {
+      const { sha } = await store.put(fileFor(name).path, textToB64(JSON.stringify(result.data, null, 2) + "\n"), {
         sha: current?.sha,
-        message: `ניהול האתר: עדכון ${FILES[name].label} (${admin.email})`,
+        message: `ניהול האתר: עדכון ${fileFor(name).label} (${admin.email})`,
         author: admin.email,
       });
       return json({ ok: true, sha, data: result.data });
@@ -141,6 +165,22 @@ function validate(name, data, prev) {
     }
     return out;
   };
+
+  // טקסטים של עמוד: משנים רק text של שדות שכבר קיימים בקובץ. השם (label) והמגבלה (max) נקבעים בקוד.
+  if (name.startsWith("pages/")) {
+    const fields = data?.fields;
+    if (!fields || typeof fields !== "object") return { errors: ["חסרים שדות"], data: null };
+    const out = { ...prev, fields: {} };
+    for (const [key, f] of Object.entries(prev.fields || {})) {
+      const max = Number.isInteger(f?.max) ? f.max : 600;
+      const sent = fields[key]?.text;
+      const text = typeof sent === "string" ? sent.replace(/\s+/g, " ").trim() : f.text;
+      if (!text) errors.push(`${f.label}: חובה`);
+      if (text.length > max) errors.push(`${f.label}: עד ${max} תווים`);
+      out.fields[key] = { ...f, text: text.slice(0, max) };
+    }
+    return { errors, data: out };
+  }
 
   if (name === "people") {
     const list = Array.isArray(data.people) ? data.people : null;

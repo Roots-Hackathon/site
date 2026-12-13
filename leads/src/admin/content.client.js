@@ -20,14 +20,16 @@
   const say = (node, text, err = false) => { if (!node) return; node.textContent = text; node.classList.toggle("err", err); };
 
   /* ---------- מעבר בין אזורים ---------- */
-  const VIEWS = ["leads", "members", "gallery", "site"];
+  const VIEWS = ["leads", "members", "gallery", "site", "pages"];
   function route() {
-    const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "leads";
+    const hash = location.hash.slice(1);
+    const v = hash.startsWith("pages/") ? "pages" : VIEWS.includes(hash) ? hash : "leads";
     $$(".view").forEach((s) => (s.hidden = s.dataset.view !== v));
     $$(".tabs a").forEach((a) => (a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     if (v === "members") load("people");
     if (v === "gallery") load("gallery");
     if (v === "site") load("site");
+    if (v === "pages") pagesRoute(hash);
   }
   window.addEventListener("hashchange", () => { route(); $("#main").focus(); });
 
@@ -330,12 +332,193 @@
     save("site");
   });
 
+  /* ---------- עמודים: עריכה על העמוד עצמו ---------- */
+  // העמוד האמיתי נטען במסגרת עם ?edit. רכיב באתר (app/_shared/EditBridge.tsx) מסמן את הטקסטים לעריכה
+  // ומדווח על כל שינוי. כאן שומרים, מבטלים ומחזירים פעולות. אותם טקסטים נערכים גם ברשימה בצד.
+  const P = "shorashim-edit:";
+  const frame = $("#pe-frame");
+  let pagesInfo = null;
+  let pe = null; // { name, page, ready, hist, fut, lastKey, lastAt }
+  let helloTimer = null;
+  const siteOrigin = () => { try { return new URL(pagesInfo.site).origin; } catch { return ""; } };
+
+  async function pagesRoute(hash) {
+    if (!pagesInfo) {
+      try { pagesInfo = await api("/api/admin/pages"); }
+      catch (e) { if (e.message !== "auth") say($("#pe-msg"), "לא הצלחנו לטעון את רשימת העמודים.", true); return; }
+    }
+    const slug = hash.startsWith("pages/") ? hash.slice(6) : "";
+    const page = pagesInfo.pages.find((p) => p.slug === slug);
+    if (page) openPage(page);
+    else showPageList();
+  }
+
+  function showPageList() {
+    $("#pe").hidden = true;
+    $("#pg-list-wrap").hidden = false;
+    $("#pg-list").replaceChildren(...pagesInfo.pages.map((p) => {
+      const dirty = files["pages/" + p.slug]?.dirty;
+      return el("li", { class: "item" },
+        el("div", { class: "item-body" },
+          el("div", { class: "item-title", text: p.label }),
+          dirty && el("div", { class: "item-warn", text: "יש שינויים שלא נשמרו" })),
+        el("a", { class: "btn", href: "#pages/" + p.slug, text: "עריכה", "aria-label": `עריכה: ${p.label}` }));
+    }));
+    if (!pagesInfo.site) say($("#pe-msg"), "כתובת האתר (SITE_URL) לא מוגדרת, ולכן אי אפשר להציג את העמודים.", true);
+  }
+
+  async function openPage(page) {
+    const name = "pages/" + page.slug;
+    if (pe?.name !== name) {
+      pe = { name, page, ready: false, hist: [], fut: [], lastKey: null, lastAt: 0 };
+      $("#pe-fields").replaceChildren();
+      $("#pe-fields").dataset.for = "";
+    }
+    $("#pg-list-wrap").hidden = true;
+    $("#pe").hidden = false;
+    $("#pe-title").textContent = page.label;
+    $("#pe-msg").dataset.msg = name;
+    await load(name);
+    const src = pagesInfo.site + page.preview + "?edit=1";
+    if (frame.getAttribute("src") !== src) {
+      pe.ready = false;
+      say($("#pe-msg"), "טוען את העמוד...");
+      frame.src = src;
+    }
+  }
+
+  // לחיצת יד עם העמוד: שולחים "שלום" עד שהוא עונה (בפיתוח העמוד לפעמים נבנה כמה שניות)
+  frame.addEventListener("load", () => {
+    if (!pe || !frame.getAttribute("src")) return;
+    pe.ready = false;
+    clearInterval(helloTimer);
+    let tries = 0;
+    helloTimer = setInterval(() => {
+      if (!pe || pe.ready) return clearInterval(helloTimer);
+      if (++tries > 50) {
+        clearInterval(helloTimer);
+        return say($("#pe-msg"), "העמוד לא נפתח במצב עריכה. אפשר לערוך את הטקסטים ברשימה בצד.", true);
+      }
+      frame.contentWindow?.postMessage({ type: P + "hello" }, siteOrigin());
+    }, 300);
+  });
+
+  window.addEventListener("message", (ev) => {
+    if (!pe || ev.source !== frame.contentWindow || ev.origin !== siteOrigin()) return;
+    const d = ev.data;
+    if (!d || typeof d.type !== "string" || !d.type.startsWith(P)) return;
+    if (d.type === P + "ready") {
+      pe.ready = true;
+      clearInterval(helloTimer);
+      say($("#pe-msg"), "לוחצים על טקסט בעמוד ומקלידים. השינויים נשמרים רק בלחיצה על \"שמירה ופרסום באתר\".");
+      pushToFrame();
+    }
+    const key = typeof d.key === "string" && d.key.startsWith(pe.page.slug + ":") ? d.key.slice(pe.page.slug.length + 1) : null;
+    if (d.type === P + "change" && key && typeof d.value === "string") setText(key, d.value);
+    if (d.type === P + "select" && key) highlight(key);
+  });
+
+  function pushToFrame() {
+    const f = files[pe?.name];
+    if (!pe?.ready || !f) return;
+    const texts = {};
+    for (const [k, v] of Object.entries(f.data.fields)) texts[`${pe.page.slug}:${k}`] = v.text;
+    frame.contentWindow?.postMessage({ type: P + "apply", texts }, siteOrigin());
+  }
+
+  function setText(key, value) {
+    const f = files[pe.name];
+    if (!f?.data.fields?.[key] || f.data.fields[key].text === value) return;
+    const now = Date.now();
+    // הקלדה רצופה באותו שדה = פעולה אחת לביטול
+    if (pe.lastKey !== key || now - pe.lastAt > 1500) {
+      pe.hist.push(JSON.stringify(f.data));
+      if (pe.hist.length > 100) pe.hist.shift();
+      pe.fut = [];
+    }
+    pe.lastKey = key;
+    pe.lastAt = now;
+    f.data.fields[key].text = value;
+    changed(pe.name);
+  }
+
+  function restore(snapshot) {
+    files[pe.name].data = JSON.parse(snapshot);
+    pe.lastKey = null;
+    changed(pe.name);
+  }
+  $("#pe-undo").addEventListener("click", () => {
+    if (!pe?.hist.length) return;
+    pe.fut.push(JSON.stringify(files[pe.name].data));
+    restore(pe.hist.pop());
+  });
+  $("#pe-redo").addEventListener("click", () => {
+    if (!pe?.fut.length) return;
+    pe.hist.push(JSON.stringify(files[pe.name].data));
+    restore(pe.fut.pop());
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!pe || $("#pe").hidden || !(e.ctrlKey || e.metaKey) || e.target.closest?.("input, textarea")) return;
+    if (e.key.toLowerCase() === "z") { e.preventDefault(); $(e.shiftKey ? "#pe-redo" : "#pe-undo").click(); }
+    if (e.key.toLowerCase() === "y") { e.preventDefault(); $("#pe-redo").click(); }
+  });
+  $("#pe-discard").addEventListener("click", () => {
+    const f = files[pe?.name];
+    if (!f || !confirm("לבטל את כל השינויים שלא נשמרו בעמוד הזה?")) return;
+    pe.hist = [];
+    pe.fut = [];
+    restore(f.saved);
+    say($("#pe-msg"), "השינויים בוטלו.");
+  });
+  $("#pe-save").addEventListener("click", () => pe && save(pe.name));
+  $("#pe-back").addEventListener("click", () => { location.hash = "#pages"; });
+  $$("[data-device]").forEach((b) => b.addEventListener("click", () => {
+    $("#pe-stage").dataset.device = b.dataset.device;
+    $$("[data-device]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+
+  function highlight(key) {
+    $$("#pe-fields .f").forEach((n) => n.classList.toggle("is-active", n.dataset.key === key));
+    $(`#pe-fields .f[data-key="${CSS.escape(key)}"]`)?.scrollIntoView({ block: "nearest" });
+  }
+
+  function renderPage(name) {
+    if (!pe || pe.name !== name) return;
+    const f = files[name];
+    const box = $("#pe-fields");
+    if (box.dataset.for !== name) {
+      box.dataset.for = name;
+      box.replaceChildren(...Object.entries(f.data.fields).map(([key, fld]) => {
+        const id = "pf-" + key;
+        const max = fld.max || 600;
+        const input = max > 120 ? el("textarea", { id, rows: 4, maxlength: max }) : el("input", { id, type: "text", maxlength: max, autocomplete: "off" });
+        input.addEventListener("input", () => setText(key, input.value.replace(/\s+/g, " ")));
+        input.addEventListener("focus", () => highlight(key));
+        return el("label", { class: "f", for: id, "data-key": key },
+          el("span", {}, fld.label, " ", el("span", { class: "count", "data-count": key })),
+          input);
+      }));
+    }
+    for (const [key, fld] of Object.entries(f.data.fields)) {
+      const input = $("#pf-" + CSS.escape(key));
+      if (input && input !== document.activeElement && input.value !== fld.text) input.value = fld.text;
+      const c = $(`[data-count="${CSS.escape(key)}"]`);
+      if (c) c.textContent = `(${fld.text.length}/${fld.max || 600})`;
+    }
+    $("#pe-save").disabled = !f.dirty;
+    $("#pe-discard").disabled = !f.dirty;
+    $("#pe-undo").disabled = !pe.hist.length;
+    $("#pe-redo").disabled = !pe.fut.length;
+    pushToFrame();
+  }
+
   /* ---------- כללי ---------- */
   function render(name) {
     if (!files[name]) return;
     if (name === "people") renderPeople();
     if (name === "gallery") renderGallery();
     if (name === "site") renderSite();
+    if (name.startsWith("pages/")) renderPage(name);
   }
   function clean(v) {
     const out = {};
