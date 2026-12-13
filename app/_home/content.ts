@@ -8,6 +8,8 @@ const T = (k: string) =>
   t(k).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 /* סימון לעורך הוויזואלי בפאנל */
 const E = (k: string) => `data-edit="home:${k}"`;
+/* כותרת שמתחילה שורה חדשה אחרי הפסיק האחרון ("...שני עשורים, / בלי מחסן אחד"); הרווח נשאר בטקסט, כך שהעורך שומר אותו כמו שהוא */
+const TBreak = (k: string) => T(k).replace(/, (?!.*, )(.+)$/, ', <span class="nl">$1</span>');
 
 export const html = `<main id="main">
 
@@ -179,7 +181,7 @@ export const html = `<main id="main">
       <p class="pcr pcr--pic" ${E("about_photo_credit")}>${T("about_photo_credit")}</p>
     </div>
     <div class="text">
-      <h2 id="h-about" data-r ${E("about_title")}>${T("about_title")}</h2>
+      <h2 id="h-about" data-r ${E("about_title")}>${TBreak("about_title")}</h2>
       <p data-r ${E("about_text")}>${T("about_text")}</p>
       <p class="quote" data-r ${E("about_quote")}>${T("about_quote")}</p>
       <a class="link-arrow" href="/about" data-r><span ${E("about_link")}>${T("about_link")}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
