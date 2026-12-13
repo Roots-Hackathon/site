@@ -138,6 +138,58 @@
 .dn-thanks .actions .dn-btn{width:auto}
 .dn-thanks .actions .dn-btn--ghost{color:var(--paper);border-color:rgba(246,243,238,.5)}
 
+/* ===== הצטרפו אלינו ===== */
+.dn-join-ways{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:.98rem;color:rgba(246,243,238,.82)}
+.dn-join-ways b{font-weight:600;color:var(--paper);background:rgba(117,165,137,.22);border-radius:999px;padding:6px 12px}
+.dn-hero .photo .dn-join-photo{object-position:center 30%}
+.dn-join-box{display:grid;gap:0}
+.dn-join-box > .dn-btn{margin-top:20px}
+.dn-join-box > .dn-btn + .dn-btn{margin-top:12px}
+.dn-fields{display:grid;gap:14px;margin-top:20px}
+.dn-field{display:grid;gap:6px;font-weight:600;font-size:.98rem;color:var(--night)}
+.dn-field i{font-style:normal;font-weight:400;color:var(--ink-2);font-size:.9em}
+.dn-field input,.dn-field textarea{width:100%;font:400 1.05rem/1.4 var(--f-text);color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px}
+.dn-field textarea{resize:vertical;min-height:88px}
+.dn-field input[dir="ltr"]{text-align:end}
+.dn-field input:focus,.dn-field textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(48,89,70,.15)}
+.dn-field input:user-invalid,.dn-field textarea:user-invalid{border-color:var(--pink)}
+.dn-choice{border:0;margin:0;padding:0;display:grid;gap:8px}
+.dn-choice legend{font-weight:600;font-size:.98rem;color:var(--night);padding:0;margin-block-end:6px}
+.dn-choice .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dn-choice .opts--stack{grid-template-columns:1fr}
+.dn-choice label{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 14px;min-height:50px;cursor:pointer;font-size:1rem;line-height:1.35}
+.dn-choice label:has(input:checked){border-color:var(--forest);background:rgba(117,165,137,.1)}
+.dn-choice input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--forest)}
+.dn-join-box .agree{margin-top:4px}
+.dn-join-legal{margin-top:12px;font-size:.88rem;color:var(--ink-2)}
+.dn-join-legal a{font-weight:600}
+.dn-join-ok{width:56px;height:56px;border-radius:50%;background:var(--forest);color:var(--paper);display:grid;place-items:center;
+  font:700 1.6rem/1 var(--f-text);margin-block-end:16px}
+.dn-steps-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.dn-steps-list li{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px}
+.dn-steps-list .n{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--night);color:var(--sand);
+  font:700 1.4rem/1 var(--f-display);margin-block-end:18px}
+.dn-steps-list h3{font-size:1.5rem;color:var(--night)}
+.dn-steps-list p{margin-top:8px;color:var(--ink-2)}
+.dn-join-more{display:grid;gap:16px;margin-top:16px}
+.dn-join-more > div{border-radius:26px;padding:clamp(24px,3vw,36px)}
+.dn-join-more h3{font-size:1.6rem}
+.dn-join-more p{margin-top:8px}
+.dn-join-more .share{background:var(--stone)}
+.dn-join-more .share h3{color:var(--night)}
+.dn-join-more .share p{color:var(--ink-2)}
+.dn-join-more .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dn-join-more .actions .dn-btn{width:auto}
+.dn-join-more .give{background:var(--night);color:var(--paper)}
+.dn-join-more .give p{color:rgba(246,243,238,.82)}
+.dn-join-more .give .dn-btn{width:auto;display:inline-flex;margin-top:20px}
+@media (min-width:768px){
+  .dn-steps-list{grid-template-columns:repeat(3,1fr)}
+  .dn-join-more{grid-template-columns:1.3fr 1fr}
+}
+
 /* ===== דסקטופ ===== */
 @media (min-width:768px){
   .dn{--gut:40px}

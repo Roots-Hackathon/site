@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { source: "/donate/:path*", destination: "/team-2/:path*" },
       { source: "/thanks", destination: "/team-2/thanks" },
       { source: "/terms", destination: "/team-2/terms" },
+      { source: "/join", destination: "/team-2/join" },
       { source: "/volunteer/:path*", destination: "/team-3/:path*" },
       { source: "/accessibility", destination: "/team-3/accessibility" },
       { source: "/privacy", destination: "/team-3/privacy" },
