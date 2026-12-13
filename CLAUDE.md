@@ -17,7 +17,7 @@
 - את `public/team-<מספר>/` ואת `design/team-<מספר>/`
 - את השורה של הצוות ב-`app/_shared/sections.ts`
 - את `app/page.tsx`: **רק** אם `TEAMS.md` אומר שהצוות לקח את דף הבית
-- את `app/globals.css`, `app/layout.tsx`, `app/_shared/Nav.tsx`: **רק** אם `TEAMS.md` אומר שהצוות אחראי על המשותף
+- את `app/globals.css`, `app/layout.tsx`, `app/_shared/chrome.ts` (ההדר, הפוטר וה-css של כל האתר), `app/_shared/ChromeScripts.tsx`: **רק** אם `TEAMS.md` אומר שהצוות אחראי על המשותף
 
 **כל דבר אחר: לא נוגעים.** אם הצוות מבקש שינוי בחלק של צוות אחר או במשותף, תסביר שזה שייך לצוות אחר,
 ותנסח להם בקשה קצרה שאפשר להעביר לצוות הזה.

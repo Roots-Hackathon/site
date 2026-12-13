@@ -49,7 +49,7 @@
 | התמונות של הצוות | `public/team-1` עד `public/team-4` |
 | רפרנסים ושרבוטים | `design/team-1` עד `design/team-4` |
 | דף הבית | `app/page.tsx` (שייך לצוות שלוקח אותו) |
-| המשותף: צבעים, פונט, מסגרת, תפריט | `app/globals.css`, `app/layout.tsx`, `app/_shared/Nav.tsx` |
+| המשותף: צבעים, פונט, מסגרת, תפריט | `app/globals.css`, `app/layout.tsx`, `app/_shared/chrome.ts`, `app/_shared/ChromeScripts.tsx` |
 | השמות בתפריט | `app/_shared/sections.ts`, שורה לכל צוות |
 
 **קבצי הניהול בריפו:**

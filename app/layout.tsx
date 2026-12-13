@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
-import Nav from "./_shared/Nav";
-import Footer from "./_shared/Footer";
 import "./globals.css";
+import { css, headerHtml, footerHtml, headScripts } from "./_shared/chrome";
+import ChromeScripts from "./_shared/ChromeScripts";
 
 // קובץ משותף. שייך לצוות שאחראי על "המשותף" לפי TEAMS.md.
-// כאן מוסיפים את הפונט שנבחר יחד (next/font), ושום דבר של צוות מסוים.
+// ההדר, הפוטר ושפת העיצוב (מהעיצוב של דף הבית) מלווים את כל העמודים. הם נמצאים ב-app/_shared/chrome.ts.
 
 export const metadata: Metadata = {
-  title: "שם האתר",
-  description: "משפט אחד שמסביר מה האתר נותן למבקר",
+  title: "קבוצת שורשים",
+  description: "אנשים למען אנשים. עמותה בהתנדבות מלאה למען קשישים עריריים, ניצולי שואה ומשפחות בתל אביב-יפו",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="he" dir="rtl" className="h-full antialiased">
+    <html lang="he" dir="rtl" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <Nav />
-        <div className="flex flex-1 flex-col">{children}</div>
-        <Footer />
+        <style dangerouslySetInnerHTML={{ __html: css }} />
+        {/* מוסיף את המחלקות של העיצוב לפני שהעמוד מוצג, כדי שלא יהבהב */}
+        <script dangerouslySetInnerHTML={{ __html: headScripts.join(";\n") }} />
+        <div dangerouslySetInnerHTML={{ __html: headerHtml }} style={{ display: "contents" }} />
+        <div id="content" className="flex flex-1 flex-col">
+          {children}
+        </div>
+        <div dangerouslySetInnerHTML={{ __html: footerHtml }} style={{ display: "contents" }} />
+        <ChromeScripts />
       </body>
     </html>
   );
