@@ -1,0 +1,96 @@
+/*
+  העיצוב של עמודי המערכת: 404 (עמוד לא נמצא) ושגיאה כללית. שייך לצוות 4.
+  הצבעים והפונטים מגיעים מהשפה המשותפת (app/_shared/chrome.ts): --night, --forest, --mint, --sand, --paper, --pink, --ink, --f-display...
+  הכל תחום בתוך .sp ובמחלקות sp-, כדי לא להתנגש בעיצוב המשותף ולא להשפיע על עמודים של צוותים אחרים.
+*/
+.sp{
+  --gut:clamp(20px,5vw,72px);--max:1360px;--r:22px;
+  flex:1;background:var(--paper);color:var(--ink);font:400 1.1875rem/1.65 var(--f-text);
+  padding-block:clamp(20px,4vw,56px) clamp(48px,8vw,120px);
+}
+.sp *,.sp *::before,.sp *::after{box-sizing:border-box}
+.sp p{margin:0}
+.sp a{color:inherit}
+.sp :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+
+/* הכרטיס הירוק, באותה שפה של ההירו בדף הבית */
+.sp .sp-card{
+  position:relative;overflow:hidden;
+  width:min(100% - 2*var(--gut),var(--max));margin-inline:auto;
+  background:var(--night);color:var(--paper);border-radius:var(--r);
+  display:grid;grid-template-columns:1fr;
+}
+.sp .sp-text{position:relative;z-index:2;padding:clamp(28px,5vw,80px)}
+.sp .sp-art{position:relative;z-index:1;min-height:250px}
+
+/* תווית קטנה מעל הכותרת */
+.sp .sp-eyebrow{display:flex;align-items:center;gap:.7em;font:600 1rem/1 var(--f-text);color:var(--sand);margin-block-end:22px}
+.sp .sp-eyebrow b{font-weight:700;color:var(--mint);border:1.5px solid currentColor;border-radius:999px;padding:.4em .8em .35em}
+
+.sp h1{
+  margin:0;font-family:var(--f-display);font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;
+  font-size:clamp(2.1rem,1.4rem + 2.4vw,3.5rem);
+}
+.sp h1 em{display:block;font-style:normal;color:var(--mint)}
+.sp .sp-lead{max-width:40ch;padding-block-start:22px;color:rgba(246,243,238,.86)}
+
+/* כפתורים, כמו בדף הבית: ורוד עם עיגול חץ, ושקוף עם מסגרת */
+.sp .sp-actions{display:flex;flex-wrap:wrap;gap:12px;padding-block-start:34px}
+.sp .sp-btn{
+  display:inline-flex;align-items:center;gap:14px;min-height:56px;padding-block:8px;padding-inline:26px 8px;
+  border-radius:999px;border:1.5px solid var(--pink);background:var(--pink);color:var(--paper);
+  font:600 1.125rem/1 var(--f-text);text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.sp .sp-btn .sp-ar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--pink);transition:transform .3s ease}
+.sp .sp-btn .sp-ar svg{width:18px;height:18px}
+.sp .sp-btn:hover .sp-ar{transform:translateX(-4px)}
+.sp .sp-btn--ghost{background:transparent;border-color:rgba(246,243,238,.55);padding-inline:26px}
+.sp .sp-btn--ghost:hover{background:var(--paper);color:var(--night);border-color:var(--paper)}
+
+/* קישורים מהירים */
+.sp .sp-more{margin-block-start:40px;padding-block-start:24px;border-top:1px solid rgba(246,243,238,.16)}
+.sp .sp-more h2{margin:0 0 14px;font:600 1rem/1.2 var(--f-text);color:var(--sand)}
+.sp .sp-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.sp .sp-more a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;
+  background:rgba(246,243,238,.08);text-decoration:none;font-size:1.0625rem;transition:background .2s ease;
+}
+.sp .sp-more a:hover{background:rgba(246,243,238,.18)}
+.sp .sp-more svg{width:20px;height:20px;flex:none}
+.sp .sp-code{margin-block-start:22px;font-size:.9375rem;color:rgba(246,243,238,.6)}
+.sp .sp-code span{font-family:ui-monospace,Consolas,monospace}
+
+/* האיור: השובר והפרח, המוטיב של האתר */
+.sp .sp-num{
+  position:absolute;inset-inline:0;top:14%;text-align:center;direction:ltr;
+  font:700 clamp(6.5rem,3rem + 13vw,14rem)/1 var(--f-display);letter-spacing:-.02em;
+  color:var(--mint);opacity:.9;
+  user-select:none;
+}
+.sp .sp-art img{position:absolute;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.28))}
+.sp .sp-env{width:min(58%,360px);inset-inline-start:50%;top:46%;transform:translate(50%,-10%) rotate(8deg)}
+.sp .sp-daisy{width:min(22%,130px);inset-inline-end:8%;top:4%;transform:rotate(-14deg)}
+.sp .sp-leaf{width:min(13%,80px);inset-inline-start:6%;bottom:-6%;transform:rotate(24deg)}
+.sp .sp-bq{width:min(48%,300px);inset-inline-start:50%;top:50%;transform:translate(50%,-46%) rotate(-6deg)}
+.sp .sp-tulip{width:min(16%,96px);inset-inline-end:10%;bottom:-8%;transform:rotate(-18deg)}
+.sp .sp-blob{position:absolute;border-radius:28px;transform:rotate(-14deg)}
+.sp .sp-blob--pink{width:84px;height:84px;background:var(--pink);inset-inline-start:10%;top:10%}
+.sp .sp-blob--sand{width:60px;height:60px;background:var(--sand);inset-inline-end:12%;bottom:12%;transform:rotate(20deg)}
+
+/* דסקטופ: הטקסט בצד ימין, האיור בצד שמאל */
+@media (min-width:900px){
+  .sp .sp-card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(640px,calc(100vh - 160px))}
+  .sp .sp-text{align-self:center}
+  .sp .sp-art{min-height:0}
+}
+@media (max-width:899px){
+  .sp .sp-art{order:-1;min-height:clamp(220px,62vw,340px)}
+  .sp .sp-text{padding-block-start:8px}
+  .sp .sp-btn{flex:1 1 auto;justify-content:space-between}
+  .sp .sp-btn--ghost{justify-content:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sp *{transition:none!important}
+}
