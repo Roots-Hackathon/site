@@ -51,23 +51,33 @@
 .t1-about .t1-hero h1 { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem); margin-top: 10px; }
 .t1-hero h1 span { display: block; font-weight: 300; color: var(--mint); }
 .t1-about .t1-hero-lead { margin-top: 22px; max-width: 34ch; opacity: 0.9; }
-.t1-hero-pics { position: relative; min-height: 300px; }
-.t1-blob { position: absolute; border-radius: 28px; }
-.t1-blob.pink { background: var(--pink); width: 92px; height: 92px; inset-block-start: -10px; inset-inline-end: 2%; transform: rotate(18deg); }
-.t1-blob.sand { background: var(--sand); width: 70px; height: 70px; inset-block-end: 4%; inset-inline-start: 0; transform: rotate(-14deg); }
-.t1-pic { position: absolute; overflow: hidden; border-radius: 40% 34% 38% 30% / 30% 38% 32% 40%; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
-.t1-pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.t1-hero-pics { position: relative; aspect-ratio: 1.2; margin-block: 4% 0; }
 .t1-hero-box > * { min-width: 0; }
-.t1-pic.a { inset-block-start: 0; inset-inline-start: 6%; width: 78%; aspect-ratio: 4 / 3; transform: rotate(-3deg); }
-.t1-pic.b { inset-block-end: 0; inset-inline-end: 0; width: 52%; aspect-ratio: 1; transform: rotate(4deg); border: 6px solid var(--night); }
+/* הצורות לפי דף הבית: הסימן של הלוגו (public/home/mark-square.png) כמסכה */
+.t1-blob, .t1-mk {
+  -webkit-mask: url("/home/mark-square.png") center / 100% 100% no-repeat;
+  mask: url("/home/mark-square.png") center / 100% 100% no-repeat;
+}
+.t1-blob { position: absolute; aspect-ratio: 752 / 856; background: var(--c); rotate: var(--rt); }
+.t1-blob.pink { --c: var(--pink); --rt: -33deg; width: 17%; inset-block-start: -6%; inset-inline-end: -3%; }
+.t1-blob.sand { --c: var(--sand); --rt: -124deg; width: 12%; inset-block-start: -5%; inset-inline-start: 30%; }
+.t1-pic { position: absolute; }
+.t1-mk { position: absolute; inset: 0; display: block; }
+.t1-pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* תמונה ראשית לרוחב: הסימן מסובב ב-90 מעלות, כמו בדף הבית */
+.t1-pic.a { inset-block-start: 0; inset-inline-start: 0; width: 100%; aspect-ratio: 1.32; }
+.t1-pic.a .t1-mk { inset: auto; left: 50%; top: 50%; width: 75.76%; aspect-ratio: 1 / 1.32; translate: -50% -50%; rotate: 90deg; }
+.t1-about .t1-hero .t1-pic.a img { position: absolute; max-width: none; left: 50%; top: 50%; width: 132%; height: 75.76%; translate: -50% -50%; rotate: -90deg; object-position: 50% 40%; }
+/* תמונה משנית לגובה */
+.t1-pic.b { inset-block-end: -4%; inset-inline-end: -3%; width: 34%; aspect-ratio: 752 / 856; filter: drop-shadow(0 14px 24px rgba(0,0,0,.35)); }
+.t1-pic.b img { object-position: 60% 50%; }
 @media (min-width: 900px) {
   .t1-hero-box { grid-template-columns: 1fr 1.05fr; }
-  .t1-hero-pics { min-height: 440px; }
 }
 
 /* ---------- מספרים ---------- */
 .t1-stats { padding-block: var(--sec) 0; text-align: center; }
-.t1-stats p { font-family: var(--f-display); font-weight: 700; color: var(--night); font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.1rem); line-height: 1.25; max-width: 24ch; margin-inline: auto; }
+.t1-about .t1-stats p { font-family: var(--f-display); font-weight: 700; color: var(--night); font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.1rem); line-height: 1.25; max-width: 24ch; margin-inline: auto; }
 .t1-stats b { color: var(--pink); }
 
 /* ---------- הסיפור ---------- */
@@ -103,9 +113,9 @@
 
 /* ---------- פס תרומה ---------- */
 .t1-band { padding-block: var(--sec); }
-.t1-band-box { background: var(--mint); color: var(--night); border-radius: var(--r); padding: clamp(24px, 3.5vw, 40px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
-.t1-band-box p { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem); line-height: 1.25; max-width: 26ch; }
-.t1-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--pink); color: var(--paper); font-weight: 600; border-radius: 999px; padding-block: 8px; padding-inline: 22px 8px; text-decoration: none; font-size: 1.05rem; transition: transform .2s; }
+.t1-band-box { background: var(--mint); color: var(--paper); border-radius: var(--r); padding: clamp(24px, 3.5vw, 40px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.t1-about .t1-band-box p { margin: 0; color: var(--paper); font-family: var(--f-display); font-weight: 700; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem); line-height: 1.25; max-width: 26ch; }
+.t1-about .t1-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--pink); color: var(--paper); font-weight: 600; border-radius: 999px; padding-block: 8px; padding-inline: 22px 8px; text-decoration: none; font-size: 1.05rem; transition: transform .2s; }
 .t1-btn:hover { transform: translateY(-2px); }
 .t1-btn i { width: 34px; height: 34px; border-radius: 50%; background: var(--paper); color: var(--pink); display: flex; align-items: center; justify-content: center; font-style: normal; }
 
