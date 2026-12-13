@@ -236,10 +236,7 @@ export const html = `<main id="main">
         <h2 id="h-wa" ${E("wa_title")}>${T("wa_title")}</h2>
         <p ${E("wa_text")}>${T("wa_text")}</p>
       </div>
-      <div class="wa-btns">
-        <a class="btn btn--ghost" href="https://www.instagram.com/shorashimgroup" target="_blank" rel="noopener" ${E("wa_ig_btn")}>${T("wa_ig_btn")}</a>
-        <a class="btn" href="https://chat.whatsapp.com/LviJQCPW6BEHGpJ0s2HA9U" target="_blank" rel="noopener"><span ${E("wa_btn")}>${T("wa_btn")}</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
-      </div>
+      <a class="btn" href="https://chat.whatsapp.com/LviJQCPW6BEHGpJ0s2HA9U" target="_blank" rel="noopener"><span ${E("wa_btn")}>${T("wa_btn")}</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
 </section>
