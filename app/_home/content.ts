@@ -227,6 +227,20 @@ export const html = `<main id="main">
   </div>
 </section>
 
+<!-- 05ב · הקבוצה השקטה בוואטסאפ (לפי האפיון: ערוץ ההרשמה העיקרי לחלוקות, במקום ניוזלטר) -->
+<section class="wa-join" id="whatsapp" aria-labelledby="h-wa">
+  <div class="wrap">
+    <div class="wa-card" data-r>
+      <span class="wa-ic" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>
+      <div class="wa-txt">
+        <h2 id="h-wa" ${E("wa_title")}>${T("wa_title")}</h2>
+        <p ${E("wa_text")}>${T("wa_text")}</p>
+      </div>
+      <a class="btn" href="https://chat.whatsapp.com/LviJQCPW6BEHGpJ0s2HA9U" target="_blank" rel="noopener"><span ${E("wa_btn")}>${T("wa_btn")}</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
 <!-- 06 · טעימה מהגלריה -->
 <section class="gal" id="gallery" aria-labelledby="h-gal">
   <div class="wrap">
