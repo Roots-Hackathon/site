@@ -1,0 +1,109 @@
+/*
+  העיצוב של עמוד האודות (צוות 1).
+  הצבעים והפונטים כאן הם אותם ערכים של דף הבית (app/_home/content.ts), כי שפת העיצוב עוד לא הועברה ל-globals.css.
+  כשהצוות האחראי על המשותף יעביר אותם ל-globals.css - מחליפים את המשתנים כאן במשתנים המשותפים.
+  הכל עטוף ב-.t1-about, כדי לא להשפיע על שאר האתר.
+*/
+@font-face { font-family: "Disc"; src: url("https://kerenar2304.github.io/shorashim-preview/fonts/Discovery_Fs-Light.otf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Disc"; src: url("https://kerenar2304.github.io/shorashim-preview/fonts/Discovery_Fs-Bold.otf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Talent"; src: url("https://kerenar2304.github.io/shorashim-preview/fonts/Talent_FS-Regular.otf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Talent"; src: url("https://kerenar2304.github.io/shorashim-preview/fonts/Talent_FS-Demibold.otf"); font-weight: 600; font-display: swap; }
+
+.t1-about {
+  --night: #113628;
+  --forest: #305946;
+  --mint: #75a589;
+  --sand: #cec3ac;
+  --stone: #dbd4cb;
+  --paper: #f6f3ee;
+  --pink: #a3335f;
+  --ink: #16251e;
+  --ink-2: #3f5148;
+  --line: rgba(17, 54, 40, 0.16);
+  --f-display: "Disc", "Talent", system-ui, "Segoe UI", Arial, sans-serif;
+  --f-text: "Talent", system-ui, "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  --gut: clamp(20px, 5vw, 72px);
+  --max: 1360px;
+  --r: 22px;
+  --sec: clamp(64px, 9vw, 130px);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-text);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  flex: 1;
+}
+.t1-about h1, .t1-about h2, .t1-about h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.08; margin: 0; }
+.t1-wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gut); }
+
+/* ---------- ראש העמוד ---------- */
+.t1-hero { padding-block: clamp(16px, 3vw, 32px) 0; }
+.t1-hero-box {
+  position: relative; overflow: hidden;
+  background: var(--night); color: var(--paper);
+  border-radius: calc(var(--r) * 1.4);
+  padding: clamp(28px, 5vw, 64px);
+  display: grid; gap: 40px; align-items: center;
+}
+.t1-eyebrow { font-size: 1rem; color: var(--mint); font-weight: 600; letter-spacing: 0.02em; }
+.t1-hero h1 { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem); margin-top: 10px; }
+.t1-hero h1 span { display: block; font-weight: 300; color: var(--mint); }
+.t1-hero-lead { margin-top: 22px; max-width: 34ch; opacity: 0.9; }
+.t1-hero-pics { position: relative; min-height: 300px; }
+.t1-blob { position: absolute; border-radius: 28px; }
+.t1-blob.pink { background: var(--pink); width: 92px; height: 92px; inset-block-start: -10px; inset-inline-end: 2%; transform: rotate(18deg); }
+.t1-blob.sand { background: var(--sand); width: 70px; height: 70px; inset-block-end: 4%; inset-inline-start: 0; transform: rotate(-14deg); }
+.t1-pic { position: absolute; overflow: hidden; border-radius: 40% 34% 38% 30% / 30% 38% 32% 40%; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.t1-pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.t1-hero-box > * { min-width: 0; }
+.t1-pic.a { inset-block-start: 0; inset-inline-start: 6%; width: 78%; aspect-ratio: 4 / 3; transform: rotate(-3deg); }
+.t1-pic.b { inset-block-end: 0; inset-inline-end: 0; width: 52%; aspect-ratio: 1; transform: rotate(4deg); border: 6px solid var(--night); }
+@media (min-width: 900px) {
+  .t1-hero-box { grid-template-columns: 1fr 1.05fr; }
+  .t1-hero-pics { min-height: 440px; }
+}
+
+/* ---------- מספרים ---------- */
+.t1-stats { padding-block: var(--sec) 0; text-align: center; }
+.t1-stats p { font-family: var(--f-display); font-weight: 700; color: var(--night); font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.1rem); line-height: 1.25; max-width: 24ch; margin-inline: auto; }
+.t1-stats b { color: var(--pink); }
+
+/* ---------- הסיפור ---------- */
+.t1-story { padding-block: var(--sec); }
+.t1-story-grid { display: grid; gap: 22px; }
+.t1-card { border-radius: var(--r); padding: clamp(24px, 3.2vw, 40px); }
+.t1-card h3 { font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem); margin-block-end: 12px; }
+.t1-card.dark { background: var(--night); color: var(--paper); }
+.t1-card.sand { background: var(--stone); color: var(--ink); }
+.t1-card.mint { background: var(--mint); color: var(--night); }
+.t1-card p { margin: 0; }
+.t1-legal { margin-top: 26px; font-size: 0.9rem; color: var(--ink-2); max-width: 70ch; }
+@media (min-width: 900px) { .t1-story-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- חברי העמותה ---------- */
+.t1-members { background: var(--stone); padding-block: var(--sec); }
+.t1-sec-head { display: grid; gap: 14px; margin-block-end: clamp(32px, 5vw, 56px); }
+.t1-sec-head h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); color: var(--night); }
+.t1-sec-head p { color: var(--ink-2); max-width: 46ch; margin: 0; }
+.t1-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .t1-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .t1-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.t1-member { background: var(--paper); border-radius: var(--r); padding: 28px 24px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.t1-avatar { position: relative; width: 148px; height: 148px; flex: none; }
+.t1-avatar::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px dashed var(--mint); }
+.t1-avatar img, .t1-avatar .t1-initial { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; display: block; }
+.t1-initial { display: flex !important; align-items: center; justify-content: center; background: var(--mint); color: var(--night); font-family: var(--f-display); font-weight: 700; font-size: 3.4rem; }
+.t1-member h3 { margin-top: 22px; font-size: 1.5rem; color: var(--night); }
+.t1-role { margin-top: 10px; background: var(--pink); color: var(--paper); font-size: 0.85rem; font-weight: 600; padding: 3px 14px; border-radius: 999px; }
+.t1-bio { margin-top: 14px; color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; }
+.t1-bio p { margin: 0 0 8px; }
+
+/* ---------- פס תרומה ---------- */
+.t1-band { padding-block: var(--sec); }
+.t1-band-box { background: var(--mint); color: var(--night); border-radius: var(--r); padding: clamp(24px, 3.5vw, 40px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.t1-band-box p { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem); line-height: 1.25; max-width: 26ch; }
+.t1-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--pink); color: var(--paper); font-weight: 600; border-radius: 999px; padding-block: 8px; padding-inline: 22px 8px; text-decoration: none; font-size: 1.05rem; transition: transform .2s; }
+.t1-btn:hover { transform: translateY(-2px); }
+.t1-btn i { width: 34px; height: 34px; border-radius: 50%; background: var(--paper); color: var(--pink); display: flex; align-items: center; justify-content: center; font-style: normal; }
