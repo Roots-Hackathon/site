@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="dn dn-doc" id="main">
-      <div className="wrap">
+      <div className="dn-wrap">
         <h1>תקנון האתר</h1>
         <p className="meta">עמותת קבוצת שורשים · ע&quot;ר 580463321</p>
 

@@ -1,25 +1,15 @@
 /*
   העיצוב של עמודי צוות 2 (תרומה, תודה, תקנון).
-  זמני: הצבעים והפונטים של דף הבית (עיצוב: קרן ארליכמן) מוגדרים כאן, כי globals.css עוד ניטרלי.
-  כשהצוות האחראי על המשותף יעביר אותם ל-globals.css, מוחקים את ה-@font-face ואת המשתנים כאן.
-  הכל תחום בתוך .dn, כדי לא להשפיע על עמודים של צוותים אחרים.
+  הצבעים והפונטים מגיעים מהשפה המשותפת (app/_shared/chrome.ts): --night, --forest, --mint, --sand, --paper, --pink, --ink, --f-display...
+  הכל תחום בתוך .dn ובמחלקות dn-, כדי לא להתנגש בעיצוב המשותף ולא להשפיע על עמודים של צוותים אחרים.
 */
-@font-face{font-family:"Disc";src:url("https://kerenar2304.github.io/shorashim-preview/fonts/Discovery_Fs-Light.otf");font-weight:300;font-display:swap}
-@font-face{font-family:"Disc";src:url("https://kerenar2304.github.io/shorashim-preview/fonts/Discovery_Fs-Bold.otf");font-weight:700;font-display:swap}
-@font-face{font-family:"Talent";src:url("https://kerenar2304.github.io/shorashim-preview/fonts/Talent_FS-Regular.otf");font-weight:400;font-display:swap}
-@font-face{font-family:"Talent";src:url("https://kerenar2304.github.io/shorashim-preview/fonts/Talent_FS-Demibold.otf");font-weight:600;font-display:swap}
-
 .dn{
-  --night:#113628;--forest:#305946;--mint:#75A589;--sand:#CEC3AC;--stone:#DBD4CB;
-  --paper:#F6F3EE;--pink:#A3335F;--ink:#16251E;--ink-2:#3F5148;--line:rgba(17,54,40,.16);
-  --f-display:"Disc","Talent",system-ui,"Segoe UI",Arial,sans-serif;
-  --f-text:"Talent",system-ui,"Segoe UI","Arial Hebrew",Arial,sans-serif;
   --gut:20px;--max:1240px;--sec:clamp(64px,9vw,128px);
   background:var(--paper);color:var(--ink);font:400 1.125rem/1.65 var(--f-text);
   flex:1;
 }
 .dn *,.dn *::before,.dn *::after{box-sizing:border-box}
-.dn .wrap{width:min(100% - 2*var(--gut),var(--max));margin-inline:auto}
+.dn .dn-wrap{width:min(100% - 2*var(--gut),var(--max));margin-inline:auto}
 .dn h1,.dn h2,.dn h3{font-family:var(--f-display);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
 .dn p{margin:0}
 .dn a{color:inherit}
@@ -27,20 +17,20 @@
 .dn em{font-style:normal}
 
 /* תווית קטנה מעל כותרת */
-.dn .eyebrow{display:flex;align-items:center;gap:.6em;font:600 .95rem/1 var(--f-text);color:var(--mint);margin-block-end:18px}
-.dn .eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.dn .dn-eyebrow{display:flex;align-items:center;gap:.6em;font:600 .95rem/1 var(--f-text);color:var(--mint);margin-block-end:18px}
+.dn .dn-eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
 
 /* כפתורים */
-.dn .btn{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:60px;padding:8px 24px 8px 8px;
+.dn .dn-btn{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:60px;padding:8px 24px 8px 8px;
   border-radius:999px;border:1.5px solid var(--pink);background:var(--pink);color:var(--paper);text-decoration:none;
   font:600 1.15rem/1.15 var(--f-text);cursor:pointer;transition:transform .2s ease,background .2s ease,opacity .2s ease;text-align:start}
-.dn .btn small{display:block;font-size:.82rem;font-weight:400;opacity:.85;margin-top:3px}
-.dn .btn .ar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--pink);display:grid;place-items:center}
-.dn .btn .ar svg{width:18px;height:18px}
-.dn a.btn:hover,.dn button.btn:not(:disabled):hover{transform:translateY(-2px)}
-.dn .btn--ghost{background:transparent;color:var(--night);border-color:rgba(17,54,40,.35);min-height:56px;padding:8px 20px}
-.dn .btn--ghost:not(:disabled):hover{background:var(--night);color:var(--paper);border-color:var(--night)}
-.dn .btn:disabled,.dn .btn[aria-disabled="true"]{opacity:.42;cursor:not-allowed;transform:none}
+.dn .dn-btn small{display:block;font-size:.82rem;font-weight:400;opacity:.85;margin-top:3px}
+.dn .dn-btn .dn-ar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--pink);display:grid;place-items:center}
+.dn .dn-btn .dn-ar svg{width:18px;height:18px}
+.dn a.dn-btn:hover,.dn button.dn-btn:not(:disabled):hover{transform:translateY(-2px)}
+.dn .dn-btn--ghost{background:transparent;color:var(--night);border-color:rgba(17,54,40,.35);min-height:56px;padding:8px 20px}
+.dn .dn-btn--ghost:not(:disabled):hover{background:var(--night);color:var(--paper);border-color:var(--night)}
+.dn .dn-btn:disabled,.dn .dn-btn[aria-disabled="true"]{opacity:.42;cursor:not-allowed;transform:none}
 
 /* ===== ראש העמוד ===== */
 .dn-hero{padding-block:clamp(16px,3vw,32px) var(--sec)}
@@ -69,12 +59,12 @@
 .dn-box .agree input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--forest);cursor:pointer}
 .dn-box .agree a{font-weight:600;text-underline-offset:3px}
 .dn-box .hint{font-size:.9rem;color:var(--pink);margin-top:10px;min-height:1.4em}
-.dn-box .ways{display:grid;gap:12px;margin-top:8px}
+.dn-box .dn-ways{display:grid;gap:12px;margin-top:8px}
 .dn-box .alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dn-box .alt .btn{justify-content:center;text-align:center;flex-direction:column;gap:2px;padding:10px 12px;font-size:1.05rem}
-.dn-box .alt .btn small{margin:0}
-.dn-box .tax{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:.95rem;color:var(--ink-2)}
-.dn-box .tax i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.dn-box .alt .dn-btn{justify-content:center;text-align:center;flex-direction:column;gap:2px;padding:10px 12px;font-size:1.05rem}
+.dn-box .alt .dn-btn small{margin:0}
+.dn-box .dn-tax{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:.95rem;color:var(--ink-2)}
+.dn-box .dn-tax i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mint)}
 
 /* פרטי ההעברה הבנקאית */
 .dn-bank{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
@@ -97,7 +87,7 @@
 /* ===== לאן הכסף הולך ===== */
 .dn-where{padding-block:0 var(--sec)}
 .dn-where .head{display:grid;gap:14px;margin-block-end:clamp(28px,4vw,48px)}
-.dn-where .head .eyebrow{color:var(--forest)}
+.dn-where .head .dn-eyebrow{color:var(--forest)}
 .dn-where h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.2rem);color:var(--night);max-width:16ch}
 .dn-where h2 em{color:var(--forest);font-weight:300}
 .dn-where .head p{color:var(--ink-2);max-width:52ch}
@@ -121,7 +111,7 @@
 .dn-faq h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.2rem);color:var(--night)}
 .dn-faq h2 em{display:block;color:var(--forest);font-weight:300}
 .dn-faq .side p{margin-top:14px;color:var(--ink-2)}
-.dn-faq .side .btn{margin-top:22px;width:auto;display:inline-flex}
+.dn-faq .side .dn-btn{margin-top:22px;width:auto;display:inline-flex}
 .dn-faq .list{display:grid;gap:10px}
 .dn-faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 20px}
 .dn-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;
@@ -134,7 +124,7 @@
 
 /* ===== עמודי טקסט (תקנון, תודה) ===== */
 .dn-doc{padding-block:clamp(40px,6vw,88px) var(--sec)}
-.dn-doc .wrap{max-width:820px}
+.dn-doc .dn-wrap{max-width:820px}
 .dn-doc h1{font-size:clamp(2.2rem,1.5rem + 2.6vw,3.6rem);color:var(--night)}
 .dn-doc h2{font-size:1.5rem;color:var(--night);margin-top:40px}
 .dn-doc p,.dn-doc li{color:var(--ink-2);margin-top:14px}
@@ -145,8 +135,8 @@
 .dn-thanks h1 em{display:block;color:var(--mint);font-weight:300}
 .dn-thanks p{color:rgba(246,243,238,.85);max-width:44ch;margin-inline:auto}
 .dn-thanks .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
-.dn-thanks .actions .btn{width:auto}
-.dn-thanks .actions .btn--ghost{color:var(--paper);border-color:rgba(246,243,238,.5)}
+.dn-thanks .actions .dn-btn{width:auto}
+.dn-thanks .actions .dn-btn--ghost{color:var(--paper);border-color:rgba(246,243,238,.5)}
 
 /* ===== דסקטופ ===== */
 @media (min-width:768px){

@@ -6,10 +6,10 @@ import flowers from "../../../public/team-2/gift-flowers.webp";
 export default function WhereItGoes() {
   return (
     <section className="dn-where" aria-labelledby="h-where">
-      <div className="wrap">
+      <div className="dn-wrap">
         <div className="head">
           <div>
-            <p className="eyebrow">לאן התרומה הולכת</p>
+            <p className="dn-eyebrow">לאן התרומה הולכת</p>
             <h2 id="h-where">
               שני דברים קטנים, <em>שמגיעים בדיוק בזמן</em>
             </h2>

@@ -12,10 +12,10 @@ const trust = [
 export default function DonateHero() {
   return (
     <section className="dn-hero" aria-labelledby="h-donate">
-      <div className="wrap">
+      <div className="dn-wrap">
         <div className="panel">
           <div className="copy">
-            <p className="eyebrow">תרומה לקבוצת שורשים</p>
+            <p className="dn-eyebrow">תרומה לקבוצת שורשים</p>
             <h1 id="h-donate">
               כל שקל מגיע <em>לשולחן החג</em>
             </h1>

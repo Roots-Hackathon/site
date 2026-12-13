@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ThanksPage() {
   return (
     <main className="dn dn-doc dn-thanks" id="main">
-      <div className="wrap">
+      <div className="dn-wrap">
         <div className="panel">
           <h1>
             תודה רבה! <em>זה כבר בדרך לשולחן החג</em>
@@ -24,13 +24,13 @@ export default function ThanksPage() {
             בזכותכם עוד בית בתל אביב-יפו יקבל לחג שובר וזר פרחים, וידע שמישהו זוכר אותו. אם תרמתם, הקבלה עם אישור סעיף 46 תישלח אליכם.
           </p>
           <div className="actions">
-            <a className="btn" href="https://www.instagram.com/shorashimgroup" target="_blank" rel="noopener">
+            <a className="dn-btn" href="https://www.instagram.com/shorashimgroup" target="_blank" rel="noopener">
               <span>לראות את החלוקות באינסטגרם</span>
-              <span className="ar">
+              <span className="dn-ar">
                 <Arrow />
               </span>
             </a>
-            <Link className="btn btn--ghost" href="/">
+            <Link className="dn-btn dn-btn--ghost" href="/">
               חזרה לדף הבית
             </Link>
           </div>

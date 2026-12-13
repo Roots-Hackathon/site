@@ -28,9 +28,9 @@ export default function DonateBox() {
         {locked ? "כדי להמשיך, סמנו את האישור" : ""}
       </p>
 
-      <div className="ways">
+      <div className="dn-ways">
         <a
-          className="btn"
+          className="dn-btn"
           href={locked ? undefined : PAYPLUS_URL}
           role={locked ? "link" : undefined}
           {...lockProps}
@@ -39,14 +39,14 @@ export default function DonateBox() {
             לתרומה מאובטחת
             <small>אשראי, ביט או Google Pay · עד 12 תשלומים</small>
           </span>
-          <span className="ar">
+          <span className="dn-ar">
             <Arrow />
           </span>
         </a>
 
         <div className="alt">
           <a
-            className="btn btn--ghost"
+            className="dn-btn dn-btn--ghost"
             href={locked ? undefined : PAYPAL_URL}
             role={locked ? "link" : undefined}
             target="_blank"
@@ -58,7 +58,7 @@ export default function DonateBox() {
           </a>
           <button
             type="button"
-            className="btn btn--ghost"
+            className="dn-btn dn-btn--ghost"
             disabled={locked}
             aria-describedby={locked ? hintId : undefined}
             aria-expanded={bankOpen}
@@ -73,7 +73,7 @@ export default function DonateBox() {
 
       {agreed && bankOpen && <BankDetails />}
 
-      <p className="tax">
+      <p className="dn-tax">
         <i aria-hidden="true" />
         35% מהתרומה חוזרים אליכם בזיכוי ממס לפי סעיף 46
       </p>

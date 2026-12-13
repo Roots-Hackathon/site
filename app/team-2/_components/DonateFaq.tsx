@@ -27,7 +27,7 @@ const faq = [
 export default function DonateFaq() {
   return (
     <section className="dn-faq" aria-labelledby="h-faq">
-      <div className="wrap grid">
+      <div className="dn-wrap grid">
         <div className="side">
           <h2 id="h-faq">
             שאלות <em>לפני שתורמים</em>
@@ -39,7 +39,7 @@ export default function DonateFaq() {
             </a>
             .
           </p>
-          <a className="btn btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
+          <a className="dn-btn dn-btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
             שאלה בוואטסאפ
           </a>
         </div>
