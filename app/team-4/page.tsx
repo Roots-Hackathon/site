@@ -38,6 +38,24 @@ const LINKS = {
 const pageStyles = `
 .gallery-page{font-family:var(--f-text);font-size:1.1875rem;line-height:1.65}
 :root .gallery-page :is(h1,h2){font-family:var(--f-text);font-weight:600;line-height:1.08;text-wrap:balance}
+/* הצורות של השפה העיצובית (הסימן של הלוגו, כמו בדף הבית) */
+.g-mark{position:absolute;aspect-ratio:752/700;pointer-events:none;
+  -webkit-mask:url("/team-4/mark.png") center/100% 100% no-repeat;mask:url("/team-4/mark.png") center/100% 100% no-repeat;
+  animation:g-float 9s ease-in-out infinite alternate}
+.g-mark.m1{background:var(--pink);width:clamp(110px,12vw,190px);inset-block-start:12%;inset-inline-end:5%;rotate:-38deg}
+.g-mark.m2{background:var(--sand);width:clamp(80px,8.5vw,140px);inset-block-end:6%;inset-inline-end:17%;rotate:22deg;animation-delay:-3s}
+.g-mark.m3{background:var(--mint);width:clamp(54px,5.5vw,90px);inset-block-start:58%;inset-inline-end:1%;rotate:64deg;animation-delay:-6s}
+@keyframes g-float{to{translate:0 -10px}}
+@media (max-width:1023px){.g-mark{display:none}}
+@media (prefers-reduced-motion:reduce){.g-mark{animation:none}}
+/* שורות התמונות הנעות */
+.g-track{display:flex;width:max-content;animation:g-marq linear infinite}
+.g-track>li{padding-right:12px}
+@media (min-width:768px){.g-track>li{padding-right:16px}}
+.g-track.g-rev{animation-direction:reverse}
+@keyframes g-marq{to{transform:translateX(-50%)}}
+.g-row:hover .g-track,.g-row:focus-within .g-track,.g-paused .g-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.g-track{animation:none}.g-row{overflow-x:auto}.g-dup,.g-pause{display:none}}
 `;
 
 export default function GalleryPage() {
@@ -45,27 +63,30 @@ export default function GalleryPage() {
     <main className="gallery-page flex-1 bg-[var(--paper)] text-[var(--ink)]">
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />
 
-      {/* פתיחה */}
-      <header className="mx-auto w-full max-w-[1360px] px-5 pb-10 pt-14 md:px-10 md:pb-14 md:pt-20">
+      {/* פתיחה: הטקסט מימין, הצורות של השפה העיצובית בצד שמאל */}
+      <header className="relative mx-auto w-full max-w-[1360px] overflow-x-clip px-5 pb-10 pt-14 md:px-10 md:pb-14 md:pt-20">
+        <span aria-hidden="true" className="g-mark m1" />
+        <span aria-hidden="true" className="g-mark m2" />
+        <span aria-hidden="true" className="g-mark m3" />
         {/* רווחים בפסקאות כ-padding: העיצוב המשותף מאפס margin של p */}
-        <p className="pb-5 font-semibold text-[var(--forest)]">גלריה</p>
-        <h1 className="text-[clamp(2.5rem,1.6rem+4vw,4.75rem)] text-[var(--night)]">התמונות. האנשים. הנתינה.</h1>
-        <p className="max-w-[38ch] pt-6 text-[var(--ink-2)]">
+        <p className="relative pb-5 font-semibold text-[var(--forest)]">גלריה</p>
+        <h1 className="relative text-[clamp(2.5rem,1.6rem+4vw,4.75rem)] text-[var(--night)]">קבוצת שורשים בתמונות.</h1>
+        <p className="relative max-w-[38ch] pt-6 text-[var(--ink-2)]">
           הצצה לחלוקות שלנו לפני החגים: שובר מזון, זר פרחים והרבה אנשים טובים. תודה לכל התורמים והמתנדבים - בלעדיכם זה
           לא היה קורה.
         </p>
       </header>
 
       {/* תמונות */}
-      <section aria-labelledby="h-photos" className="mx-auto w-full max-w-[1360px] px-5 pb-16 md:px-10 md:pb-24">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <section aria-labelledby="h-photos" className="w-full pb-16 md:pb-24">
+        <div className="mx-auto mb-6 flex w-full max-w-[1360px] flex-wrap items-end justify-between gap-4 px-5 md:px-10">
           <h2 id="h-photos" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)] text-[var(--night)]">
             רגעים מהחלוקות
           </h2>
           <p className="text-base text-[var(--ink-2)]">לחצו על תמונה כדי להגדיל אותה ולראות את שם הצלם.</p>
         </div>
         <PhotoGrid photos={photos} />
-        <p className="flex pt-8 flex-wrap gap-x-6 gap-y-2 text-base">
+        <p className="mx-auto flex w-full max-w-[1360px] flex-wrap gap-x-6 gap-y-2 px-5 pt-8 text-base md:px-10">
           <span className="text-[var(--ink-2)]">עוד תמונות מכל החלוקות:</span>
           <a href={LINKS.facebook} target="_blank" rel="noopener" className="font-semibold text-[var(--forest)] underline underline-offset-4">
             באלבומים שלנו בפייסבוק
