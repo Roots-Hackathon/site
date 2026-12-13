@@ -157,7 +157,7 @@ export const html = `<main id="main">
         <p ${E("give_1_text")}>${T("give_1_text")}</p>
       </article>
       <article class="gift gift--flower" data-r>
-        <figure class="gpic" style="--r:4deg"><span class="gbk" aria-hidden="true"></span><span class="gfr"><img src="/home/photos/q-rose.webp" alt="${T("give_2_img_alt")}" width="1200" height="1600" style="object-position:50% 32%" loading="lazy" ${E("give_2_img_alt")} data-edit-attr="alt"></span></figure>
+        <figure class="gpic" style="--r:4deg"><span class="gbk" aria-hidden="true"></span><span class="gfr"><img src="/home/photos/q-rose.webp" alt="${T("give_2_img_alt")}" width="1200" height="1600" style="object-position:50% 40%" loading="lazy" ${E("give_2_img_alt")} data-edit-attr="alt"></span></figure>
         <h3 ${E("give_2_title")}>${T("give_2_title")}</h3>
         <p ${E("give_2_text")}>${T("give_2_text")}</p>
       </article>
