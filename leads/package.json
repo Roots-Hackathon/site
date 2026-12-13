@@ -6,7 +6,8 @@
     "dev": "wrangler dev",
     "db:local": "wrangler d1 migrations apply shorashim-leads --local",
     "db:remote": "wrangler d1 migrations apply shorashim-leads --remote",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "db:seed": "node scripts/seed-dev.mjs && wrangler d1 execute shorashim-leads --local --file=.wrangler/seed.sql"
   },
   "devDependencies": {
     "wrangler": "^4"

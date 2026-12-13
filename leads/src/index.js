@@ -1,12 +1,13 @@
 // מערכת הלידים של קבוצת שורשים
 // - POST /api/leads            ציבורי: קבלת פנייה מטופס ההתנדבות
 // - /admin, /api/admin/*        מנהלים בלבד (Cloudflare Access): מסך הלידים
-import { ADMIN_HTML, ADMIN_CSS, ADMIN_JS } from "./admin-assets.js";
+import { ADMIN_HTML, ADMIN_CSS, ADMIN_JS, CONTENT_JS } from "./admin-assets.js";
 import { requireAdmin } from "./auth.js";
+import { contentRoute } from "./content.js";
 
 const STATUSES = ["new", "in_progress", "done", "not_relevant"];
 const LIMITS = {
-  bodyBytes: 20_000,
+  bodyBytes: 20_000, // טופס בלבד; העלאת תמונות היא נתיב נפרד
   fields: 40,
   keyLength: 60,
   valueLength: 3_000,
@@ -169,9 +170,10 @@ async function verifyTurnstile(secret, token, request) {
 async function adminRoute(request, env, url, path, admin) {
   const m = request.method;
 
-  if (path === "/admin" && m === "GET") return asset(ADMIN_HTML, "text/html; charset=utf-8");
+  if (path === "/admin" && m === "GET") return asset(ADMIN_HTML, "text/html; charset=utf-8", env);
   if (path === "/admin/app.css" && m === "GET") return asset(ADMIN_CSS, "text/css; charset=utf-8");
   if (path === "/admin/app.js" && m === "GET") return asset(ADMIN_JS, "text/javascript; charset=utf-8");
+  if (path === "/admin/content.js" && m === "GET") return asset(CONTENT_JS, "text/javascript; charset=utf-8");
 
   // כל פעולה שמשנה משהו חייבת להגיע מהמסך עצמו
   if (m !== "GET" && !sameOrigin(request, url)) return json({ ok: false, error: "bad_origin" }, 403);
@@ -203,6 +205,11 @@ async function adminRoute(request, env, url, path, admin) {
       `SELECT * FROM leads ${where} ORDER BY created_at DESC LIMIT 10000`
     ).bind(...binds).all();
     return csvResponse((rows.results || []).map(parseLead));
+  }
+
+  if (path.startsWith("/api/admin/content/") || path === "/api/admin/upload" || path === "/api/admin/file") {
+    const res = await contentRoute(request, env, url, path, admin, json);
+    if (res) return res;
   }
 
   const one = path.match(/^\/api\/admin\/leads\/([0-9a-f-]{36})$/);
@@ -348,12 +355,15 @@ const SECURITY_HEADERS = {
   "Referrer-Policy": "no-referrer",
   "X-Frame-Options": "DENY",
 };
-function asset(body, type) {
+function asset(body, type, env = {}) {
+  // תמונות קיימות מוצגות מהאתר עצמו (הפניה מ-/api/admin/file)
+  let site = "";
+  try { site = env.SITE_URL ? " " + new URL(env.SITE_URL).origin : ""; } catch { /* כתובת לא תקינה */ }
   return new Response(body, {
     headers: {
       "Content-Type": type,
       "Content-Security-Policy":
-        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+        `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:${site}; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
       ...SECURITY_HEADERS,
       ...noStore(),
     },

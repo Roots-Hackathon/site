@@ -19,10 +19,15 @@ THANKS_URL = "https://roots-hackathon.vercel.app/thanks"
 # Cloudflare Access: הדומיין של הצוות וה-AUD של האפליקציה [חסר]
 ACCESS_TEAM_DOMAIN = ""
 ACCESS_AUD = ""
+# עריכת התוכן: הריפו שאליו נשמרים השינויים, והאתר (לתצוגה מקדימה של תמונות)
+GITHUB_REPO = "Roots-Hackathon/site"
+GITHUB_BRANCH = "main"
+SITE_URL = "https://roots-hackathon.vercel.app"
 
 # סודות (לא בקובץ הזה! מגדירים עם wrangler secret put):
 #   IP_SALT           מחרוזת אקראית לגיבוב כתובות IP
 #   TURNSTILE_SECRET  המפתח הסודי של Turnstile (אם מפעילים)
+#   GITHUB_TOKEN      מפתח GitHub עם הרשאת Contents: Read and write לריפו בלבד (בלעדיו: מצב פיתוח, שמירה ל-D1)
 
 # קבצי מסך הלידים נטענים כטקסט ומוגשים מה-Worker
 [[rules]]

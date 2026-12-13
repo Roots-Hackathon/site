@@ -4,8 +4,6 @@ const nextConfig: NextConfig = {
   // כתובות יפות לעמודי הצוותים. הקבצים עצמם נשארים ב-app/team-1 עד team-4.
   async rewrites() {
     return [
-      // דף הניהול של העמותה (Decap CMS): public/admin
-      { source: "/admin", destination: "/admin/index.html" },
       { source: "/about/:path*", destination: "/team-1/:path*" },
       { source: "/donate/:path*", destination: "/team-2/:path*" },
       { source: "/thanks", destination: "/team-2/thanks" },

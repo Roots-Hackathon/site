@@ -2,3 +2,5 @@
 # DEV_AUTH_EMAIL עוקף את Cloudflare Access ומחובר כמייל הזה. אסור להגדיר אותו בפרודקשן.
 DEV_AUTH_EMAIL=dev@localhost
 IP_SALT=local-dev-salt
+# בפיתוח: תמונות קיימות נטענות מהאתר המקומי
+SITE_URL=http://localhost:3000

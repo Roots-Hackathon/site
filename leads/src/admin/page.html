@@ -4,26 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>פניות מתנדבים | קבוצת שורשים</title>
-<link rel="stylesheet" href="/admin/app.css">
-<script src="/admin/app.js" defer></script>
+<title>ניהול האתר | קבוצת שורשים</title>
+<link rel="stylesheet" href="/admin/app.css?v=2">
+<script src="/admin/app.js?v=2" defer></script>
+<script src="/admin/content.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#list">דילוג לרשימת הפניות</a>
+<a class="skip" href="#main">דילוג לתוכן</a>
 
 <header class="top">
   <div class="brand">
     <span class="brand-name">קבוצת שורשים</span>
-    <span class="brand-sub">פניות מתנדבים</span>
+    <span class="brand-sub">ניהול האתר</span>
   </div>
   <div class="top-actions">
     <span class="me"><span class="sr">מחובר/ת בתור </span><span id="me"></span></span>
-    <a class="btn btn-ghost" id="export" href="/api/admin/leads.csv">ייצוא לאקסל</a>
   </div>
 </header>
 
-<main class="wrap">
-  <h1 class="title">הפניות שהגיעו מהאתר</h1>
+<nav class="tabs" aria-label="אזורי הניהול">
+  <a href="#leads" data-view="leads">פניות מתנדבים</a>
+  <a href="#members" data-view="members">חברי העמותה</a>
+  <a href="#gallery" data-view="gallery">גלריה</a>
+  <a href="#site" data-view="site">פרטי העמותה</a>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+<section class="view" id="view-leads" data-view="leads">
+  <div class="view-head">
+    <h1 class="title">הפניות שהגיעו מהאתר</h1>
+    <a class="btn btn-ghost" id="export" href="/api/admin/leads.csv">ייצוא לאקסל</a>
+  </div>
 
   <nav class="chips" aria-label="סינון לפי סטטוס">
     <button type="button" class="chip" data-status="" aria-pressed="true">הכל <b id="c-all">0</b></button>
@@ -81,7 +92,70 @@
     <span id="pageinfo"></span>
     <button type="button" class="btn btn-ghost" id="next">הבא</button>
   </nav>
+</section>
+
+<!-- חברי העמותה -->
+<section class="view" id="view-members" data-view="members" hidden>
+  <div class="view-head">
+    <h1 class="title">חברי העמותה</h1>
+    <button type="button" class="btn" id="m-add">הוספת חבר/ת עמותה</button>
+  </div>
+  <p class="lead">מופיעים בעמוד אודות, לפי הסדר כאן.</p>
+  <div class="savebar" data-for="people" hidden>
+    <span>יש שינויים שלא נשמרו</span>
+    <button type="button" class="btn btn-accent" data-save="people">שמירה ופרסום באתר</button>
+    <button type="button" class="btn btn-ghost" data-discard="people">ביטול השינויים</button>
+  </div>
+  <p class="status-line" data-msg="people" role="status" aria-live="polite"></p>
+  <ol class="items items-people" id="m-list"></ol>
+</section>
+
+<!-- גלריה -->
+<section class="view" id="view-gallery" data-view="gallery" hidden>
+  <div class="view-head">
+    <h1 class="title">גלריה</h1>
+    <label class="btn" id="g-add-label">
+      הוספת תמונות
+      <input type="file" id="g-add" accept="image/jpeg,image/png,image/webp" multiple class="sr">
+    </label>
+  </div>
+  <p class="lead">מופיעות בעמוד הגלריה, לפי הסדר כאן. התמונות מוקטנות אוטומטית לפני ההעלאה.</p>
+  <div class="savebar" data-for="gallery" hidden>
+    <span>יש שינויים שלא נשמרו</span>
+    <button type="button" class="btn btn-accent" data-save="gallery">שמירה ופרסום באתר</button>
+    <button type="button" class="btn btn-ghost" data-discard="gallery">ביטול השינויים</button>
+  </div>
+  <p class="status-line" data-msg="gallery" role="status" aria-live="polite"></p>
+  <ol class="items items-gallery" id="g-list"></ol>
+</section>
+
+<!-- פרטי העמותה -->
+<section class="view" id="view-site" data-view="site" hidden>
+  <div class="view-head"><h1 class="title">פרטי העמותה</h1></div>
+  <p class="lead">מופיעים בהדר, בפוטר ובעמוד יצירת הקשר.</p>
+  <form class="card-form" id="site-form" novalidate>
+    <div class="grid2" id="site-fields"></div>
+    <div class="d-actions">
+      <button type="submit" class="btn btn-accent">שמירה ופרסום באתר</button>
+    </div>
+    <p class="status-line" data-msg="site" role="status" aria-live="polite"></p>
+  </form>
+</section>
 </main>
+
+<!-- עריכת פריט (חבר/ה או תמונה) -->
+<dialog class="drawer" id="editor" aria-labelledby="e-title">
+  <form method="dialog" class="drawer-close"><button class="icon-btn" aria-label="סגירה">✕</button></form>
+  <h2 id="e-title"></h2>
+  <form id="e-form" novalidate>
+    <div id="e-fields"></div>
+    <p class="status-line" id="e-msg" role="status" aria-live="polite"></p>
+    <div class="d-actions">
+      <button type="submit" class="btn">אישור</button>
+      <button type="button" class="btn btn-ghost" id="e-cancel">ביטול</button>
+    </div>
+  </form>
+</dialog>
 
 <dialog class="drawer" id="drawer" aria-labelledby="d-title">
   <form method="dialog" class="drawer-close"><button class="icon-btn" aria-label="סגירה">✕</button></form>
