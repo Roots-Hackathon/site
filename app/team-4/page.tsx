@@ -6,32 +6,22 @@
 
 import type { Metadata } from "next";
 import PhotoGrid from "./_components/PhotoGrid";
-import VideoList, { type Video } from "./_components/VideoList";
 import { photos } from "./_components/photos";
 
 export const metadata: Metadata = {
   title: "גלריה - קבוצת שורשים",
   description:
-    "תמונות וסרטונים מהחלוקות של קבוצת שורשים לפני החגים: שוברי מזון, זרי פרחים ומתנדבים שמביאים חג לקשישים, לניצולי שואה ולמשפחות בתל אביב-יפו.",
+    "תמונות מהחלוקות של קבוצת שורשים לפני החגים: שוברי מזון, זרי פרחים ומתנדבים שמביאים חג לקשישים, לניצולי שואה ולמשפחות בתל אביב-יפו.",
   openGraph: {
     title: "גלריה - קבוצת שורשים",
-    description: "התמונות. האנשים. הנתינה.",
+    description: "קבוצת שורשים בתמונות.",
     images: [{ url: "/team-4/gallery-17.webp", width: 1600, height: 1066 }],
   },
 };
 
-const videos: Video[] = [
-  { id: "f1UnjK9aFZQ", title: "ערוץ 2, כתבה של אילן לוקאץ' - פסח תשע\"ז, \"מבצע ארז\"" },
-  { id: "oVSpQIApY0E", title: "תמי שכנאי - ראיון אצל אלון גל" },
-  { id: "tk9eP8PQFSI", title: "סעודת מלאכים בגיא פינס" },
-  { id: "ZFW9Bcb1mSU", title: "קבוצת שורשים, פסח תשע\"ה - 2015" },
-  { id: "RWL1l5l004o", title: "שגב משה עם קבוצת שורשים, ראש השנה 2008" },
-];
-
 const LINKS = {
   facebook: "https://www.facebook.com/ShorashimGroup",
   instagram: "https://www.instagram.com/shorashimgroup",
-  youtube: "https://www.youtube.com/channel/UC7Kne06-eFrv2vb2Lo5oi2A",
 };
 
 // הכותרות בעמוד הזה ב-Talent ולא ב-Discovery: בפונט Discovery לאות מ' יש חריץ שנראה כמו חור.
@@ -48,14 +38,6 @@ const pageStyles = `
 @keyframes g-float{to{translate:0 -10px}}
 @media (max-width:1023px){.g-mark{display:none}}
 @media (prefers-reduced-motion:reduce){.g-mark{animation:none}}
-/* שורות התמונות הנעות */
-.g-track{display:flex;width:max-content;animation:g-marq linear infinite}
-.g-track>li{padding-right:12px}
-@media (min-width:768px){.g-track>li{padding-right:16px}}
-.g-track.g-rev{animation-direction:reverse}
-@keyframes g-marq{to{transform:translateX(-50%)}}
-.g-row:hover .g-track,.g-row:focus-within .g-track,.g-paused .g-track{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.g-track{animation:none}.g-row{overflow-x:auto}.g-dup,.g-pause{display:none}}
 `;
 
 export default function GalleryPage() {
@@ -78,15 +60,15 @@ export default function GalleryPage() {
       </header>
 
       {/* תמונות */}
-      <section aria-labelledby="h-photos" className="w-full pb-16 md:pb-24">
-        <div className="mx-auto mb-6 flex w-full max-w-[1360px] flex-wrap items-end justify-between gap-4 px-5 md:px-10">
+      <section aria-labelledby="h-photos" className="mx-auto w-full max-w-[1360px] px-5 pb-16 md:px-10 md:pb-24">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <h2 id="h-photos" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)] text-[var(--night)]">
             רגעים מהחלוקות
           </h2>
           <p className="text-base text-[var(--ink-2)]">לחצו על תמונה כדי להגדיל אותה ולראות את שם הצלם.</p>
         </div>
         <PhotoGrid photos={photos} />
-        <p className="mx-auto flex w-full max-w-[1360px] flex-wrap gap-x-6 gap-y-2 px-5 pt-8 text-base md:px-10">
+        <p className="flex flex-wrap gap-x-6 gap-y-2 pt-8 text-base">
           <span className="text-[var(--ink-2)]">עוד תמונות מכל החלוקות:</span>
           <a href={LINKS.facebook} target="_blank" rel="noopener" className="font-semibold text-[var(--forest)] underline underline-offset-4">
             באלבומים שלנו בפייסבוק
@@ -95,21 +77,6 @@ export default function GalleryPage() {
             באינסטגרם
           </a>
         </p>
-      </section>
-
-      {/* וידאו */}
-      <section aria-labelledby="h-videos" className="bg-[var(--stone)]/50 py-16 md:py-24">
-        <div className="mx-auto w-full max-w-[1360px] px-5 md:px-10">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="h-videos" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)] text-[var(--night)]">
-              כתבות וסרטונים
-            </h2>
-            <a href={LINKS.youtube} target="_blank" rel="noopener" className="text-base font-semibold text-[var(--forest)] underline underline-offset-4">
-              לערוץ היוטיוב שלנו
-            </a>
-          </div>
-          <VideoList videos={videos} />
-        </div>
       </section>
 
       {/* הנעה לפעולה */}
