@@ -4,6 +4,7 @@
 
 import Image from "next/image";
 import { site } from "@/app/_shared/content";
+import VolunteerForm from "./VolunteerForm";
 
 // הצורות של השפה העיצובית: הסימן של הלוגו כמסכה על צבע, כמו בדף הבית
 const styles = `
@@ -120,6 +121,9 @@ export default function Contact() {
           </figure>
         </div>
       </section>
+
+      {/* הטופס מדף הבית: "נשמח להכיר" (בלחיצה נפתח וואטסאפ עם הפרטים) */}
+      <VolunteerForm whatsappChat={site.whatsapp_chat} whatsappGroup={site.whatsapp_group} />
 
       {/* רשתות ועוד */}
       <section aria-labelledby="h-follow" className="bg-[var(--night)] text-[var(--paper)]">
