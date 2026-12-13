@@ -320,7 +320,7 @@ export const html = `<main id="main">
       <p data-r ${E("follow_text")}>${T("follow_text")}</p>
       <div class="socials" data-r>
         <a class="btn" href="https://www.instagram.com/shorashimgroup" target="_blank" rel="noopener"><span dir="ltr">@shorashimgroup</span><span class="ar"><svg><use href="#i-ig"/></svg></span></a>
-        <a class="btn btn--ghost" href="https://wa.me/972557754004" target="_blank" rel="noopener" ${E("follow_btn")}>${T("follow_btn")}</a>
+        <a class="btn btn--ghost" href="https://chat.whatsapp.com/LviJQCPW6BEHGpJ0s2HA9U" target="_blank" rel="noopener" ${E("follow_btn")}>${T("follow_btn")}</a>
       </div>
     </div>
     <!-- זמני: תמונות מהאתר הישן. בבנייה: פיד אינסטגרם או 6 תמונות אחרונות -->
