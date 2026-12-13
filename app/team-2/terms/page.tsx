@@ -1,7 +1,7 @@
 // תקנון האתר. שייך לצוות 2 (צוות תרומה). כל מה שבתיקייה team-2 שייך לצוות 2 בלבד.
 // קומפוננטות של הצוות: app/team-2/_components · תמונות: public/team-2
 // הכתובת באתר: /terms
-// הטקסט מהתקנון באתר הקיים (old-site/pages/תקנון-אתר-ומדיניות-פרטיות.md). מדיניות הפרטיות בעמוד /privacy של צוות 3.
+// הטקסט מהתקנון באתר הקיים (מהאתר הקודם של העמותה). מדיניות הפרטיות בעמוד /privacy של צוות 3.
 import type { Metadata } from "next";
 import Link from "next/link";
 import "../_components/donate.css";
