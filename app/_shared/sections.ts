@@ -1,6 +1,6 @@
 // רשימת החלקים של האתר - ממנה נבנים התפריט ודף הבית.
 // כל צוות משנה רק את השורה שלו: שם החלק בתפריט והכתובת שלו.
-// (אם צוות משנה את שם התיקייה שלו, למשל מ-team-2 ל-about, מעדכנים כאן את href.)
+// הכתובות היפות (/about וכו') מופנות לתיקיות הצוותים ב-next.config.ts. התיקיות נשארות team-1 עד team-4.
 
 export type Section = {
   team: 1 | 2 | 3 | 4;
@@ -9,10 +9,10 @@ export type Section = {
 };
 
 export const sections: Section[] = [
-  { team: 1, title: "החלק של צוות 1", href: "/team-1" },
-  { team: 2, title: "החלק של צוות 2", href: "/team-2" },
-  { team: 3, title: "החלק של צוות 3", href: "/team-3" },
-  { team: 4, title: "החלק של צוות 4", href: "/team-4" },
+  { team: 1, title: "אודות", href: "/about" },
+  { team: 2, title: "תרומה", href: "/donate" },
+  { team: 3, title: "התנדבות וקשר", href: "/volunteer" },
+  { team: 4, title: "גלריה ותקשורת", href: "/gallery" },
 ];
 
 // שם האתר, מופיע בתפריט. נקבע יחד בבוקר.
