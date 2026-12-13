@@ -2,6 +2,9 @@
 # כל שמירה כאן נשמרת כקומיט בגיטהב, ווורסל מפרסם את האתר מחדש תוך דקה-שתיים.
 # מי יכול להיכנס: כל מי שיש לו הרשאת כתיבה לריפו Roots-Hackathon/site.
 
+# בפיתוח מקומי בלבד (localhost + npx decap-server): עורכים קבצים במחשב בלי להתחבר לגיטהב. באתר החי אין לזה השפעה.
+local_backend: true
+
 backend:
   name: github
   repo: Roots-Hackathon/site
@@ -71,19 +74,22 @@ collections:
           - { name: tax_note, label: שורת זיכוי מס, required: false }
 
       - name: people
-        label: חברי העמותה, צלמים ושותפים
+        label: חברי העמותה, צלמים ושותפים (עמוד אודות)
         file: content/people.json
         fields:
           - name: people
             label: חברי העמותה
+            label_singular: חבר/ת עמותה
+            hint: הסדר כאן הוא הסדר בעמוד אודות. גוררים כדי לשנות סדר.
             widget: list
-            summary: "{{fields.name_he}}"
+            summary: "{{fields.name}}"
             fields:
-              - { name: name_he, label: שם }
-              - { name: bio_he, label: על עצמי, widget: text }
+              - { name: name, label: שם }
+              - { name: role, label: תפקיד בעמותה, hint: "למשל: יו\"ר העמותה. משאירים ריק אם אין", required: false }
+              - { name: photo, label: תמונה, hint: "תמונה מרובעת, הפנים במרכז", required: false, widget: image, media_folder: /public/team-1/members, public_folder: /team-1/members }
+              - { name: bio, label: על עצמי, hint: שורה ריקה מתחילה פסקה חדשה, widget: text }
               - { name: name_en, label: שם באנגלית, required: false }
               - { name: bio_en, label: על עצמי באנגלית, widget: text, required: false }
-              - { name: photo, label: תמונה, widget: image, required: false }
           - name: photographers
             label: צלמי העמותה
             widget: list
@@ -105,22 +111,20 @@ collections:
         label: גלריה
         file: content/gallery.json
         fields:
-          - name: albums
-            label: אלבומים
+          - name: photos
+            label: תמונות
+            label_singular: תמונה
+            hint: "הסדר כאן הוא הסדר בגלריה. מומלץ להעלות תמונות עד 1MB (רוחב 1600 פיקסל)."
             widget: list
-            summary: "{{fields.title}} ({{fields.date}})"
+            summary: "{{fields.caption}}"
             fields:
-              - { name: title, label: שם האלבום }
-              - { name: date, label: תאריך, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
-              - { name: description, label: תיאור קצר, widget: text, required: false }
-              - { name: cover, label: תמונת שער, widget: image }
-              - name: images
-                label: תמונות
-                widget: list
-                fields:
-                  - { name: image, label: תמונה, widget: image }
-                  - { name: alt, label: תיאור התמונה (לנגישות) }
-              - { name: facebook_link, label: קישור לאלבום בפייסבוק, required: false }
+              - { name: image, label: תמונה, widget: image, media_folder: /public/team-4, public_folder: /team-4 }
+              - { name: alt, label: תיאור התמונה (לנגישות), hint: "מה רואים בתמונה, במשפט אחד. למשל: מתנדבת מגישה זר פרחים לקשישה" }
+              - { name: caption, label: תגית קצרה, hint: "2-3 מילים, למשל: ורדים לחג" }
+              - { name: credit, label: שם הצלם, hint: רק אם יש סימן מים של הצלם על התמונה, required: false }
+              - { name: orientation, label: כיוון התמונה, widget: select, default: landscape, options: [{ label: לרוחב, value: landscape }, { label: לאורך, value: portrait }] }
+              - { name: width, label: רוחב, widget: hidden, required: false }
+              - { name: height, label: גובה, widget: hidden, required: false }
 
       - name: media
         label: מהתקשורת

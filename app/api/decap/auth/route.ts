@@ -13,7 +13,8 @@ export async function GET(req: NextRequest) {
   const state = crypto.randomUUID();
   const url = new URL("https://github.com/login/oauth/authorize");
   url.searchParams.set("client_id", clientId);
-  url.searchParams.set("scope", "repo,user");
+  // הריפו ציבורי, אז מספיקה הרשאה לריפו ציבורי (ולא לכל הריפואים הפרטיים של המשתמש).
+  url.searchParams.set("scope", "public_repo,read:user");
   url.searchParams.set("state", state);
   url.searchParams.set("redirect_uri", `${req.nextUrl.origin}/api/decap/callback`);
   const res = NextResponse.redirect(url);

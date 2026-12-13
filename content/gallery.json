@@ -1,3 +1,220 @@
 {
-  "albums": []
+  "photos": [
+    {
+      "image": "/team-4/new-14.webp",
+      "alt": "מתנדב מנשק קשישה על הלחי ומגיש לה זר ורדים",
+      "caption": "ורדים לחג",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 660
+    },
+    {
+      "image": "/team-4/new-35.webp",
+      "alt": "זרי ורדים צהובים ושובר מתנה לחג, מוכנים לחלוקה",
+      "caption": "שובר וזר",
+      "credit": "",
+      "orientation": "portrait",
+      "width": 1067,
+      "height": 1600
+    },
+    {
+      "image": "/team-4/new-136.webp",
+      "alt": "מתנדבים אורזים חבילות מזון באולם גדול",
+      "caption": "אורזים",
+      "credit": "Tsur Richter-Levin",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-124.webp",
+      "alt": "חיבוק חם בסלון של קשישה",
+      "caption": "חיבוק",
+      "credit": "Eyal Yasski-Weiss",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 639
+    },
+    {
+      "image": "/team-4/new-16.webp",
+      "alt": "ארבע מתנדבות בחולצות קבוצת שורשים מחזיקות פרחים לפני החלוקה",
+      "caption": "המתנדבות",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/gallery-17.webp",
+      "alt": "מתנדבת מגישה עציץ ושובר לחג לקשישה בביתה",
+      "caption": "ביקור בית",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-181.webp",
+      "alt": "ארגזי מזון מסודרים לחלוקה, עם שלט לניצולי שואה",
+      "caption": "לניצולי השואה",
+      "credit": "Tomer Jacobson",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1060
+    },
+    {
+      "image": "/team-4/new-89.webp",
+      "alt": "מתנדב מגיש זר פרחים לקשיש בביתו",
+      "caption": "פרחים הביתה",
+      "credit": "Eyal Yasski-Weiss",
+      "orientation": "landscape",
+      "width": 900,
+      "height": 600
+    },
+    {
+      "image": "/team-4/new-125.webp",
+      "alt": "חיילים משטחים ארגזים ריקים אחרי יום אריזה",
+      "caption": "אחרי האריזה",
+      "credit": "Eyal Yasski-Weiss",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 639
+    },
+    {
+      "image": "/team-4/gallery-09.webp",
+      "alt": "מתנדבת מוסרת שובר מזון לנהגת דרך חלון הרכב",
+      "caption": "שובר לחג",
+      "credit": "J. Ron",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "image": "/team-4/new-95.webp",
+      "alt": "מתנדבת מגישה זר פרחים לקשישה ומחייכת אליה",
+      "caption": "מפגש",
+      "credit": "",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 660
+    },
+    {
+      "image": "/team-4/new-13.webp",
+      "alt": "קבוצת מתנדבים באולם, מול שורות של ארגזים ריקים",
+      "caption": "לפני שמתחילים",
+      "credit": "Tsur Richter-Levin",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-129.webp",
+      "alt": "מתנדב מביא ארגז מזון אל תוך הבית",
+      "caption": "עד הדלת",
+      "credit": "Eyal Yasski-Weiss",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "image": "/team-4/new-178.webp",
+      "alt": "קשיש מחייך ומקבל זר פרחים",
+      "caption": "שמחת חג",
+      "credit": "",
+      "orientation": "portrait",
+      "width": 839,
+      "height": 1183
+    },
+    {
+      "image": "/team-4/new-98.webp",
+      "alt": "שורות ארוכות של ארגזי מזון ארוזים במחסן",
+      "caption": "המחסן",
+      "credit": "Idan Peled",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-12.webp",
+      "alt": "מתנדבת מחבקת ומנשקת קשישה בפתח ביתה",
+      "caption": "בפתח הבית",
+      "credit": "Tsur Richter-Levin",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-99.webp",
+      "alt": "מתנדבים מעמיסים ארגז מזון לרכב",
+      "caption": "מעמיסים",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "image": "/team-4/gallery-21.webp",
+      "alt": "קשישה מריחה את העציץ שקיבלה מהמתנדבים",
+      "caption": "ריח של חג",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-127.webp",
+      "alt": "שוטרים ומתנדבים חוגגים בסוף יום אריזה",
+      "caption": "ביחד",
+      "credit": "Eyal Yasski-Weiss",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 639
+    },
+    {
+      "image": "/team-4/new-180.webp",
+      "alt": "מתנדבים מבקרים קשישה בביתה ומביאים לה פרחים",
+      "caption": "ביקור",
+      "credit": "Ronen Dvash",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-21.webp",
+      "alt": "מתנדבת מדברת עם נהגת דרך חלון הרכב בזמן החלוקה",
+      "caption": "חלוקה ברכב",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/new-126.webp",
+      "alt": "חיבוק בפתח הבית, עם זר ורדים ביד",
+      "caption": "תודה",
+      "credit": "Eyal Yasski-Weiss",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 639
+    },
+    {
+      "image": "/team-4/new-131.webp",
+      "alt": "מתנדבות בביקור בית בסלון של משפחה",
+      "caption": "בסלון",
+      "credit": "Eyal Yasski-Weiss",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 639
+    },
+    {
+      "image": "/team-4/gallery-30.webp",
+      "alt": "מתנדב מסדר מגשי צמחים ליד הרכב לפני החלוקה",
+      "caption": "צמחים לחג",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    }
+  ]
 }
