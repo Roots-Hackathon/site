@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { css, headerHtml, footerHtml, headScripts } from "./_shared/chrome";
 import ChromeScripts from "./_shared/ChromeScripts";
+import HebrewWrap from "./_shared/HebrewWrap";
 import A11yWidget from "./team-3/_components/a11y/A11yWidget";
 import { prepaint } from "./team-3/_components/a11y/settings";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <div dangerouslySetInnerHTML={{ __html: footerHtml }} style={{ display: "contents" }} />
         <ChromeScripts />
+        <HebrewWrap />
         <A11yWidget />
       </body>
     </html>
