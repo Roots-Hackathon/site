@@ -1,6 +1,132 @@
 {
   "photos": [
     {
+      "image": "/team-4/q-01.webp",
+      "alt": "מתנדבים צוחקים עם קשישה בביתה, שמחזיקה שובר לחג ועציץ",
+      "caption": "ביקור לחג",
+      "credit": "פליישמן",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "image": "/team-4/q-02.webp",
+      "alt": "מתנדבת מגישה זר חמניות דרך חלון של מכונית",
+      "caption": "חמניות",
+      "credit": "J. Ron",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "image": "/team-4/q-03.webp",
+      "alt": "מתנדב ומתנדבת מגישים לקשישה שובר ועציץ בסלון שלה",
+      "caption": "שובר ועציץ",
+      "credit": "פליישמן",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "image": "/team-4/q-04.webp",
+      "alt": "מתנדב לצד קשיש שמחזיק ורד צהוב ושובר לחג",
+      "caption": "ורד צהוב",
+      "credit": "J. Ron",
+      "orientation": "portrait",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "image": "/team-4/q-05.webp",
+      "alt": "מתנדבת מוסרת דף מסלול למתנדב על אופנוע ליד המכוניות",
+      "caption": "יוצאים לחלוקה",
+      "credit": "",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/q-06.webp",
+      "alt": "שורת מכוניות של מתנדבים ממתינה ליציאה לחלוקה",
+      "caption": "תור החלוקה",
+      "credit": "",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "image": "/team-4/q-07.webp",
+      "alt": "מתנדבת בחולצת \"מתנדבים בקהילה - קבוצת שורשים\" בנקודת היציאה",
+      "caption": "מתנדבים בקהילה",
+      "credit": "J. Ron",
+      "orientation": "portrait",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "image": "/team-4/q-08.webp",
+      "alt": "מתנדב מחייך ליד ההגה, בדרך לחלוקה",
+      "caption": "בדרך לחלוקה",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/q-09.webp",
+      "alt": "מתנדבת מחבקת קשישה שמחזיקה עציץ בביתה",
+      "caption": "עציץ לחג",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "image": "/team-4/q-10.webp",
+      "alt": "שלוש מתנדבות בחולצות שורשים בודקות יחד את רשימת הכתובות",
+      "caption": "תכנון מסלול",
+      "credit": "J. Ron",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "image": "/team-4/q-11.webp",
+      "alt": "מתנדבת מחבקת קשיש שמחזיק עציץ רוזמרין ושובר לחג",
+      "caption": "רוזמרין ושובר",
+      "credit": "J. Ron",
+      "orientation": "portrait",
+      "width": 1280,
+      "height": 1600
+    },
+    {
+      "image": "/team-4/q-12.webp",
+      "alt": "צוות המתנדבים בתמונה קבוצתית ליד שולחן העציצים",
+      "caption": "הצוות",
+      "credit": "J. Ron",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "image": "/team-4/q-13.webp",
+      "alt": "מתנדבות צוחקות במכונית לפני היציאה לחלוקה",
+      "caption": "במכונית",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "image": "/team-4/q-14.webp",
+      "alt": "מתנדב מגיש מעטפה עם שובר לחג לקשישה על הספה בביתה",
+      "caption": "שובר לחג",
+      "credit": "Lizzy Shaanan",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1067
+    },
+    {
       "image": "/team-4/new-14.webp",
       "alt": "מתנדב מנשק קשישה על הלחי ומגיש לה זר ורדים",
       "caption": "ורדים לחג",
