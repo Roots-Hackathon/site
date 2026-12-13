@@ -46,7 +46,7 @@ export default function GalleryPage() {
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />
 
       {/* פתיחה: הטקסט מימין, הצורות של השפה העיצובית בצד שמאל */}
-      <header className="relative mx-auto w-full max-w-[1360px] overflow-x-clip px-5 pb-10 pt-14 md:px-10 md:pb-14 md:pt-20">
+      <header className="wrap relative overflow-x-clip pb-10 pt-14 md:pb-14 md:pt-20">
         <span aria-hidden="true" className="g-mark m1" />
         <span aria-hidden="true" className="g-mark m2" />
         <span aria-hidden="true" className="g-mark m3" />
@@ -60,7 +60,7 @@ export default function GalleryPage() {
       </header>
 
       {/* תמונות */}
-      <section aria-labelledby="h-photos" className="mx-auto w-full max-w-[1360px] px-5 pb-16 md:px-10 md:pb-24">
+      <section aria-labelledby="h-photos" className="wrap pb-16 md:pb-24">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <h2 id="h-photos" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)] text-[var(--night)]">
             רגעים מהחלוקות
@@ -81,7 +81,7 @@ export default function GalleryPage() {
 
       {/* הנעה לפעולה */}
       <section aria-labelledby="h-cta" className="bg-[var(--night)] py-16 text-[var(--paper)] md:py-20">
-        <div className="mx-auto flex w-full max-w-[1360px] flex-col items-start gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-10">
+        <div className="wrap flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <h2 id="h-cta" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)]">רוצים להיות בתמונה הבאה?</h2>
           <div className="flex flex-wrap gap-3">
             <a href="/donate" className="inline-flex min-h-14 items-center rounded-full bg-[var(--pink)] px-7 text-lg font-semibold text-[var(--paper)] transition hover:brightness-110">

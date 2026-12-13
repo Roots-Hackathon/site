@@ -4,7 +4,7 @@
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-16">
+    <main className="wrap py-16">
       <h1 className="text-3xl font-bold">מדיניות פרטיות</h1>
       <p className="mt-4 text-lg opacity-70">כאן צוות התנדבות וקשר בונה את מדיניות הפרטיות.</p>
     </main>

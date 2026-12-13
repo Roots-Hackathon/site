@@ -35,7 +35,8 @@
   flex: 1;
 }
 .t1-about h1, .t1-about h2, .t1-about h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.08; margin: 0; }
-.t1-wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gut); }
+/* אותו רוחב כמו דף הבית (.wrap בעיצוב המשותף) */
+.t1-wrap { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; }
 
 /* ---------- ראש העמוד ---------- */
 .t1-hero { padding-block: clamp(16px, 3vw, 32px) 0; }

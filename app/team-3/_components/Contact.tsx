@@ -65,7 +65,7 @@ export default function Contact() {
       <style dangerouslySetInnerHTML={{ __html: styles }} />
 
       {/* פתיחה: טקסט ודרכי קשר מימין, תמונה עם הצורות משמאל */}
-      <section aria-labelledby="h-contact" className="mx-auto grid w-full max-w-[1360px] items-center gap-12 overflow-x-clip px-5 pb-16 pt-14 md:px-10 md:pb-24 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+      <section aria-labelledby="h-contact" className="wrap grid items-center gap-12 overflow-x-clip pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
           {/* רווחים בפסקאות כ-padding: העיצוב המשותף מאפס margin של p */}
           <p className="pb-5 font-semibold text-[var(--forest)]">יצירת קשר</p>
@@ -127,7 +127,7 @@ export default function Contact() {
 
       {/* רשתות ועוד */}
       <section aria-labelledby="h-follow" className="bg-[var(--night)] text-[var(--paper)]">
-        <div className="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-8 px-5 py-14 md:px-10 md:py-20">
+        <div className="wrap flex flex-wrap items-center justify-between gap-8 py-14 md:py-20">
           <div>
             <h2 id="h-follow" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)]">
               יש לכם עוד משהו להגיד לנו?

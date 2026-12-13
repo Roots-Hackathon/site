@@ -226,7 +226,9 @@ html.shr-on .a11y-w .a11y-reset:focus-visible { border-radius: 999px; }
 
 /* ========== 4. עמוד ההצהרה ========== */
 
-html.shr-on .a11y-page { width: min(100% - 2 * var(--gut), 46rem); margin-inline: auto; padding-block: clamp(48px, 7vw, 96px); }
+/* המכל ברוחב של דף הבית; הטקסט בעמודה קריאה שמתחילה מאותו קו */
+html.shr-on .a11y-page > * { max-width: 46rem; }
+html.shr-on .a11y-page { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; padding-block: clamp(48px, 7vw, 96px); }
 html.shr-on .a11y-page h1 { color: var(--night); font-size: var(--t-h2); }
 html.shr-on .a11y-page h1 + p { margin-top: 1.2em; }
 html.shr-on .a11y-page h2 { margin-block: 2.2em .5em; color: var(--night); font-size: var(--t-h3); }
