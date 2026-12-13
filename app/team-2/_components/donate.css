@@ -139,8 +139,10 @@
 .dn-thanks .actions .dn-btn--ghost{color:var(--paper);border-color:rgba(246,243,238,.5)}
 
 /* ===== הצטרפו אלינו ===== */
-.dn-join-ways{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:.98rem;color:rgba(246,243,238,.82)}
-.dn-join-ways b{font-weight:600;color:var(--paper);background:rgba(117,165,137,.22);border-radius:999px;padding:6px 12px}
+.dn-hero h1.dn-join-h1{max-width:none;font-size:clamp(2.1rem,1.2rem + 4vw,4.6rem)}
+.dn-hero h1.dn-join-h1 em{white-space:nowrap}
+.dn .dn-join-ways{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:32px;font-size:.98rem;color:rgba(246,243,238,.82)}
+.dn .dn-join-ways b{font-weight:600;color:var(--paper);background:rgba(117,165,137,.22);border-radius:999px;padding:6px 12px}
 .dn-hero .photo .dn-join-photo{object-position:center 30%}
 .dn-join-box{display:grid;gap:0}
 .dn-join-box > .dn-btn{margin-top:20px}

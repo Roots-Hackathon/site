@@ -13,7 +13,7 @@ export default function JoinHero() {
         <div className="panel">
           <div className="copy">
             <p className="dn-eyebrow">חלוקת תווי הקנייה ל{JOIN_EVENT.holiday}</p>
-            <h1 id="h-join">
+            <h1 id="h-join" className="dn-join-h1">
               התו הוא הסיבה. <em>המשמעות היא בדרך.</em>
             </h1>
             <p className="lede">
