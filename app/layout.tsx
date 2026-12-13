@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "./_shared/Nav";
+import Footer from "./_shared/Footer";
 import "./globals.css";
 
 // קובץ משותף. שייך לצוות שאחראי על "המשותף" לפי TEAMS.md.
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Nav />
         <div className="flex flex-1 flex-col">{children}</div>
+        <Footer />
       </body>
     </html>
   );
