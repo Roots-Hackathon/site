@@ -1,8 +1,8 @@
 // לאן הכסף הולך: שובר, זר, ו-100% מגיע אליהם
 import Image from "next/image";
 import { t, e } from "./donateText";
-import voucher from "../../../public/team-2/gift-voucher.webp";
-import flowers from "../../../public/team-2/gift-flowers.webp";
+import voucher from "../../../public/team-2/q-voucher.webp";
+import flowers from "../../../public/team-2/q-flowers.webp";
 
 export default function WhereItGoes() {
   return (

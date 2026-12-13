@@ -181,7 +181,7 @@ export default function EnglishPage() {
           <div className="grid">
             <article className="gift rv">
               <span className="ph sq" style={{ ["--r" as string]: "-4deg" }}>
-                <img src="/home/gift-voucher.webp" alt="A holiday food voucher in an envelope" loading="lazy" width={900} height={1125} />
+                <img src="/team-2/q-voucher.webp" alt="A volunteer hands a holiday voucher envelope to an elderly woman at home" loading="lazy" width={900} height={1125} />
               </span>
               <div>
                 <h3>A holiday food voucher</h3>
@@ -193,7 +193,7 @@ export default function EnglishPage() {
             </article>
             <article className="gift rv">
               <span className="ph sq" style={{ ["--r" as string]: "5deg" }}>
-                <img src="/home/gift-flowers.webp" alt="A bouquet of colorful flowers" loading="lazy" width={900} height={1125} />
+                <img src="/team-2/q-flowers.webp" alt="A volunteer hands a bouquet of sunflowers through a car window" loading="lazy" width={900} height={1125} />
               </span>
               <div>
                 <h3>A plant or a bouquet</h3>
