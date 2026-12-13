@@ -47,9 +47,9 @@
   display: grid; gap: 40px; align-items: center;
 }
 .t1-eyebrow { font-size: 1rem; color: var(--mint); font-weight: 600; letter-spacing: 0.02em; }
-.t1-hero h1 { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem); margin-top: 10px; }
+.t1-about .t1-hero h1 { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem); margin-top: 10px; }
 .t1-hero h1 span { display: block; font-weight: 300; color: var(--mint); }
-.t1-hero-lead { margin-top: 22px; max-width: 34ch; opacity: 0.9; }
+.t1-about .t1-hero-lead { margin-top: 22px; max-width: 34ch; opacity: 0.9; }
 .t1-hero-pics { position: relative; min-height: 300px; }
 .t1-blob { position: absolute; border-radius: 28px; }
 .t1-blob.pink { background: var(--pink); width: 92px; height: 92px; inset-block-start: -10px; inset-inline-end: 2%; transform: rotate(18deg); }
@@ -73,12 +73,12 @@
 .t1-story { padding-block: var(--sec); }
 .t1-story-grid { display: grid; gap: 22px; }
 .t1-card { border-radius: var(--r); padding: clamp(24px, 3.2vw, 40px); }
-.t1-card h3 { font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem); margin-block-end: 12px; }
+.t1-about .t1-card h3 { font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem); margin-block-end: 12px; }
 .t1-card.dark { background: var(--night); color: var(--paper); }
 .t1-card.sand { background: var(--stone); color: var(--ink); }
 .t1-card.mint { background: var(--mint); color: var(--night); }
 .t1-card p { margin: 0; }
-.t1-legal { margin-top: 26px; font-size: 0.9rem; color: var(--ink-2); max-width: 70ch; }
+.t1-about .t1-legal { margin-top: 26px; font-size: 0.9rem; color: var(--ink-2); max-width: 70ch; }
 @media (min-width: 900px) { .t1-story-grid { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- חברי העמותה ---------- */
@@ -95,8 +95,8 @@
 .t1-avatar::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px dashed var(--mint); }
 .t1-avatar img, .t1-avatar .t1-initial { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; display: block; }
 .t1-initial { display: flex !important; align-items: center; justify-content: center; background: var(--mint); color: var(--night); font-family: var(--f-display); font-weight: 700; font-size: 3.4rem; }
-.t1-member h3 { margin-top: 22px; font-size: 1.5rem; color: var(--night); }
-.t1-role { margin-top: 10px; background: var(--pink); color: var(--paper); font-size: 0.85rem; font-weight: 600; padding: 3px 14px; border-radius: 999px; }
+.t1-about .t1-member h3 { margin-top: 22px; font-size: 1.5rem; color: var(--night); }
+.t1-about .t1-role { margin-top: 10px; background: var(--pink); color: var(--paper); font-size: 0.85rem; font-weight: 600; padding: 3px 14px; border-radius: 999px; }
 .t1-bio { margin-top: 14px; color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; }
 .t1-bio p { margin: 0 0 8px; }
 
