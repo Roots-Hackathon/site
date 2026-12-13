@@ -20,7 +20,7 @@ export default function WhereItGoes() {
         <div className="cards">
           <article className="card">
             <div className="img">
-              <Image src={voucher} alt={t("card_voucher_alt")} {...e("card_voucher_alt", "alt")} fill sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" placeholder="blur" />
+              <Image src={voucher} alt={t("card_voucher_alt")} {...e("card_voucher_alt", "alt")} fill style={{ objectPosition: "50% 12%" }} sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" placeholder="blur" />
             </div>
             <div className="body">
               <h3 {...e("card_voucher_title")}>{t("card_voucher_title")}</h3>
