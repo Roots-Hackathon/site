@@ -157,7 +157,7 @@ export const html = `<main id="main">
         <p ${E("give_1_text")}>${T("give_1_text")}</p>
       </article>
       <article class="gift gift--flower" data-r>
-        <figure class="gpic" style="--r:4deg"><span class="gbk" aria-hidden="true"></span><span class="gfr"><img src="/home/ig-rose.webp" alt="${T("give_2_img_alt")}" width="963" height="792" style="object-position:55% 40%" loading="lazy" ${E("give_2_img_alt")} data-edit-attr="alt"></span></figure>
+        <figure class="gpic" style="--r:4deg"><span class="gbk" aria-hidden="true"></span><span class="gfr"><img src="/home/photos/q-rose.webp" alt="${T("give_2_img_alt")}" width="1200" height="1600" style="object-position:50% 32%" loading="lazy" ${E("give_2_img_alt")} data-edit-attr="alt"></span></figure>
         <h3 ${E("give_2_title")}>${T("give_2_title")}</h3>
         <p ${E("give_2_text")}>${T("give_2_text")}</p>
       </article>
@@ -235,11 +235,11 @@ export const html = `<main id="main">
       <a class="btn btn--ghost" href="/gallery" data-r ${E("gal_btn")}>${T("gal_btn")}</a>
     </div>
     <div class="bento" data-r>
-      <figure class="g1"><img src="/home/photos/9e433ef1b4.jpg" alt="${T("gal_1_alt")}" loading="lazy" ${E("gal_1_alt")} data-edit-attr="alt"><figcaption ${E("gal_1_caption")}>${T("gal_1_caption")}</figcaption></figure>
-      <figure><img src="/home/photos/3b4177d33c.jpg" alt="${T("gal_2_alt")}" loading="lazy" ${E("gal_2_alt")} data-edit-attr="alt"><figcaption ${E("gal_2_caption")}>${T("gal_2_caption")}</figcaption></figure>
-      <figure><img src="/home/photos/faec4bd5c0.jpg" alt="${T("gal_3_alt")}" loading="lazy" ${E("gal_3_alt")} data-edit-attr="alt"><figcaption ${E("gal_3_caption")}>${T("gal_3_caption")}</figcaption></figure>
-      <figure><img src="/home/photos/58cdc75b38.jpg" alt="${T("gal_4_alt")}" loading="lazy" ${E("gal_4_alt")} data-edit-attr="alt"><figcaption ${E("gal_4_caption")}>${T("gal_4_caption")}</figcaption></figure>
-      <figure><img src="/home/fb-plant.webp" alt="${T("gal_5_alt")}" loading="lazy" ${E("gal_5_alt")} data-edit-attr="alt"><figcaption ${E("gal_5_caption")}>${T("gal_5_caption")}</figcaption></figure>
+      <figure class="g1"><img src="/home/photos/9e433ef1b4.jpg" alt="${T("gal_1_alt")}" loading="lazy" ${E("gal_1_alt")} data-edit-attr="alt"></figure>
+      <figure><img src="/home/photos/3b4177d33c.jpg" alt="${T("gal_2_alt")}" loading="lazy" ${E("gal_2_alt")} data-edit-attr="alt"></figure>
+      <figure><img src="/home/photos/faec4bd5c0.jpg" alt="${T("gal_3_alt")}" loading="lazy" ${E("gal_3_alt")} data-edit-attr="alt"></figure>
+      <figure><img src="/home/photos/58cdc75b38.jpg" alt="${T("gal_4_alt")}" loading="lazy" ${E("gal_4_alt")} data-edit-attr="alt"></figure>
+      <figure><img src="/home/fb-plant.webp" alt="${T("gal_5_alt")}" loading="lazy" ${E("gal_5_alt")} data-edit-attr="alt"></figure>
     </div>
     <div class="tree-sc" aria-label="${T("gal_tree_label")}" ${E("gal_tree_label")} data-edit-attr="aria-label"><div class="tree" data-r>
       <svg class="tr-svg" viewBox="0 0 1000 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -259,14 +259,14 @@ export const html = `<main id="main">
       </g></svg>
       <i class="lf lf2" style="--x:6;--y:17.5;--c:var(--mint);--r:-40deg;--s:3.6"></i><i class="lf lf2" style="--x:20.5;--y:34.6;--c:var(--pink);--r:15deg;--s:2.2"></i><i class="lf lf2" style="--x:39.6;--y:2;--c:var(--sand);--r:-20deg;--s:2.8"></i><i class="lf lf2" style="--x:93.6;--y:3;--c:var(--pink);--r:30deg;--s:3"></i><i class="lf lf2" style="--x:84;--y:22.2;--c:var(--mint);--r:60deg;--s:2.4"></i><i class="lf lf2" style="--x:68;--y:48;--c:var(--sand);--r:-30deg;--s:2.2"></i>
       <i class="lf" style="--x:4;--y:43;--c:var(--mint);--r:-40deg;--s:3.4"></i><i class="lf" style="--x:14;--y:40;--c:var(--pink);--r:20deg;--s:2.2"></i><i class="lf" style="--x:15;--y:18;--c:var(--sand);--r:-70deg;--s:3"></i><i class="lf" style="--x:28.8;--y:11;--c:var(--pink);--r:-20deg;--s:2.6"></i><i class="lf" style="--x:42.8;--y:30.5;--c:var(--mint);--r:-60deg;--s:2.4"></i><i class="lf" style="--x:57.4;--y:34;--c:var(--sand);--r:40deg;--s:2.4"></i><i class="lf" style="--x:71.2;--y:11;--c:var(--mint);--r:30deg;--s:2.8"></i><i class="lf" style="--x:85;--y:18;--c:var(--pink);--r:70deg;--s:2.6"></i><i class="lf" style="--x:86;--y:40;--c:var(--sand);--r:-20deg;--s:2.2"></i><i class="lf" style="--x:96;--y:43;--c:var(--mint);--r:40deg;--s:3.4"></i>
-      <figure class="hang" data-b="lowL" style="--x:10;--y:47;--l:4cqw;--r:-3deg;--d:-1s;--e:.5s"><span class="str"></span><span class="fr"><img src="/home/photos/9e433ef1b4.jpg" alt="${T("gal_1_alt")}" loading="lazy" ${E("gal_1_alt")} data-edit-attr="alt"><figcaption ${E("gal_1_caption")}>${T("gal_1_caption")}</figcaption></span></figure>
-      <figure class="hang" data-b="highL" style="--x:27;--y:22;--l:11cqw;--r:2deg;--d:-3s;--e:.7s"><span class="str"></span><span class="fr"><img src="/home/photos/3b4177d33c.jpg" alt="${T("gal_2_alt")}" loading="lazy" ${E("gal_2_alt")} data-edit-attr="alt"><figcaption ${E("gal_2_caption")}>${T("gal_2_caption")}</figcaption></span></figure>
-      <figure class="hang hang--c" data-b="top" style="--x:50;--y:9.6;--l:3cqw;--r:-1.5deg;--d:-2s;--e:.9s"><span class="str"></span><span class="fr"><img src="/home/fb-plant.webp" alt="${T("gal_5_alt")}" loading="lazy" ${E("gal_5_alt")} data-edit-attr="alt"><figcaption ${E("gal_5_caption")}>${T("gal_5_caption")}</figcaption></span></figure>
-      <figure class="hang" data-b="highR" style="--x:73;--y:22;--l:9cqw;--r:3deg;--d:-4s;--e:1.1s"><span class="str"></span><span class="fr"><img src="/home/photos/faec4bd5c0.jpg" alt="${T("gal_3_alt")}" loading="lazy" ${E("gal_3_alt")} data-edit-attr="alt"><figcaption ${E("gal_3_caption")}>${T("gal_3_caption")}</figcaption></span></figure>
-      <figure class="hang" data-b="lowR" style="--x:90;--y:47;--l:5cqw;--r:-2deg;--d:-5s;--e:1.3s"><span class="str"></span><span class="fr"><img src="/home/photos/58cdc75b38.jpg" alt="${T("gal_4_alt")}" loading="lazy" ${E("gal_4_alt")} data-edit-attr="alt"><figcaption ${E("gal_4_caption")}>${T("gal_4_caption")}</figcaption></span></figure>
+      <figure class="hang" data-b="lowL" style="--x:10;--y:47;--l:4cqw;--r:-3deg;--d:-1s;--e:.5s"><span class="str"></span><span class="fr"><img src="/home/photos/9e433ef1b4.jpg" alt="${T("gal_1_alt")}" loading="lazy" ${E("gal_1_alt")} data-edit-attr="alt"></span></figure>
+      <figure class="hang" data-b="highL" style="--x:27;--y:22;--l:11cqw;--r:2deg;--d:-3s;--e:.7s"><span class="str"></span><span class="fr"><img src="/home/photos/3b4177d33c.jpg" alt="${T("gal_2_alt")}" loading="lazy" ${E("gal_2_alt")} data-edit-attr="alt"></span></figure>
+      <figure class="hang hang--c" data-b="top" style="--x:50;--y:9.6;--l:3cqw;--r:-1.5deg;--d:-2s;--e:.9s"><span class="str"></span><span class="fr"><img src="/home/fb-plant.webp" alt="${T("gal_5_alt")}" loading="lazy" ${E("gal_5_alt")} data-edit-attr="alt"></span></figure>
+      <figure class="hang" data-b="highR" style="--x:73;--y:22;--l:9cqw;--r:3deg;--d:-4s;--e:1.1s"><span class="str"></span><span class="fr"><img src="/home/photos/faec4bd5c0.jpg" alt="${T("gal_3_alt")}" loading="lazy" ${E("gal_3_alt")} data-edit-attr="alt"></span></figure>
+      <figure class="hang" data-b="lowR" style="--x:90;--y:47;--l:5cqw;--r:-2deg;--d:-5s;--e:1.3s"><span class="str"></span><span class="fr"><img src="/home/photos/58cdc75b38.jpg" alt="${T("gal_4_alt")}" loading="lazy" ${E("gal_4_alt")} data-edit-attr="alt"></span></figure>
     </div></div>
     <p class="tree-hint" aria-hidden="true" ${E("gal_tree_hint")}>${T("gal_tree_hint")}</p>
-    <p class="pcr" data-r><span ${E("gal_credits_1")}>${T("gal_credits_1")}</span><span class="ph" ${E("gal_credits_name")}>${T("gal_credits_name")}</span><span ${E("gal_credits_2")}>${T("gal_credits_2")}</span></p>
+    <p class="pcr" data-r><span ${E("gal_credits_1")}>${T("gal_credits_1")}</span><span ${E("gal_credits_2")}>${T("gal_credits_2")}</span></p>
   </div>
 </section>
 
