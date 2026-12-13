@@ -1,0 +1,238 @@
+/* נגישות. שייך לצוות 3.
+   צבעים, פונטים ופינות מגיעים ממשתני שפת העיצוב של האתר (app/_shared/chrome.ts): --night, --paper, --f-display... */
+
+/* ========== 1. מה כל הגדרה עושה לאתר ========== */
+
+html.a11y-size-1 { font-size: 115%; }
+html.a11y-size-2 { font-size: 130%; }
+
+/* ניגודיות גבוהה: משתני המותג הופכים לשחור ולבן */
+html.shr-on.a11y-hc:root {
+  --night: #000;
+  --forest: #000;
+  --ink: #000;
+  --ink-2: #000;
+  --paper: #fff;
+  --sand: #fff;
+  --stone: #fff;
+  --rose: #fff;
+  --mint: #a9ecc4;
+  --pink: #7a0f3c;
+  --line: #000;
+  --background: #fff;
+  --foreground: #000;
+  --brand: #000;
+  --brand-foreground: #fff;
+}
+html.shr-on.a11y-hc .ftr { background: #000; color: #fff; }
+html.shr-on.a11y-hc .hdr { background: #fff; backdrop-filter: none; }
+html.shr-on.a11y-hc :is(.opacity-50, .opacity-60, .opacity-70, .opacity-80, .opacity-90) { opacity: 1; }
+html.shr-on.a11y-hc :focus-visible { outline: 3px solid #000; box-shadow: 0 0 0 3px #fff, 0 0 0 9px #fff; }
+
+/* עצירת אנימציות: הכול מופיע מיד במצב הסופי שלו */
+html.a11y-still { scroll-behavior: auto !important; }
+html.a11y-still :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+html.shr-on.a11y-still [data-r] { opacity: 1 !important; transform: none !important; }
+html.shr-on.a11y-still .wd { opacity: 1 !important; }
+html.shr-on.a11y-still .hero * { --mx: 0 !important; --my: 0 !important; }
+html.shr-on.a11y-still .ig.mq { overflow-x: auto; }
+
+html.a11y-links a { text-decoration: underline 2px !important; text-underline-offset: .22em !important; }
+html.a11y-links :is(button, .btn):not(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+
+html.a11y-font body :not(svg, svg *) { font-family: Arial, "Arial Hebrew", "Segoe UI", sans-serif !important; }
+
+/* לפחות הערכים של WCAG 1.4.12 */
+html.a11y-lines body :is(p, li, dd, dt, blockquote, figcaption, label, legend, small) {
+  line-height: 1.85 !important;
+  letter-spacing: .12em !important;
+  word-spacing: .16em !important;
+}
+
+/* ========== 2. הכפתור ========== */
+
+.a11y-w { --edge: 16px; display: contents; }
+
+html.shr-on .a11y-btn {
+  position: fixed;
+  z-index: 61;
+  inset-inline-start: calc(var(--edge) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--paper);
+  box-shadow: 0 6px 20px rgb(17 54 40 / .3);
+  cursor: pointer;
+  transition: background .25s ease, bottom .35s ease;
+}
+html.shr-on .a11y-btn:hover { background: var(--pink); }
+.a11y-btn svg { width: 25px; height: 25px; fill: currentColor; }
+.a11y-dot {
+  position: absolute;
+  top: -2px;
+  inset-inline-end: -2px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--pink);
+}
+/* בטלפון: הכפתור עולה מעל הפס התחתון, ומפנה מקום לתפריט הפתוח */
+@media (max-width: 640px) {
+  html.shr-on:has(.mbar.show) .a11y-btn { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}
+html.shr-on:has(.mnav.open) .a11y-btn { visibility: hidden; }
+
+/* ========== 3. החלון ========== */
+
+html.shr-on .a11y-dlg {
+  position: fixed;
+  inset: auto;
+  inset-inline-start: calc(var(--edge) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+  width: min(20.5rem, 100vw - 2 * var(--edge));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--edge));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--f-text);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 70px rgb(17 54 40 / .35);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+html.shr-on .a11y-dlg[open] { display: flex; flex-direction: column; }
+/* הרקע כמעט שקוף, כדי לראות מיד איך ההגדרה משנה את העמוד */
+.a11y-dlg::backdrop { background: rgb(17 54 40 / .18); overflow: hidden; overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .a11y-dlg[open] { animation: a11y-in .28s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes a11y-in { from { opacity: 0; transform: translateY(14px); } }
+}
+
+.a11y-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 18px;
+  padding-inline-end: 8px;
+  background: var(--night);
+  color: var(--paper);
+}
+html.shr-on .a11y-head h2 { font-size: 1.3rem; }
+html.shr-on .a11y-x {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid rgb(246 243 238 / .6);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+html.shr-on .a11y-x:hover { background: var(--paper); color: var(--night); }
+.a11y-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.a11y-body { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px 10px; }
+
+.a11y-sizes { margin: 0; padding: 0 0 11px; border: 0; }
+.a11y-sizes legend { float: inline-start; padding: 10px 0 0; font-weight: 600; }
+.a11y-sizes > div { display: flex; justify-content: flex-end; gap: 8px; }
+.a11y-sizes label { position: relative; cursor: pointer; }
+.a11y-w input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.a11y-sizes span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--night);
+  border-radius: 50%;
+  color: var(--night);
+  font: 700 1rem/1 var(--f-display);
+}
+.a11y-sizes label:nth-child(2) span { font-size: 1.3rem; }
+.a11y-sizes label:nth-child(3) span { font-size: 1.6rem; }
+.a11y-sizes input:checked + span { background: var(--night); color: var(--paper); }
+
+.a11y-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.a11y-txt b { display: block; font-weight: 600; }
+.a11y-txt small { display: block; color: var(--ink-2); font-size: .875rem; }
+.a11y-sw {
+  flex: none;
+  position: relative;
+  width: 50px;
+  height: 30px;
+  border: 1.5px solid var(--night);
+  border-radius: 999px;
+  transition: background .2s ease;
+}
+.a11y-sw::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  inset-inline-start: 4px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--night);
+  transition: inset-inline-start .2s ease, background .2s ease;
+}
+.a11y-row input:checked + .a11y-sw { background: var(--night); }
+.a11y-row input:checked + .a11y-sw::after { inset-inline-start: 24px; background: var(--paper); }
+
+.a11y-foot { display: flex; align-items: center; gap: 18px; padding-top: 10px; border-top: 1px solid var(--line); }
+html.shr-on .a11y-reset {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1.5px solid var(--night);
+  border-radius: 999px;
+  background: none;
+  color: var(--night);
+  font: 600 1rem/1 var(--f-text);
+  cursor: pointer;
+}
+html.shr-on .a11y-reset:hover { background: var(--night); color: var(--paper); }
+html.shr-on .a11y-foot a { padding-block: 10px; color: var(--night); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.a11y-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* פוקוס: ירוק לילה על נייר, נייר על ירוק לילה */
+html.shr-on .a11y-w :focus-visible,
+.a11y-w input:focus-visible + span { outline: 3px solid var(--night); outline-offset: 3px; }
+html.shr-on .a11y-w .a11y-x:focus-visible { outline-color: var(--paper); border-radius: 50%; }
+html.shr-on .a11y-w .a11y-btn:focus-visible { border-radius: 50%; box-shadow: 0 0 0 3px var(--paper), 0 0 0 9px var(--paper); }
+html.shr-on .a11y-w .a11y-reset:focus-visible { border-radius: 999px; }
+
+/* ========== 4. עמוד ההצהרה ========== */
+
+html.shr-on .a11y-page { width: min(100% - 2 * var(--gut), 46rem); margin-inline: auto; padding-block: clamp(48px, 7vw, 96px); }
+html.shr-on .a11y-page h1 { color: var(--night); font-size: var(--t-h2); }
+html.shr-on .a11y-page h1 + p { margin-top: 1.2em; }
+html.shr-on .a11y-page h2 { margin-block: 2.2em .5em; color: var(--night); font-size: var(--t-h3); }
+html.shr-on .a11y-page p + p { margin-top: .8em; }
+html.shr-on .a11y-page ul { display: grid; gap: .5em; margin: .6em 0 0; padding-inline-start: 1.2em; list-style: disc; }
+html.shr-on .a11y-page li::marker { color: var(--pink); }
+html.shr-on .a11y-page a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+html.shr-on .a11y-page .a11y-open { margin-top: 20px; cursor: pointer; }
+html.shr-on .a11y-page .a11y-date { margin-top: 2.6em; padding-top: 1.2em; border-top: 1px solid var(--line); color: var(--ink-2); }
