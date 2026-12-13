@@ -46,21 +46,26 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      {/* רשת פתוחה: 2 בשורה בטלפון, 3 בטאבלט, 4 במחשב. כל התמונות באותו יחס (4:3); התמונה המלאה, בלי חיתוך, נפתחת בלחיצה. */}
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4" role="list">
+      {/* מוזאיקה: תמונות בגדלים שונים (גדולה, רחבה, גבוהה ורגילה) לפי דפוס שחוזר.
+          תמונה לאורך תמיד גבוהה. grid-flow-dense ממלא חורים, כך שאין רווחים ריקים.
+          התמונה המלאה, בלי חיתוך, נפתחת בלחיצה. */}
+      <ul
+        className="grid grid-flow-dense grid-cols-2 gap-3 [grid-auto-rows:150px] md:grid-cols-3 md:gap-4 md:[grid-auto-rows:190px] lg:grid-cols-4 lg:[grid-auto-rows:220px]"
+        role="list"
+      >
         {photos.map((p, i) => (
-          <li key={p.src}>
+          <li key={p.src} className={tileClass(p, i)}>
             <button
               type="button"
               onClick={(e) => open(i, e.currentTarget)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-[var(--stone)] cursor-zoom-in"
+              className="group relative block size-full overflow-hidden rounded-[18px] bg-[var(--stone)] cursor-zoom-in"
               aria-label={`הגדלת התמונה: ${p.alt}`}
             >
               <Image
                 src={p.src}
                 alt={p.alt}
                 fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                sizes="(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </button>
@@ -119,6 +124,22 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
       </dialog>
     </>
   );
+}
+
+// הגודל של כל משבצת במוזאיקה: דפוס של 8 שחוזר על עצמו
+const PATTERN = [
+  "col-span-2 row-span-2", // גדולה
+  "",
+  "",
+  "row-span-2", // גבוהה
+  "col-span-2", // רחבה
+  "",
+  "row-span-2",
+  "",
+];
+function tileClass(p: Photo, i: number) {
+  if (p.height > p.width) return "row-span-2"; // תמונה לאורך: תמיד גבוהה
+  return PATTERN[i % PATTERN.length];
 }
 
 function LightboxButton({
