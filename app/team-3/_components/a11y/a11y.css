@@ -238,3 +238,6 @@ html.shr-on .a11y-page li::marker { color: var(--pink); }
 html.shr-on .a11y-page a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 html.shr-on .a11y-page .a11y-open { margin-top: 20px; cursor: pointer; }
 html.shr-on .a11y-page .a11y-date { margin-top: 2.6em; padding-top: 1.2em; border-top: 1px solid var(--line); color: var(--ink-2); }
+
+/* ישור קו עם דף הבית: מעל 1440 הרוחב גדל באותו יחס (--zl מהעיצוב המשותף) */
+@media (min-width:1441px){ html.shr-on .a11y-page{ zoom: var(--zl, 1); } }

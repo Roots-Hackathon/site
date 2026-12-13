@@ -4,7 +4,7 @@
   הכל תחום בתוך .dn ובמחלקות dn-, כדי לא להתנגש בעיצוב המשותף ולא להשפיע על עמודים של צוותים אחרים.
 */
 .dn{
-  --gut:20px;--max:1240px;--sec:clamp(64px,9vw,128px);
+  --sec:clamp(64px,9vw,128px);
   background:var(--paper);color:var(--ink);font:400 1.125rem/1.65 var(--f-text);
   flex:1;
 }
@@ -195,12 +195,10 @@
 
 /* ===== דסקטופ ===== */
 @media (min-width:768px){
-  .dn{--gut:40px}
   .dn-where .cards{grid-template-columns:repeat(2,1fr)}
   .dn-where .card--stat{grid-column:1 / -1}
 }
 @media (min-width:1024px){
-  .dn{--gut:72px}
   .dn-hero .panel{grid-template-columns:1.1fr minmax(380px,.9fr);grid-template-areas:"copy box" "photo box";align-items:start;row-gap:40px}
   .dn-hero .copy{grid-area:copy}
   .dn-hero .photo{grid-area:photo}
@@ -211,3 +209,6 @@
   .dn-faq .grid{grid-template-columns:.8fr 1.2fr;gap:72px}
 }
 @media (prefers-reduced-motion:reduce){.dn *{transition:none!important}}
+
+/* ישור קו עם דף הבית: מעל 1440 הרוחב גדל באותו יחס (--zl מהעיצוב המשותף) */
+@media (min-width:1441px){ .dn-wrap{ zoom: var(--zl, 1); } }

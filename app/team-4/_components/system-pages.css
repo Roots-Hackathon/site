@@ -94,3 +94,6 @@
 @media (prefers-reduced-motion:reduce){
   .sp *{transition:none!important}
 }
+
+/* ישור קו עם דף הבית: מעל 1440 הרוחב גדל באותו יחס (--zl מהעיצוב המשותף) */
+@media (min-width:1441px){ .sp .sp-card{ zoom: var(--zl, 1); } }
