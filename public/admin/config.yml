@@ -1,0 +1,151 @@
+# מערכת ניהול התוכן של האתר (Decap CMS) - נכנסים בכתובת /admin
+# כל שמירה כאן נשמרת כקומיט בגיטהב, ווורסל מפרסם את האתר מחדש תוך דקה-שתיים.
+# מי יכול להיכנס: כל מי שיש לו הרשאת כתיבה לריפו Roots-Hackathon/site.
+
+backend:
+  name: github
+  repo: Roots-Hackathon/site
+  branch: main
+  base_url: https://roots-hackathon.vercel.app
+  auth_endpoint: api/decap/auth
+  commit_messages:
+    update: "ניהול האתר: עדכון {{collection}} - {{slug}}"
+    uploadMedia: "ניהול האתר: העלאת {{path}}"
+    deleteMedia: "ניהול האתר: מחיקת {{path}}"
+
+locale: he
+site_url: https://roots-hackathon.vercel.app
+display_url: https://roots-hackathon.vercel.app
+logo_url: /home/mark-square.png
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: content
+    label: תוכן האתר
+    files:
+      - name: site
+        label: פרטי העמותה ויצירת קשר
+        file: content/site.json
+        fields:
+          - { name: name, label: שם העמותה }
+          - { name: tagline, label: סלוגן }
+          - { name: about_short, label: משפט קצר על העמותה (מופיע בפוטר), widget: text }
+          - { name: phone, label: טלפון }
+          - { name: email, label: מייל }
+          - { name: address, label: כתובת }
+          - { name: whatsapp_group, label: קישור לקבוצת הוואטסאפ למתנדבים, required: false }
+          - { name: whatsapp_chat, label: קישור לשיחת וואטסאפ, required: false }
+          - { name: instagram, label: אינסטגרם, required: false }
+          - { name: facebook, label: פייסבוק, required: false }
+          - { name: youtube, label: יוטיוב, required: false }
+          - { name: linkedin, label: לינקדאין, required: false }
+          - { name: registration, label: מספר עמותה }
+          - { name: copyright, label: שורת זכויות יוצרים }
+
+      - name: campaign
+        label: תרומה וקמפיין החג
+        file: content/campaign.json
+        fields:
+          - { name: title, label: כותרת }
+          - { name: text, label: טקסט, widget: text }
+          - name: amounts
+            label: סכומי תרומה
+            widget: list
+            fields:
+              - { name: amount, label: סכום (בשקלים), widget: number }
+              - { name: note, label: מה הסכום נותן }
+              - { name: default, label: מסומן מראש, widget: boolean, required: false }
+          - { name: payplus_link, label: קישור לדף התשלום של PayPlus, required: false }
+          - { name: paypal_link, label: קישור ל-PayPal, required: false }
+          - name: bank
+            label: העברה בנקאית
+            widget: object
+            fields:
+              - { name: bank, label: בנק }
+              - { name: branch, label: סניף }
+              - { name: account, label: מספר חשבון }
+              - { name: account_name, label: שם החשבון }
+              - { name: note, label: הערה לתורמים, widget: text, required: false }
+          - { name: tax_note, label: שורת זיכוי מס, required: false }
+
+      - name: people
+        label: חברי העמותה, צלמים ושותפים
+        file: content/people.json
+        fields:
+          - name: people
+            label: חברי העמותה
+            widget: list
+            summary: "{{fields.name_he}}"
+            fields:
+              - { name: name_he, label: שם }
+              - { name: bio_he, label: על עצמי, widget: text }
+              - { name: name_en, label: שם באנגלית, required: false }
+              - { name: bio_en, label: על עצמי באנגלית, widget: text, required: false }
+              - { name: photo, label: תמונה, widget: image, required: false }
+          - name: photographers
+            label: צלמי העמותה
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: שם }
+              - { name: link, label: קישור לאתר או לאינסטגרם, required: false }
+              - { name: photo, label: תמונה, widget: image, required: false }
+          - name: partners
+            label: שותפים ותודות
+            widget: list
+            summary: "{{fields.role}}: {{fields.name}}"
+            fields:
+              - { name: role, label: תפקיד }
+              - { name: name, label: שם }
+              - { name: link, label: קישור, required: false }
+
+      - name: gallery
+        label: גלריה
+        file: content/gallery.json
+        fields:
+          - name: albums
+            label: אלבומים
+            widget: list
+            summary: "{{fields.title}} ({{fields.date}})"
+            fields:
+              - { name: title, label: שם האלבום }
+              - { name: date, label: תאריך, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD }
+              - { name: description, label: תיאור קצר, widget: text, required: false }
+              - { name: cover, label: תמונת שער, widget: image }
+              - name: images
+                label: תמונות
+                widget: list
+                fields:
+                  - { name: image, label: תמונה, widget: image }
+                  - { name: alt, label: תיאור התמונה (לנגישות) }
+              - { name: facebook_link, label: קישור לאלבום בפייסבוק, required: false }
+
+      - name: media
+        label: מהתקשורת
+        file: content/media.json
+        fields:
+          - name: items
+            label: כתבות
+            widget: list
+            summary: "{{fields.outlet}}: {{fields.title}}"
+            fields:
+              - { name: title, label: כותרת הכתבה }
+              - { name: outlet, label: כלי התקשורת }
+              - { name: date, label: תאריך, widget: datetime, time_format: false, date_format: DD.MM.YYYY, format: YYYY-MM-DD, required: false }
+              - { name: link, label: קישור }
+              - { name: image, label: תמונה, widget: image, required: false }
+
+      - name: letters
+        label: מכתבי תודה
+        file: content/letters.json
+        fields:
+          - name: letters
+            label: מכתבים
+            widget: list
+            summary: "{{fields.from}}"
+            fields:
+              - { name: quote, label: ציטוט מהמכתב, widget: text }
+              - { name: from, label: ממי ומתי }
+              - { name: image, label: סריקה של המכתב, widget: image, required: false }
