@@ -11,7 +11,7 @@
     {
       "name": "שירה יצחקי",
       "role": "",
-      "photo": "",
+      "photo": "/team-1/members/shira.jpg",
       "bio": "אישה, פמיניסטית ואשת שיווק מוצר בהייטק. אוהבת בעלי חיים, אפייה ואירוח, ומאמינה בטוב שבאנשים. שמחה להיות חלק מקבוצת שורשים ולתת יד איפה שצריך.",
       "name_en": "Shira Itzhaki",
       "bio_en": "A woman, feminist, and Product Marketer in tech. Loves animals, baking, and hosting, and believes in the good in people. Grateful to be part of the Shorashim Group."
@@ -19,7 +19,7 @@
     {
       "name": "עדי פרסיקו",
       "role": "יו\"ר העמותה",
-      "photo": "/team-1/members/adi.png",
+      "photo": "/team-1/members/adi.jpg",
       "bio": "חברת עמותה משנת 2003.\n\nסמנכ\"לית משאבי אנוש עם ניסיון בהובלת ארגונים בחברות הייטק גלובליות. בעלת תואר שני מאוניברסיטת תל אביב בייעוץ ארגוני. אמא לשלושה, אוהבת חיות, טיולים ואמנות. גולשת סנובורד וחצוצרנית בשעות הפנאי.",
       "name_en": "Adi Persiko",
       "bio_en": "VP of Human Resources with extensive experience leading organizations at global high-tech companies. Holds a Master's degree from Tel Aviv University. Mother of three, devoted animal lover, snowboarder and trumpet player."
@@ -27,7 +27,7 @@
     {
       "name": "גידי נאור",
       "role": "",
-      "photo": "",
+      "photo": "/team-1/members/gidi.jpg",
       "bio": "הייטקיסט עם נשמה. איש של אנשים, עם לב רחב ונתינה אינסופית. שמח להיות חלק בעמותה הנפלאה הזו.",
       "name_en": "Gidi Naor",
       "bio_en": "Passionate about technology, but even more passionate about people. A people person with a big heart and an endless willingness to give. Proud and grateful to be part of this wonderful organization."
@@ -51,7 +51,7 @@
     {
       "name": "לורי זוזובסקי",
       "role": "חבר בוועדת הביקורת",
-      "photo": "/team-1/members/lori.png",
+      "photo": "/team-1/members/lori.jpg",
       "bio": "יזם נדל\"ן, נשוי ואב לשניים.\n\nבעל תואר ראשון במימון וכלכלה - New York University Stern School of Business",
       "name_en": "Lori Zuzovsky"
     },
@@ -79,7 +79,7 @@
     {
       "name": "כרמלה באשי",
       "role": "",
-      "photo": "/team-1/members/carmela.png",
+      "photo": "/team-1/members/carmela.jpg",
       "bio": "אמא ל-3 ילדים וסבתא גאה ל-9 נכדים. מזכירה רפואית, מתנדבת בעמותה החל מ-2005, ונהנית מכל העשייה.",
       "name_en": "Carmela Bashi"
     },
@@ -121,6 +121,11 @@
     {
       "role": "רואה חשבון",
       "name": "טל חסדאי",
+      "link": ""
+    },
+    {
+      "role": "משרד הנהלת החשבונות",
+      "name": "אטל ארצי שירה - יועצי מס",
       "link": ""
     },
     {
