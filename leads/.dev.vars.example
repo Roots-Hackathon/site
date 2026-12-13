@@ -1,0 +1,4 @@
+# העתיקו לקובץ .dev.vars (לא נכנס לגיט) לפיתוח מקומי בלבד.
+# DEV_AUTH_EMAIL עוקף את Cloudflare Access ומחובר כמייל הזה. אסור להגדיר אותו בפרודקשן.
+DEV_AUTH_EMAIL=dev@localhost
+IP_SALT=local-dev-salt

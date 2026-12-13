@@ -1,0 +1,14 @@
+{
+  "name": "shorashim-leads",
+  "private": true,
+  "description": "קבלת פניות מטופס ההתנדבות ומסך הלידים של העמותה (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply shorashim-leads --local",
+    "db:remote": "wrangler d1 migrations apply shorashim-leads --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

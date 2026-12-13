@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>פניות מתנדבים | קבוצת שורשים</title>
+<link rel="stylesheet" href="/admin/app.css">
+<script src="/admin/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#list">דילוג לרשימת הפניות</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-name">קבוצת שורשים</span>
+    <span class="brand-sub">פניות מתנדבים</span>
+  </div>
+  <div class="top-actions">
+    <span class="me"><span class="sr">מחובר/ת בתור </span><span id="me"></span></span>
+    <a class="btn btn-ghost" id="export" href="/api/admin/leads.csv">ייצוא לאקסל</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="title">הפניות שהגיעו מהאתר</h1>
+
+  <nav class="chips" aria-label="סינון לפי סטטוס">
+    <button type="button" class="chip" data-status="" aria-pressed="true">הכל <b id="c-all">0</b></button>
+    <button type="button" class="chip chip-new" data-status="new" aria-pressed="false">חדש <b id="c-new">0</b></button>
+    <button type="button" class="chip" data-status="in_progress" aria-pressed="false">בטיפול <b id="c-in_progress">0</b></button>
+    <button type="button" class="chip" data-status="done" aria-pressed="false">טופל <b id="c-done">0</b></button>
+    <button type="button" class="chip" data-status="not_relevant" aria-pressed="false">לא רלוונטי <b id="c-not_relevant">0</b></button>
+  </nav>
+
+  <form class="filters" id="filters" role="search">
+    <label class="f f-q">
+      <span>חיפוש</span>
+      <input type="search" name="q" placeholder="שם, טלפון, מייל או כל מילה מהטופס" autocomplete="off">
+    </label>
+    <label class="f">
+      <span>טופס</span>
+      <select name="form"><option value="">כל הטפסים</option></select>
+    </label>
+    <label class="f">
+      <span>מתאריך</span>
+      <input type="date" name="from">
+    </label>
+    <label class="f">
+      <span>עד תאריך</span>
+      <input type="date" name="to">
+    </label>
+    <div class="f f-btns">
+      <button type="submit" class="btn">סינון</button>
+      <button type="button" class="btn btn-ghost" id="reset">ניקוי</button>
+    </div>
+  </form>
+
+  <p class="status-line" id="msg" role="status" aria-live="polite"></p>
+
+  <section id="list" tabindex="-1" aria-label="רשימת הפניות">
+    <table class="leads">
+      <thead>
+        <tr>
+          <th scope="col">תאריך</th>
+          <th scope="col">שם</th>
+          <th scope="col">טלפון</th>
+          <th scope="col">מייל</th>
+          <th scope="col">טופס</th>
+          <th scope="col">סטטוס</th>
+          <th scope="col"><span class="sr">פתיחה</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>אין פניות להצגה.</p>
+  </section>
+
+  <nav class="pager" aria-label="דפדוף">
+    <button type="button" class="btn btn-ghost" id="prev">הקודם</button>
+    <span id="pageinfo"></span>
+    <button type="button" class="btn btn-ghost" id="next">הבא</button>
+  </nav>
+</main>
+
+<dialog class="drawer" id="drawer" aria-labelledby="d-title">
+  <form method="dialog" class="drawer-close"><button class="icon-btn" aria-label="סגירה">✕</button></form>
+  <h2 id="d-title"></h2>
+  <p class="d-meta" id="d-meta"></p>
+  <div class="d-contact" id="d-contact"></div>
+  <h3>כל מה שמולא בטופס</h3>
+  <dl class="d-fields" id="d-fields"></dl>
+  <h3>טיפול</h3>
+  <label class="f">
+    <span>סטטוס</span>
+    <select id="d-status">
+      <option value="new">חדש</option>
+      <option value="in_progress">בטיפול</option>
+      <option value="done">טופל</option>
+      <option value="not_relevant">לא רלוונטי</option>
+    </select>
+  </label>
+  <label class="f">
+    <span>הערות פנימיות</span>
+    <textarea id="d-notes" rows="4"></textarea>
+  </label>
+  <p class="d-updated" id="d-updated"></p>
+  <div class="d-actions">
+    <button type="button" class="btn" id="d-save">שמירה</button>
+    <button type="button" class="btn btn-danger" id="d-delete">מחיקת הפנייה</button>
+  </div>
+  <p class="status-line" id="d-msg" role="status" aria-live="polite"></p>
+</dialog>
+</body>
+</html>

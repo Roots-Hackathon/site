@@ -1,0 +1,31 @@
+# מערכת הלידים של קבוצת שורשים - Cloudflare Worker + D1
+# ההגדרות שמסומנות [חסר] ממלאים רק בשלב החיבור לחשבון של העמותה (ראו README.md).
+
+name = "shorashim-leads"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shorashim-leads"
+database_id = "00000000-0000-0000-0000-000000000000" # [חסר] מתקבל מ-wrangler d1 create
+migrations_dir = "migrations"
+
+[vars]
+# מאיזה אתרים מותר לשלוח טפסים (מופרד בפסיקים)
+ALLOWED_ORIGINS = "https://roots-hackathon.vercel.app,http://localhost:3000"
+# לאן מעבירים אחרי שליחה רגילה (בלי JavaScript)
+THANKS_URL = "https://roots-hackathon.vercel.app/thanks"
+# Cloudflare Access: הדומיין של הצוות וה-AUD של האפליקציה [חסר]
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+
+# סודות (לא בקובץ הזה! מגדירים עם wrangler secret put):
+#   IP_SALT           מחרוזת אקראית לגיבוב כתובות IP
+#   TURNSTILE_SECRET  המפתח הסודי של Turnstile (אם מפעילים)
+
+# קבצי מסך הלידים נטענים כטקסט ומוגשים מה-Worker
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.css", "**/*.client.js"]
+fallthrough = false
