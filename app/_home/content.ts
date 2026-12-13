@@ -217,7 +217,7 @@ export const html = `<main id="main">
         </div>
       </fieldset>
       <div class="field"><label for="f-notes" ${E("vol_form_notes")}>${T("vol_form_notes")}</label><textarea id="f-notes" name="notes" rows="3"></textarea></div>
-      <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span><span ${E("vol_form_consent")}>${T("vol_form_consent")}</span> <a href="/privacy" ${E("vol_form_consent_link")}>${T("vol_form_consent_link")}</a><span class="req" aria-hidden="true"> *</span></span></label>
+      <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span><span ${E("vol_form_consent")}>${T("vol_form_consent")}</span><a href="/privacy" ${E("vol_form_consent_link")}>${T("vol_form_consent_link")}</a><span class="req" aria-hidden="true"> *</span></span></label>
       <button class="btn" type="submit"><span ${E("vol_form_btn")}>${T("vol_form_btn")}</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></button>
       <p class="form-msg" role="status" aria-live="polite"></p>
       <p class="alt"><span ${E("vol_form_whatsapp_text")}>${T("vol_form_whatsapp_text")}</span> <a href="https://chat.whatsapp.com/LviJQCPW6BEHGpJ0s2HA9U" target="_blank" rel="noopener" ${E("vol_form_whatsapp_link")}>${T("vol_form_whatsapp_link")}</a></p>
