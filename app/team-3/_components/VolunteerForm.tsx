@@ -2,10 +2,14 @@
 // טופס "נשמח להכיר", אותו טופס כמו בדף הבית (העיצוב: .vol / .form / .field / .choice / .btn ב-app/_shared/chrome.ts).
 // ההבדל: כאן הטופס באמת שולח. אין שרת, אז בלחיצה נפתח וואטסאפ עם הפרטים כבר כתובים, ונשאר רק ללחוץ "שליחה".
 // מספר הוואטסאפ וקישור הקבוצה מגיעים מ-content/site.json.
+// הטקסטים (כולל ההודעות וההודעה שנפתחת בוואטסאפ): content/pages/volunteer.json. העמותה עורכת אותם בפאנל הניהול.
 
 import { useRef, useState } from "react";
+import { pageText } from "@/app/_shared/editable";
+import data from "@/content/pages/volunteer.json";
 
-const KINDS = { holiday: "חלוקה בחג", regular: "התנדבות קבועה" } as const;
+const { t, e } = pageText("volunteer", data);
+const KINDS = { holiday: t("kind_holiday"), regular: t("kind_regular") } as const;
 
 export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsappChat: string; whatsappGroup: string }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -18,7 +22,7 @@ export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsap
     const bad = [...f.querySelectorAll<HTMLInputElement>("[required]")].find((i) => !i.value.trim());
     if (bad) {
       setInvalid(bad.name);
-      setMsg(`חסר ${bad.labels?.[0]?.textContent ?? "שדה"}. אפשר להשלים ולשלוח שוב`);
+      setMsg(t("msg_missing").replace("{שדה}", bad.labels?.[0]?.textContent ?? t("msg_missing_field")));
       bad.focus();
       return;
     }
@@ -26,14 +30,14 @@ export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsap
     const data = new FormData(f);
     const kind = KINDS[(data.get("kind") as keyof typeof KINDS) ?? "holiday"];
     const lines = [
-      "שלום, אשמח להצטרף למתנדבים של קבוצת שורשים",
-      `שם: ${data.get("name")}`,
-      `טלפון: ${data.get("phone")}`,
-      data.get("email") ? `מייל: ${data.get("email")}` : "",
-      `מה מתאים לי: ${kind}`,
+      t("wa_intro"),
+      `${t("wa_name")}: ${data.get("name")}`,
+      `${t("wa_phone")}: ${data.get("phone")}`,
+      data.get("email") ? `${t("wa_email")}: ${data.get("email")}` : "",
+      `${t("wa_kind")}: ${kind}`,
     ].filter(Boolean);
     window.open(`${whatsappChat}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
-    setMsg("פתחנו לכם וואטסאפ עם הפרטים. נשאר רק ללחוץ שליחה, ונחזור אליכם לפני החלוקה הבאה");
+    setMsg(t("msg_sent"));
     f.reset();
   };
 
@@ -41,16 +45,18 @@ export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsap
     <section className="vol on-dark" id="volunteer" aria-labelledby="h-vol">
       <div className="wrap">
         <div className="text">
-          <h2 id="h-vol">יש מקום לעוד זוג ידיים</h2>
-          <p>לא צריך ניסיון ולא צריך רכב. מספיקים כמה שעות לפני החג, ולפעמים חיוך אחד בדלת.</p>
+          <h2 id="h-vol" {...e("vol_title")}>
+            {t("vol_title")}
+          </h2>
+          <p {...e("vol_text")}>{t("vol_text")}</p>
           <ul className="ways">
             <li>
               <svg aria-hidden="true">
                 <use href="#i-cal" />
               </svg>
               <div>
-                <b>חלוקה בחג</b>
-                <span>אריזה וחלוקה של שוברים וזרים, לפני ראש השנה ולפני פסח</span>
+                <b {...e("kind_holiday")}>{t("kind_holiday")}</b>
+                <span {...e("kind_holiday_text")}>{t("kind_holiday_text")}</span>
               </div>
             </li>
             <li>
@@ -58,22 +64,26 @@ export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsap
                 <use href="#i-hands" />
               </svg>
               <div>
-                <b>התנדבות קבועה</b>
-                <span>ליווי לאורך השנה, בתיאום עם מחלקת הרווחה</span>
+                <b {...e("kind_regular")}>{t("kind_regular")}</b>
+                <span {...e("kind_regular_text")}>{t("kind_regular_text")}</span>
               </div>
             </li>
           </ul>
         </div>
 
         <form ref={formRef} className="form" id="vol-form" noValidate onSubmit={onSubmit}>
-          <h3>נשמח להכיר</h3>
-          <p>נחזור אליכם לפני החלוקה הבאה</p>
+          <h3 {...e("form_title")}>{t("form_title")}</h3>
+          <p {...e("form_sub")}>{t("form_sub")}</p>
           <div className="field">
-            <label htmlFor="f-name">שם מלא</label>
+            <label htmlFor="f-name" {...e("label_name")}>
+              {t("label_name")}
+            </label>
             <input id="f-name" name="name" autoComplete="name" required aria-invalid={invalid === "name" || undefined} />
           </div>
           <div className="field">
-            <label htmlFor="f-phone">טלפון</label>
+            <label htmlFor="f-phone" {...e("label_phone")}>
+              {t("label_phone")}
+            </label>
             <input
               id="f-phone"
               name="phone"
@@ -87,25 +97,27 @@ export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsap
             />
           </div>
           <div className="field">
-            <label htmlFor="f-mail">מייל</label>
+            <label htmlFor="f-mail" {...e("label_email")}>
+              {t("label_email")}
+            </label>
             <input id="f-mail" name="email" type="email" autoComplete="email" dir="ltr" style={{ textAlign: "end" }} />
           </div>
           <div className="choice-row">
             <fieldset className="choice">
-              <legend>מה מתאים לכם</legend>
+              <legend {...e("label_kind")}>{t("label_kind")}</legend>
               <div>
                 <label>
                   <input type="radio" name="kind" value="holiday" defaultChecked />
-                  <span>{KINDS.holiday}</span>
+                  <span {...e("kind_holiday")}>{KINDS.holiday}</span>
                 </label>
                 <label>
                   <input type="radio" name="kind" value="regular" />
-                  <span>{KINDS.regular}</span>
+                  <span {...e("kind_regular")}>{KINDS.regular}</span>
                 </label>
               </div>
             </fieldset>
             <button className="btn" type="submit">
-              להצטרף למתנדבים
+              <span {...e("submit")}>{t("submit")}</span>
               <span className="ar">
                 <svg aria-hidden="true">
                   <use href="#i-arrow" />
@@ -117,9 +129,9 @@ export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsap
             {msg}
           </p>
           <p className="alt">
-            מעדיפים וואטסאפ?{" "}
-            <a href={whatsappGroup} target="_blank" rel="noopener">
-              לקבוצת העדכונים השקטה
+            <span {...e("alt_prefer")}>{t("alt_prefer")}</span>{" "}
+            <a href={whatsappGroup} target="_blank" rel="noopener" {...e("alt_link")}>
+              {t("alt_link")}
             </a>
           </p>
         </form>

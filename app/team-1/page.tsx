@@ -9,18 +9,21 @@ import AboutPartners from "./_components/AboutPartners";
 import AboutPhotographers from "./_components/AboutPhotographers";
 import MemberCard from "./_components/MemberCard";
 import { members } from "./_components/members";
+import { t, e } from "./_components/text";
+import EditBridge from "@/app/_shared/EditBridge";
 
 export default function AboutPage() {
   return (
     <main className="t1-about">
+      <EditBridge />
       <AboutHero />
       <AboutStory />
 
       <section className="t1-members">
         <div className="t1-wrap">
           <div className="t1-sec-head">
-            <h2>חברי העמותה</h2>
-            <p>עמותת &quot;קבוצת שורשים&quot; פועלת בעזרתם של מאות אנשים המתנדבים בזמנם הפרטי</p>
+            <h2 {...e("members_title")}>{t("members_title")}</h2>
+            <p {...e("members_lead")}>{t("members_lead")}</p>
           </div>
           <div className="t1-grid">
             {members.map((m) => (
@@ -36,9 +39,9 @@ export default function AboutPage() {
       <section className="t1-band">
         <div className="t1-wrap">
           <div className="t1-band-box">
-            <p>כל תרומה, קבועה או חד-פעמית, מאירה חיים ומחממת לבבות</p>
+            <p {...e("band_text")}>{t("band_text")}</p>
             <a className="t1-btn" href="/donate">
-              לתרומה
+              <span {...e("band_btn")}>{t("band_btn")}</span>
               <i aria-hidden>←</i>
             </a>
           </div>

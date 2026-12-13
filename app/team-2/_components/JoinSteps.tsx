@@ -2,12 +2,9 @@
 import Link from "next/link";
 import Arrow from "./Arrow";
 import ShareJoin from "./ShareJoin";
+import { t, e } from "./joinText";
 
-const steps = [
-  { n: "1", h: "נרשמים כאן", p: "ממלאים את הטופס ובוחרים שעת הגעה. לוקח פחות מדקה." },
-  { n: "2", h: "מקבלים הנחיות", p: "מספר ימים לפני החלוקה נשלח מייל עם המיקום המדויק וכל מה שצריך לדעת." },
-  { n: "3", h: "יוצאים לדרך", p: "מגיעים בבוקר, אוספים את התווים והפרחים, ומביאים אותם עד הדלת. עם חיוך." },
-];
+const steps = [1, 2, 3].map((n) => ({ n: String(n), h: `step_${n}_title`, p: `step_${n}_text` }));
 
 export default function JoinSteps() {
   return (
@@ -15,14 +12,12 @@ export default function JoinSteps() {
       <div className="dn-wrap">
         <div className="head">
           <div>
-            <p className="dn-eyebrow">איך זה עובד</p>
+            <p className="dn-eyebrow" {...e("steps_eyebrow")}>{t("steps_eyebrow")}</p>
             <h2 id="h-steps">
-              בוקר אחד, <em>ברכה אחת שמגיעה עד הבית</em>
+              <span {...e("steps_title")}>{t("steps_title")}</span> <em {...e("steps_title_accent")}>{t("steps_title_accent")}</em>
             </h2>
           </div>
-          <p>
-            לא צריך ניסיון ולא צריך להתחייב מעבר לבוקר הזה. כל מתנדב ומתנדבת עם כלי תחבורה מאפשרים לנו להגיע לעוד בתים לפני החג.
-          </p>
+          <p {...e("steps_text")}>{t("steps_text")}</p>
         </div>
         <ol className="dn-steps-list">
           {steps.map((s) => (
@@ -30,23 +25,23 @@ export default function JoinSteps() {
               <span className="n" aria-hidden="true">
                 {s.n}
               </span>
-              <h3>{s.h}</h3>
-              <p>{s.p}</p>
+              <h3 {...e(s.h)}>{t(s.h)}</h3>
+              <p {...e(s.p)}>{t(s.p)}</p>
             </li>
           ))}
         </ol>
 
         <div className="dn-join-more">
           <div className="share">
-            <h3>מכירים מישהו שירצה להצטרף?</h3>
-            <p>שתפו, הפיצו, וכל מתנדב נוסף הוא עוד בית שמקבל את הברכה בזמן.</p>
+            <h3 {...e("share_title")}>{t("share_title")}</h3>
+            <p {...e("share_text")}>{t("share_text")}</p>
             <ShareJoin />
           </div>
           <div className="give">
-            <h3>לא יכולים להגיע?</h3>
-            <p>אפשר לעזור גם בתרומה. לעמותה אישור לפי סעיף 46.</p>
+            <h3 {...e("give_title")}>{t("give_title")}</h3>
+            <p {...e("give_text")}>{t("give_text")}</p>
             <Link className="dn-btn" href="/donate">
-              <span>לתרומה</span>
+              <span {...e("give_btn")}>{t("give_btn")}</span>
               <span className="dn-ar">
                 <Arrow />
               </span>

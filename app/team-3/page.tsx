@@ -4,6 +4,7 @@
 //
 // חלק יצירת הקשר: app/team-3/_components/Contact.tsx (נבנה בתיאום עם האחראית על יצירת קשר).
 // טופס ההתנדבות של צוות 3 יכול להיכנס כאן, לפני או אחרי <Contact />.
+// הטקסטים בעמוד: content/pages/volunteer.json (נערכים בפאנל הניהול). ה-metadata נשאר כאן.
 
 import type { Metadata } from "next";
 import Contact from "./_components/Contact";

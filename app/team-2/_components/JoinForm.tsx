@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Arrow from "./Arrow";
 import { JOIN_EVENT } from "./joinEvent";
+import { t, e } from "./joinText";
 
 export default function JoinForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -31,15 +32,19 @@ export default function JoinForm() {
     return (
       <div className="dn-box dn-join-box" role="status" aria-live="polite">
         <p className="dn-join-ok" aria-hidden="true">✓</p>
-        <h2>{name ? `תודה, ${name}!` : "תודה!"} נרשמתם לחלוקה</h2>
+        <h2>
+          {name ? t("sent_thanks_named").replace("{name}", name) : <span {...e("sent_thanks")}>{t("sent_thanks")}</span>}{" "}
+          <span {...e("sent_title_rest")}>{t("sent_title_rest")}</span>
+        </h2>
         <p className="sub">
-          מספר ימים לפני החלוקה נשלח אליכם מייל עם המיקום המדויק וההנחיות. נתראה ב{JOIN_EVENT.dateLabel}.
+          <span {...e("sent_text")}>{t("sent_text")}</span>
+          {JOIN_EVENT.dateLabel}.
         </p>
         {wantsGroup && (
           <a className="dn-btn" href={JOIN_EVENT.whatsappGroup} target="_blank" rel="noopener">
             <span>
-              להצטרפות לקבוצת הוואטסאפ
-              <small>עדכונים על החלוקה הקרובה בלבד</small>
+              <span {...e("sent_group_btn")}>{t("sent_group_btn")}</span>
+              <small {...e("sent_group_note")}>{t("sent_group_note")}</small>
             </span>
             <span className="dn-ar">
               <Arrow />
@@ -47,7 +52,7 @@ export default function JoinForm() {
           </a>
         )}
         <Link className="dn-btn dn-btn--ghost" href="/donate">
-          רוצים לעזור גם בתרומה?
+          <span {...e("sent_donate")}>{t("sent_donate")}</span>
         </Link>
       </div>
     );
@@ -55,27 +60,27 @@ export default function JoinForm() {
 
   return (
     <form className="dn-box dn-join-box" onSubmit={onSubmit} noValidate aria-labelledby="h-join-form">
-      <h2 id="h-join-form">הרשמה לחלוקה</h2>
+      <h2 id="h-join-form" {...e("form_title")}>{t("form_title")}</h2>
       <p className="sub">
         {JOIN_EVENT.dateLabel}, {JOIN_EVENT.timeLabel}, {JOIN_EVENT.area}
       </p>
 
       <div className="dn-fields">
         <label className="dn-field">
-          <span>שם מלא</span>
+          <span {...e("field_name")}>{t("field_name")}</span>
           <input name="name" type="text" autoComplete="name" required />
         </label>
         <label className="dn-field">
-          <span>מייל</span>
+          <span {...e("field_email")}>{t("field_email")}</span>
           <input name="email" type="email" autoComplete="email" dir="ltr" required />
         </label>
         <label className="dn-field">
-          <span>טלפון</span>
+          <span {...e("field_phone")}>{t("field_phone")}</span>
           <input name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" pattern="[0-9+\-\s]{9,15}" required />
         </label>
 
         <fieldset className="dn-choice">
-          <legend>שעת הגעה</legend>
+          <legend {...e("field_arrival")}>{t("field_arrival")}</legend>
           <div className="opts">
             {JOIN_EVENT.arrivalTimes.map((t, i) => (
               <label key={t}>
@@ -88,46 +93,49 @@ export default function JoinForm() {
 
         <label className="dn-field">
           <span>
-            כמה רכבים תביאו? <i>(לא חובה)</i>
+            <span {...e("field_vehicles")}>{t("field_vehicles")}</span> <i {...e("field_optional")}>{t("field_optional")}</i>
           </span>
-          <input name="vehicles" type="number" min={0} max={20} inputMode="numeric" placeholder="למשל 1" />
+          <input name="vehicles" type="number" min={0} max={20} inputMode="numeric" placeholder={t("field_vehicles_placeholder")} {...e("field_vehicles_placeholder", "placeholder")} />
         </label>
 
         <fieldset className="dn-choice">
-          <legend>איך לעדכן אתכם?</legend>
+          <legend {...e("field_updates")}>{t("field_updates")}</legend>
           <div className="opts opts--stack">
             <label>
               <input type="radio" name="updates" value="whatsapp" required defaultChecked />
-              <span>בקבוצת הוואטסאפ השקטה (רק על החלוקה הקרובה)</span>
+              <span {...e("updates_whatsapp")}>{t("updates_whatsapp")}</span>
             </label>
             <label>
               <input type="radio" name="updates" value="email" required />
-              <span>רק במייל, בלי וואטסאפ</span>
+              <span {...e("updates_email")}>{t("updates_email")}</span>
             </label>
           </div>
         </fieldset>
 
         <label className="dn-field">
           <span>
-            הערות <i>(נרשמים כחברה? כתבו את שם החברה)</i>
+            <span {...e("field_notes")}>{t("field_notes")}</span> <i {...e("field_notes_hint")}>{t("field_notes_hint")}</i>
           </span>
           <textarea name="notes" rows={3} />
         </label>
 
         <label className="agree">
           <input type="checkbox" name="newsletter" value="yes" />
-          <span>אשמח לקבל במייל הזמנות להתנדבויות הבאות. אפשר להסיר את ההרשמה בכל עת.</span>
+          <span {...e("newsletter")}>{t("newsletter")}</span>
         </label>
       </div>
 
       <button className="dn-btn" type="submit" disabled={status === "sending"}>
-        <span>{status === "sending" ? "שולחים..." : "אני בפנים, רשמו אותי"}</span>
+        <span {...e(status === "sending" ? "submit_sending" : "submit")}>{t(status === "sending" ? "submit_sending" : "submit")}</span>
         <span className="dn-ar">
           <Arrow />
         </span>
       </button>
       <p className="dn-join-legal">
-        הפרטים משמשים רק לתיאום החלוקה. <Link href="/privacy">מדיניות הפרטיות</Link>
+        <span {...e("legal")}>{t("legal")}</span>{" "}
+        <Link href="/privacy">
+          <span {...e("legal_privacy_link")}>{t("legal_privacy_link")}</span>
+        </Link>
       </p>
     </form>
   );

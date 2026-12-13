@@ -1,10 +1,10 @@
 // ראש עמוד "הצטרפו אלינו": הקריאה למתנדבים, פרטי החלוקה וטופס ההרשמה
 import Image from "next/image";
 import JoinForm from "./JoinForm";
-import { JOIN_EVENT } from "./joinEvent";
+import { t, e } from "./joinText";
 import photo from "../../../public/team-2/join-herbs.webp";
 
-const ways = ["רכב", "אופנוע", "אופניים", "תחבורה ציבורית"];
+const ways = ["way_1", "way_2", "way_3", "way_4"];
 
 export default function JoinHero() {
   return (
@@ -12,32 +12,34 @@ export default function JoinHero() {
       <div className="dn-wrap">
         <div className="panel">
           <div className="copy">
-            <p className="dn-eyebrow">חלוקת תווי הקנייה ל{JOIN_EVENT.holiday}</p>
-            <h1 id="h-join" className="dn-join-h1">
-              התו הוא הסיבה. <em>המשמעות היא בדרך.</em>
-            </h1>
-            <p className="lede">
-              לפני כל חג אנחנו יוצאים לבתים של ניצולי שואה וקשישים עריריים בתל אביב-יפו, עם תו קנייה לחג וזר פרחים. אנחנו עדיין
-              זקוקים למתנדבים ומתנדבות עם כלי תחבורה. הצטרפו אלינו ותנו משמעות לברכת &quot;שנה טובה&quot;.
+            <p className="dn-eyebrow">
+              <span>
+                <span {...e("hero_eyebrow_prefix")}>{t("hero_eyebrow_prefix")}</span>
+                <span {...e("event_holiday")}>{t("event_holiday")}</span>
+              </span>
             </p>
+            <h1 id="h-join" className="dn-join-h1">
+              <span {...e("hero_title")}>{t("hero_title")}</span> <em {...e("hero_title_accent")}>{t("hero_title_accent")}</em>
+            </h1>
+            <p className="lede" {...e("hero_lede")}>{t("hero_lede")}</p>
             <ul className="chips">
               <li>
-                <b>מתי</b>
-                {JOIN_EVENT.dateLabel}
+                <b {...e("chip_when")}>{t("chip_when")}</b>
+                <span {...e("event_date")}>{t("event_date")}</span>
               </li>
               <li>
-                <b>שעות</b>
-                {JOIN_EVENT.timeLabel}
+                <b {...e("chip_hours")}>{t("chip_hours")}</b>
+                <span {...e("event_time")}>{t("event_time")}</span>
               </li>
               <li>
-                <b>איפה</b>
-                {JOIN_EVENT.area}
+                <b {...e("chip_where")}>{t("chip_where")}</b>
+                <span {...e("event_area")}>{t("event_area")}</span>
               </li>
             </ul>
             <p className="dn-join-ways">
-              <span>אפשר להגיע עם</span>
+              <span {...e("ways_intro")}>{t("ways_intro")}</span>
               {ways.map((w) => (
-                <b key={w}>{w}</b>
+                <b key={w} {...e(w)}>{t(w)}</b>
               ))}
             </p>
           </div>
@@ -45,13 +47,14 @@ export default function JoinHero() {
           <figure className="photo">
             <Image
               src={photo}
-              alt="מתנדבת מחבקת את כתפו של קשיש מחייך בביתו, והוא מחזיק עציץ רוזמרין עטוף יוטה ומעטפה עם תו הקנייה לחג"
+              alt={t("photo_alt")}
+              {...e("photo_alt", "alt")}
               fill
               sizes="(min-width:1024px) 50vw, 100vw"
               placeholder="blur"
               className="dn-join-photo"
             />
-            <figcaption>צילום: יוסי רון</figcaption>
+            <figcaption {...e("photo_credit")}>{t("photo_credit")}</figcaption>
           </figure>
         </div>
       </div>

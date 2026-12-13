@@ -1,30 +1,32 @@
-// טקסטים של עמודים שהעמותה עורכת בפאנל הניהול, ישירות על העמוד ("עמודים" בפאנל).
-// הקבצים: content/pages/<עמוד>.json. כל שדה: label (השם בפאנל), text (מה שמוצג), max (אורך מקסימלי).
+// טקסטים של עמודים שהעמותה עורכת בפאנל הניהול, ישירות על העמוד (לשונית "עמודים" בפאנל).
+// הקבצים: content/pages/<עמוד>.json. כל שדה:
+//   label - השם שמופיע בפאנל, text - מה שמוצג באתר, max - אורך מקסימלי, group - שם הסקשן (לסידור הרשימה בפאנל).
 //
 // איך מחברים עמוד:
-//   const { t, e } = pageText("404");
+//   import data from "@/content/pages/about.json";
+//   import { pageText } from "@/app/_shared/editable";
+//   const { t, e } = pageText("about", data);
 //   <h1 {...e("title")}>{t("title")}</h1>
-// t מחזיר את הטקסט, e מסמן את האלמנט כניתן לעריכה. האלמנט המסומן צריך להכיל רק את הטקסט הזה
-// (בלי אייקונים או תגיות אחרות בתוכו), אחרת עוטפים את הטקסט ב-<span {...e("key")}>.
+//   <Image alt={t("hero_alt")} {...e("hero_alt", "alt")} ... />     ← טקסט בתוך תכונה (alt, aria-label)
+// t מחזיר את הטקסט, e מסמן את האלמנט כניתן לעריכה. האלמנט המסומן צריך להכיל רק את הטקסט הזה,
+// בלי תגיות אחרות בתוכו. אחרת עוטפים את הטקסט ב-<span {...e("key")}>.
 // בעמוד שמחובר מוסיפים גם <EditBridge /> (מ-app/_shared/EditBridge), שמפעיל את מצב העריכה רק בתוך הפאנל.
-// שדה חדש מוסיפים לקובץ ה-JSON, ואז הוא מופיע בפאנל לבד.
-import p404 from "../../content/pages/404.json";
+//
+// חשוב: בעמוד מחובר לא כותבים טקסט בתוך הקוד. מתקנים טקסט בקובץ ה-JSON (או בפאנל),
+// ושדה חדש מוסיפים לקובץ ה-JSON. אחרת התיקון לא יופיע בפאנל. בדיקה: node leads/scripts/check-page-texts.mjs
 
-type PageFile = {
-  page: string;
-  fields: Record<string, { label: string; text: string; max?: number }>;
-};
+export type PageField = { label: string; text: string; max?: number; group?: string };
+export type PageFile = { page: string; fields: Record<string, PageField> };
 
-const PAGES = {
-  "404": p404 as PageFile,
-} as const;
-
-export type PageSlug = keyof typeof PAGES;
-
-export function pageText(page: PageSlug) {
-  const fields = PAGES[page].fields;
+export function pageText(slug: string, data: PageFile) {
+  const fields = data.fields;
   return {
-    t: (key: string) => fields[key]?.text ?? "",
-    e: (key: string) => ({ "data-edit": `${page}:${key}` }),
+    t: (key: string) => {
+      const f = fields[key];
+      if (!f && process.env.NODE_ENV !== "production") console.warn(`[editable] חסר שדה "${key}" ב-content/pages/${slug}.json`);
+      return f?.text ?? "";
+    },
+    e: (key: string, attr?: string): Record<string, string> =>
+      attr ? { "data-edit": `${slug}:${key}`, "data-edit-attr": attr } : { "data-edit": `${slug}:${key}` },
   };
 }

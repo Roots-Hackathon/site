@@ -379,6 +379,12 @@
     $("#pe-title").textContent = page.label;
     $("#pe-msg").dataset.msg = name;
     await load(name);
+    // עמוד שאין לו כתובת להצגה (למשל עמוד שגיאה): עורכים רק מהרשימה
+    $("#pe-stage").hidden = !page.preview;
+    if (!page.preview) {
+      frame.removeAttribute("src");
+      return say($("#pe-msg"), "את העמוד הזה אי אפשר להציג כאן. עורכים את הטקסטים ברשימה.");
+    }
     const src = pagesInfo.site + page.preview + "?edit=1";
     if (frame.getAttribute("src") !== src) {
       pe.ready = false;
@@ -488,15 +494,20 @@
     const box = $("#pe-fields");
     if (box.dataset.for !== name) {
       box.dataset.for = name;
-      box.replaceChildren(...Object.entries(f.data.fields).map(([key, fld]) => {
+      let group = null;
+      box.replaceChildren(...Object.entries(f.data.fields).flatMap(([key, fld]) => {
         const id = "pf-" + key;
         const max = fld.max || 600;
         const input = max > 120 ? el("textarea", { id, rows: 4, maxlength: max }) : el("input", { id, type: "text", maxlength: max, autocomplete: "off" });
         input.addEventListener("input", () => setText(key, input.value.replace(/\s+/g, " ")));
         input.addEventListener("focus", () => highlight(key));
-        return el("label", { class: "f", for: id, "data-key": key },
+        const out = [];
+        if (fld.group && fld.group !== group) out.push(el("h3", { class: "pe-group-title", text: fld.group }));
+        group = fld.group || group;
+        out.push(el("label", { class: "f", for: id, "data-key": key },
           el("span", {}, fld.label, " ", el("span", { class: "count", "data-count": key })),
-          input);
+          input));
+        return out;
       }));
     }
     for (const [key, fld] of Object.entries(f.data.fields)) {

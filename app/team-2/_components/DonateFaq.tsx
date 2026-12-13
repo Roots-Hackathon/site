@@ -1,28 +1,9 @@
 // שאלות נפוצות על תרומה. התשובות מבוססות על התקנון ועל עמוד התרומה באתר הקיים.
+// השאלות והתשובות: content/pages/donate.json (faq_1_q, faq_1_a וכו'). שאלה חדשה: מוסיפים זוג שדות שם ומספר כאן.
 import { EMAIL, PHONE, WHATSAPP_URL } from "./links";
+import { t, e } from "./donateText";
 
-const faq = [
-  {
-    q: "התרומה מוכרת לזיכוי ממס?",
-    a: "כן. לעמותה אישור לפי סעיף 46 לפקודת מס הכנסה, ו-35% מהתרומה חוזרים אליכם בזיכוי ממס.",
-  },
-  {
-    q: "איך מקבלים קבלה?",
-    a: "על כל תרומה נשלחת קבלה עם אישור לפי סעיף 46. בהעברה בנקאית הבנק מעביר לנו רק את שם התורם, אז שלחו לנו שם, תעודת זהות וכתובת או מייל.",
-  },
-  {
-    q: "אפשר לתרום בביט?",
-    a: "כן. בדף התשלום המאובטח אפשר לבחור ביט, כרטיס אשראי או Google Pay, ולחלק עד 12 תשלומים.",
-  },
-  {
-    q: "אפשר לבטל תרומה?",
-    a: "כן, תוך 14 יום, לפי חוק הגנת הצרכן. פנו אלינו בוואטסאפ או במייל ונטפל בזה.",
-  },
-  {
-    q: "מי יכול לתרום באתר?",
-    a: "כל מי שמלאו לו 18. אנחנו לא שומרים את פרטי האשראי שלכם.",
-  },
-];
+const faq = [1, 2, 3, 4, 5].map((n) => ({ q: `faq_${n}_q`, a: `faq_${n}_a` }));
 
 export default function DonateFaq() {
   return (
@@ -30,24 +11,27 @@ export default function DonateFaq() {
       <div className="dn-wrap grid">
         <div className="side">
           <h2 id="h-faq">
-            שאלות <em>לפני שתורמים</em>
+            <span {...e("faq_title")}>{t("faq_title")}</span> <em {...e("faq_title_accent")}>{t("faq_title_accent")}</em>
           </h2>
           <p>
-            לא מצאתם תשובה? כתבו לנו בוואטסאפ <span dir="ltr">{PHONE}</span> או במייל{" "}
+            <span {...e("faq_intro_1")}>{t("faq_intro_1")}</span> <span dir="ltr">{PHONE}</span>{" "}
+            <span {...e("faq_intro_2")}>{t("faq_intro_2")}</span>{" "}
             <a href={`mailto:${EMAIL}`}>
               <span dir="ltr">{EMAIL}</span>
             </a>
             .
           </p>
           <a className="dn-btn dn-btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
-            שאלה בוואטסאפ
+            <span {...e("faq_whatsapp_btn")}>{t("faq_whatsapp_btn")}</span>
           </a>
         </div>
         <div className="list">
           {faq.map((f) => (
             <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              <summary>
+                <span {...e(f.q)}>{t(f.q)}</span>
+              </summary>
+              <p {...e(f.a)}>{t(f.a)}</p>
             </details>
           ))}
         </div>

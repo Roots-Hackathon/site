@@ -2,10 +2,15 @@
 // רשת התמונות + תצוגה מוגדלת בלחיצה.
 // התצוגה המוגדלת היא <dialog> של הדפדפן: Esc סוגר, והפוקוס נשאר בתוכה (נגישות).
 // מקלדת: חץ שמאלה = הבאה, חץ ימינה = הקודמת (כי האתר מימין לשמאל).
+// הטקסטים (כפתורים, "מתוך", "צילום:") נמצאים ב-content/pages/gallery.json ונערכים בפאנל הניהול.
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Photo } from "./photos";
+import { pageText } from "@/app/_shared/editable";
+import pageData from "@/content/pages/gallery.json";
+
+const { t, e } = pageText("gallery", pageData);
 
 export default function PhotoGrid({ photos }: { photos: Photo[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -59,7 +64,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
               type="button"
               onClick={(e) => open(i, e.currentTarget)}
               className="group relative block size-full overflow-hidden rounded-[18px] bg-[var(--stone)] cursor-zoom-in"
-              aria-label={`הגדלת התמונה: ${p.alt}`}
+              aria-label={`${t("zoom_label")} ${p.alt}`}
             >
               <Image
                 src={p.src}
@@ -77,7 +82,8 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
         ref={dialogRef}
         onKeyDown={onKey}
         onClick={(e) => e.target === dialogRef.current && close()}
-        aria-label="תצוגה מוגדלת של תמונה"
+        aria-label={t("lightbox_label")}
+        {...e("lightbox_label", "aria-label")}
         className="m-auto h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[var(--night)]/90"
       >
         {photo && (
@@ -96,11 +102,11 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 {photo.alt}
                 <span className="flex justify-center gap-4 text-sm opacity-75">
                   <span>
-                    {current! + 1} מתוך {photos.length}
+                    {current! + 1} <span {...e("count_of")}>{t("count_of")}</span> {photos.length}
                   </span>
                   {photo.credit && (
                     <span>
-                      צילום: <span dir="ltr">{photo.credit}</span>
+                      <span {...e("credit_prefix")}>{t("credit_prefix")}</span> <span dir="ltr">{photo.credit}</span>
                     </span>
                   )}
                 </span>
@@ -108,14 +114,14 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
             </figure>
 
             <div className="flex items-center gap-3">
-              <LightboxButton label="התמונה הקודמת" onClick={() => step(-1)}>
+              <LightboxButton label={t("prev_label")} edit={e("prev_label", "aria-label")} onClick={() => step(-1)}>
                 {/* חץ ימינה = אחורה באתר מימין לשמאל */}
                 <path d="M9 6l6 6-6 6" />
               </LightboxButton>
-              <LightboxButton label="סגירה" onClick={close} autoFocus>
+              <LightboxButton label={t("close_label")} edit={e("close_label", "aria-label")} onClick={close} autoFocus>
                 <path d="M6 6l12 12M18 6L6 18" />
               </LightboxButton>
-              <LightboxButton label="התמונה הבאה" onClick={() => step(1)}>
+              <LightboxButton label={t("next_label")} edit={e("next_label", "aria-label")} onClick={() => step(1)}>
                 <path d="M15 6l-6 6 6 6" />
               </LightboxButton>
             </div>
@@ -146,9 +152,11 @@ function LightboxButton({
   label,
   onClick,
   autoFocus,
+  edit,
   children,
 }: {
   label: string;
+  edit?: Record<string, string>;
   onClick: () => void;
   autoFocus?: boolean;
   children: React.ReactNode;
@@ -158,6 +166,7 @@ function LightboxButton({
       type="button"
       onClick={onClick}
       aria-label={label}
+      {...edit}
       autoFocus={autoFocus}
       className="grid size-12 place-items-center rounded-full bg-[var(--paper)] text-[var(--night)] transition hover:bg-[var(--mint)]"
     >

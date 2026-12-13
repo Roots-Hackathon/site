@@ -6,10 +6,11 @@ import Link from "next/link";
 import { site } from "@/app/_shared/content";
 import type { Metadata } from "next";
 import { pageText } from "@/app/_shared/editable";
+import page404 from "@/content/pages/404.json";
 import EditBridge from "@/app/_shared/EditBridge";
 import SystemPage, { Arrow } from "./SystemPage";
 
-const { t, e } = pageText("404");
+const { t, e } = pageText("404", page404);
 
 export const metadata: Metadata = {
   title: "העמוד לא נמצא - קבוצת שורשים",
@@ -21,7 +22,7 @@ export default function NotFound() {
     <>
       <EditBridge />
       <SystemPage
-        edit={e}
+        edit={(key) => (key === "eyebrow" ? {} : e(key))} // "404" הוא חלק מהאיור, לא נערך
         art="envelope"
         eyebrow="404"
         eyebrowNote={t("eyebrowNote")}

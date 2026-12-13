@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import Arrow from "./Arrow";
 import BankDetails from "./BankDetails";
 import { PAYPAL_URL, PAYPLUS_URL } from "./links";
+import { t, e } from "./donateText";
 
 export default function DonateBox() {
   const [agreed, setAgreed] = useState(false);
@@ -15,17 +16,24 @@ export default function DonateBox() {
 
   return (
     <div className="dn-box" id="donate-box">
-      <h2>בחרו איך לתרום</h2>
-      <p className="sub">את הסכום בוחרים בדף התשלום המאובטח.</p>
+      <h2 {...e("box_title")}>{t("box_title")}</h2>
+      <p className="sub" {...e("box_sub")}>{t("box_sub")}</p>
 
       <label className={`agree${agreed ? " on" : ""}`}>
-        <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+        <input type="checkbox" checked={agreed} onChange={(ev) => setAgreed(ev.target.checked)} />
         <span>
-          קראתי ואני מאשר/ת את <Link href="/terms">תקנון האתר</Link> ואת <Link href="/privacy">מדיניות הפרטיות</Link>
+          <span {...e("agree_before")}>{t("agree_before")}</span>{" "}
+          <Link href="/terms">
+            <span {...e("agree_terms_link")}>{t("agree_terms_link")}</span>
+          </Link>{" "}
+          <span {...e("agree_middle")}>{t("agree_middle")}</span>{" "}
+          <Link href="/privacy">
+            <span {...e("agree_privacy_link")}>{t("agree_privacy_link")}</span>
+          </Link>
         </span>
       </label>
       <p className="hint" id={hintId} aria-live="polite">
-        {locked ? "כדי להמשיך, סמנו את האישור" : ""}
+        {locked ? <span {...e("agree_hint")}>{t("agree_hint")}</span> : ""}
       </p>
 
       <div className="dn-ways">
@@ -36,8 +44,8 @@ export default function DonateBox() {
           {...lockProps}
         >
           <span>
-            לתרומה מאובטחת
-            <small>אשראי, ביט או Google Pay · עד 12 תשלומים</small>
+            <span {...e("secure_btn")}>{t("secure_btn")}</span>
+            <small {...e("secure_btn_note")}>{t("secure_btn_note")}</small>
           </span>
           <span className="dn-ar">
             <Arrow />
@@ -54,7 +62,7 @@ export default function DonateBox() {
             {...lockProps}
           >
             PayPal
-            <small>אפשר גם בלי חשבון</small>
+            <small {...e("paypal_note")}>{t("paypal_note")}</small>
           </a>
           <button
             type="button"
@@ -65,8 +73,8 @@ export default function DonateBox() {
             aria-controls="bank"
             onClick={() => setBankOpen((v) => !v)}
           >
-            העברה בנקאית
-            <small>{bankOpen ? "הסתרת הפרטים" : "פרטי החשבון"}</small>
+            <span {...e("bank_btn")}>{t("bank_btn")}</span>
+            <small {...e(bankOpen ? "bank_btn_hide" : "bank_btn_show")}>{t(bankOpen ? "bank_btn_hide" : "bank_btn_show")}</small>
           </button>
         </div>
       </div>
@@ -75,7 +83,7 @@ export default function DonateBox() {
 
       <p className="dn-tax">
         <i aria-hidden="true" />
-        35% מהתרומה חוזרים אליכם בזיכוי ממס לפי סעיף 46
+        <span {...e("tax_note")}>{t("tax_note")}</span>
       </p>
     </div>
   );

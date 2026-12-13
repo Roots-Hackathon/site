@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { t, e } from "./text";
 
 export default function AboutHero() {
   return (
@@ -7,12 +8,13 @@ export default function AboutHero() {
         <div className="t1-hero-box">
           <div>
             <h1>
-              אודות
-              <span>קבוצת שורשים</span>
+              <span {...e("title")}>{t("title")}</span>
+              <span className="t1-h1-sub" {...e("title_sub")}>
+                {t("title_sub")}
+              </span>
             </h1>
-            <p className="t1-hero-lead">
-              מזה למעלה משני עשורים מוקדשת פעילותנו לאוכלוסייה המבוגרת הערירית ולשורדי ושורדות השואה בתל אביב-יפו, תוך
-              ליווי של כ-400 נפשות מדי שנה.
+            <p className="t1-hero-lead" {...e("hero_lead")}>
+              {t("hero_lead")}
             </p>
           </div>
           <div className="t1-hero-pics">
@@ -23,7 +25,8 @@ export default function AboutHero() {
               <span className="t1-mk">
                 <Image
                   src="/team-1/hero-volunteers.jpg"
-                  alt="ארבע מתנדבות בחולצות קבוצת שורשים מחזיקות פרחים"
+                  alt={t("hero_img1_alt")}
+                  {...e("hero_img1_alt", "alt")}
                   width={1600}
                   height={1066}
                   sizes="(min-width: 900px) 45vw, 90vw"
@@ -35,7 +38,8 @@ export default function AboutHero() {
               <span className="t1-mk">
                 <Image
                   src="/team-1/hero-home-visit.jpg"
-                  alt="מתנדב מעניק זר פרחים לקשיש בביתו"
+                  alt={t("hero_img2_alt")}
+                  {...e("hero_img2_alt", "alt")}
                   width={1400}
                   height={934}
                   sizes="(min-width: 900px) 20vw, 45vw"

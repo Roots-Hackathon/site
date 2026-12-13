@@ -2,8 +2,9 @@
 // פרטי החשבון להעברה בנקאית, עם כפתור העתקה לכל מספר
 import { useState } from "react";
 import { BANK, EMAIL } from "./links";
+import { t, e } from "./donateText";
 
-function Row({ label, value, copy }: { label: string; value: string; copy?: string }) {
+function Row({ label, labelKey, value, copy }: { label: string; labelKey?: string; value: string; copy?: string }) {
   const [done, setDone] = useState(false);
   const onCopy = async () => {
     try {
@@ -17,11 +18,11 @@ function Row({ label, value, copy }: { label: string; value: string; copy?: stri
   return (
     <div className="row">
       <div>
-        <dt>{label}</dt>
+        <dt {...(labelKey ? e(labelKey) : {})}>{label}</dt>
         <dd dir="ltr" style={{ textAlign: "end" }}>{value}</dd>
       </div>
-      <button type="button" className="copy" onClick={onCopy} aria-label={`העתקת ${label}`}>
-        <span aria-live="polite">{done ? "הועתק" : "העתקה"}</span>
+      <button type="button" className="copy" onClick={onCopy} aria-label={`${t("bank_copy_aria")} ${label}`}>
+        <span aria-live="polite" {...e(done ? "bank_copied" : "bank_copy")}>{t(done ? "bank_copied" : "bank_copy")}</span>
       </button>
     </div>
   );
@@ -30,13 +31,14 @@ function Row({ label, value, copy }: { label: string; value: string; copy?: stri
 export default function BankDetails() {
   return (
     <section className="dn-bank" id="bank" aria-labelledby="h-bank" tabIndex={-1}>
-      <h3 id="h-bank">פרטי החשבון להעברה בנקאית</h3>
+      <h3 id="h-bank" {...e("bank_title")}>{t("bank_title")}</h3>
       <ul className="notes">
         <li>
-          <b>חובה לרשום מספר תעודת זהות בפרטי ההעברה</b>, לפי מערכת &quot;תרומות ישראל&quot; של רשות המסים (בתוקף מינואר 2026).
+          <b {...e("bank_note_1_bold")}>{t("bank_note_1_bold")}</b>
+          <span {...e("bank_note_1_rest")}>{t("bank_note_1_rest")}</span>
         </li>
         <li>
-          הבנק מעביר לנו רק את שם התורם. כדי שנשלח קבלה, שלחו שם, תעודת זהות וכתובת מגורים או מייל אל{" "}
+          <span {...e("bank_note_2")}>{t("bank_note_2")}</span>{" "}
           <a href={`mailto:${EMAIL}`}>
             <span dir="ltr">{EMAIL}</span>
           </a>
@@ -46,18 +48,22 @@ export default function BankDetails() {
       <dl>
         <div className="row">
           <div>
-            <dt>שם החשבון</dt>
+            <dt {...e("bank_account_name_label")}>{t("bank_account_name_label")}</dt>
             <dd>
               {BANK.name} · {BANK.bank}
             </dd>
-            <dt>סניף {BANK.branch}, {BANK.branchAddress}</dt>
+            <dt>
+              <span {...e("bank_branch_prefix")}>{t("bank_branch_prefix")}</span> {BANK.branch}, {BANK.branchAddress}
+            </dt>
           </div>
         </div>
-        <Row label="מספר סניף" value={BANK.branch} />
-        <Row label="מספר חשבון" value={BANK.account} />
+        <Row label={t("bank_branch_label")} labelKey="bank_branch_label" value={BANK.branch} />
+        <Row label={t("bank_account_label")} labelKey="bank_account_label" value={BANK.account} />
       </dl>
       <details>
-        <summary>להעברה מחו&quot;ל (SWIFT ו-IBAN)</summary>
+        <summary>
+          <span {...e("bank_intl_summary")}>{t("bank_intl_summary")}</span>
+        </summary>
         <dl className="intl">
           <Row label="IBAN" value={BANK.iban} />
           <Row label="SWIFT" value={BANK.swift} />

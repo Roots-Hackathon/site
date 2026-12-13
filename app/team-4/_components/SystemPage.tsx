@@ -82,7 +82,7 @@ export default function SystemPage(p: SystemPageProps) {
       <section className="sp-card" aria-labelledby="sp-title">
         <div className="sp-text">
           <p className="sp-eyebrow">
-            <b>{p.eyebrow}</b>
+            <b {...e("eyebrow")}>{p.eyebrow}</b>
             <span {...e("eyebrowNote")}>{p.eyebrowNote}</span>
           </p>
           <h1 id="sp-title">

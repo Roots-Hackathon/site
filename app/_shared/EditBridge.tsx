@@ -38,7 +38,11 @@ export default function EditBridge() {
         .is-editing a, .is-editing button { cursor: default; }`;
       document.head.append(style);
 
-      for (const el of items()) {
+      // טקסט רגיל: עורכים במקום. טקסט בתוך תכונה (alt, aria-label) או בתוך SVG: לחיצה מסמנת אותו ברשימה בפאנל
+      const prepare = (el: HTMLElement) => {
+        if (el.dataset.editReady) return;
+        el.dataset.editReady = "1";
+        if (el.dataset.editAttr || el instanceof SVGElement) return;
         try {
           el.contentEditable = "plaintext-only";
         } catch {
@@ -47,12 +51,17 @@ export default function EditBridge() {
         el.spellcheck = true;
         el.setAttribute("role", "textbox");
         el.setAttribute("aria-label", "טקסט לעריכה");
-      }
+      };
+      items().forEach(prepare);
+      // רכיבים שנפתחים אחר כך (תפריט, שאלות ותשובות)
+      new MutationObserver(() => items().forEach(prepare)).observe(document.body, { childList: true, subtree: true });
 
       // בזמן עריכה הקישורים, הכפתורים והטפסים לא עושים כלום
       const block = (ev: Event) => {
         const t = ev.target as HTMLElement | null;
-        if (t?.closest("a, button, form, summary")) ev.preventDefault();
+        if (t?.closest("a, button, form")) ev.preventDefault();
+        const el = t?.closest?.<HTMLElement>("[data-edit]");
+        if (el && (el.dataset.editAttr || el instanceof SVGElement)) send({ type: P + "select", key: el.dataset.edit });
       };
       window.addEventListener("click", block, true);
       window.addEventListener("submit", (ev) => ev.preventDefault(), true);
@@ -110,8 +119,11 @@ export default function EditBridge() {
       ) {
         for (const el of items()) {
           const v = d.texts[el.dataset.edit as string];
-          if (
-            typeof v === "string" &&
+          if (typeof v !== "string") continue;
+          const attr = el.dataset.editAttr;
+          if (attr) {
+            if (el.getAttribute(attr) !== v) el.setAttribute(attr, v);
+          } else if (
             // לא נוגעים בטקסט שמקלידים בו עכשיו (הסמן היה קופץ)
             !(el === document.activeElement && document.hasFocus()) &&
             el.textContent !== v

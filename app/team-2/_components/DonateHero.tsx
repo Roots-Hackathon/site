@@ -1,13 +1,10 @@
 // ראש עמוד התרומה: הכותרת, שורת אמון ותיבת התרומה
 import Image from "next/image";
 import DonateBox from "./DonateBox";
+import { t, e } from "./donateText";
 import visit from "../../../public/team-2/hero-visit.webp";
 
-const trust = [
-  { b: "100%", t: "מהתרומה מגיעים אליהם" },
-  { b: "35%", t: "חוזרים אליכם בזיכוי ממס" },
-  { b: "מאז 2000", t: "בהתנדבות מלאה" },
-];
+const trust = ["trust_1", "trust_2", "trust_3"];
 
 export default function DonateHero() {
   return (
@@ -15,27 +12,24 @@ export default function DonateHero() {
       <div className="dn-wrap">
         <div className="panel">
           <div className="copy">
-            <p className="dn-eyebrow">תרומה לקבוצת שורשים</p>
+            <p className="dn-eyebrow" {...e("hero_eyebrow")}>{t("hero_eyebrow")}</p>
             <h1 id="h-donate">
-              כל שקל מגיע <em>לשולחן החג</em>
+              <span {...e("hero_title")}>{t("hero_title")}</span> <em {...e("hero_title_accent")}>{t("hero_title_accent")}</em>
             </h1>
-            <p className="lede">
-              אין לנו משכורות, מחסנים או משרדים. כל תרומה הופכת לשובר מזון ולזר פרחים, ומגיעה לבית של קשישים עריריים, ניצולי שואה
-              ומשפחות מהקהילה האתיופית בתל אביב-יפו.
-            </p>
+            <p className="lede" {...e("hero_lede")}>{t("hero_lede")}</p>
             <ul className="chips">
-              {trust.map((c) => (
-                <li key={c.b}>
-                  <b>{c.b}</b>
-                  {c.t}
+              {trust.map((k) => (
+                <li key={k}>
+                  <b {...e(`${k}_big`)}>{t(`${k}_big`)}</b>
+                  <span {...e(`${k}_text`)}>{t(`${k}_text`)}</span>
                 </li>
               ))}
             </ul>
           </div>
           <DonateBox />
           <figure className="photo">
-              <Image src={visit} alt="מתנדב ומתנדבת צוחקים יחד עם קשישה בביתה, שמחזיקה את שובר החג, עם זר ועציץ" fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" />
-              <figcaption>צילום: פליישמן, יוצרים תוכן בסטילס ווידאו</figcaption>
+              <Image src={visit} alt={t("hero_photo_alt")} {...e("hero_photo_alt", "alt")} fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" />
+              <figcaption {...e("hero_photo_credit")}>{t("hero_photo_credit")}</figcaption>
             </figure>
         </div>
       </div>

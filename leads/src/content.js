@@ -11,7 +11,15 @@ const FILES = {
 // עמודים שהטקסטים שלהם נערכים בפאנל, ישירות על העמוד. מוסיפים כאן עמוד אחרי שחיברו אותו באתר
 // (content/pages/<slug>.json + app/_shared/editable.ts). preview: כתובת באתר שמציגה את העמוד.
 const PAGES = {
+  home: { label: "דף הבית", preview: "/" },
+  about: { label: "אודות", preview: "/about" },
+  donate: { label: "תרומה", preview: "/donate" },
+  join: { label: "הצטרפות לחלוקה", preview: "/join" },
+  thanks: { label: "עמוד תודה", preview: "/thanks" },
+  volunteer: { label: "התנדבות ויצירת קשר", preview: "/volunteer" },
+  gallery: { label: "גלריה", preview: "/gallery" },
   "404": { label: "עמוד 404 (עמוד לא נמצא)", preview: "/__preview-404" },
+  error: { label: "עמוד שגיאה", preview: null },
 };
 function fileFor(name) {
   if (FILES[name]) return FILES[name];

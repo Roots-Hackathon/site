@@ -49,7 +49,7 @@
 }
 .t1-eyebrow { font-size: 1rem; color: var(--mint); font-weight: 600; letter-spacing: 0.02em; }
 .t1-about .t1-hero h1 { font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem); margin-top: 10px; }
-.t1-hero h1 span { display: block; font-weight: 300; color: var(--mint); }
+.t1-hero h1 .t1-h1-sub { display: block; font-weight: 300; color: var(--mint); }
 .t1-about .t1-hero-lead { margin-top: 22px; max-width: 34ch; opacity: 0.9; }
 .t1-hero-pics { position: relative; aspect-ratio: 1.2; margin-block: 4% 0; }
 .t1-hero-box > * { min-width: 0; }

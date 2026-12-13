@@ -1,5 +1,6 @@
 // לאן הכסף הולך: שובר, זר, ו-100% מגיע אליהם
 import Image from "next/image";
+import { t, e } from "./donateText";
 import voucher from "../../../public/team-2/gift-voucher.webp";
 import flowers from "../../../public/team-2/gift-flowers.webp";
 
@@ -9,41 +10,38 @@ export default function WhereItGoes() {
       <div className="dn-wrap">
         <div className="head">
           <div>
-            <p className="dn-eyebrow">לאן התרומה הולכת</p>
+            <p className="dn-eyebrow" {...e("where_eyebrow")}>{t("where_eyebrow")}</p>
             <h2 id="h-where">
-              שני דברים קטנים, <em>שמגיעים בדיוק בזמן</em>
+              <span {...e("where_title")}>{t("where_title")}</span> <em {...e("where_title_accent")}>{t("where_title_accent")}</em>
             </h2>
           </div>
-          <p>
-            פעמיים בשנה, בראש השנה ובפסח, אנחנו מחלקים שוברי מזון וזרי פרחים. את הבתים מכירות לנו העובדות הסוציאליות של לשכות הרווחה
-            בעיר.
-          </p>
+          <p {...e("where_text")}>{t("where_text")}</p>
         </div>
         <div className="cards">
           <article className="card">
             <div className="img">
-              <Image src={voucher} alt="מעטפה עם שובר לחג קשורה בחוט, על שולחן עץ עם שיבולים ותמרים" fill sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" placeholder="blur" />
+              <Image src={voucher} alt={t("card_voucher_alt")} {...e("card_voucher_alt", "alt")} fill sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" placeholder="blur" />
             </div>
             <div className="body">
-              <h3>שובר מזון לחג</h3>
-              <p>כרטיס מזון לרשתות השיווק, כדי שכל אחד יבחר בעצמו מה יהיה על שולחן החג שלו.</p>
-              <span className="price">180 ₪ = שובר לחג למשפחה אחת</span>
+              <h3 {...e("card_voucher_title")}>{t("card_voucher_title")}</h3>
+              <p {...e("card_voucher_text")}>{t("card_voucher_text")}</p>
+              <span className="price" {...e("card_voucher_price")}>{t("card_voucher_price")}</span>
             </div>
           </article>
           <article className="card">
             <div className="img">
-              <Image src={flowers} alt="זר צבעוני של צבעונים וחרציות עטוף בנייר חום, על שולחן עץ" fill sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" placeholder="blur" />
+              <Image src={flowers} alt={t("card_flowers_alt")} {...e("card_flowers_alt", "alt")} fill sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" placeholder="blur" />
             </div>
             <div className="body">
-              <h3>זר פרחים צבעוני</h3>
-              <p>הזר אומר למי שלבד שזוכרים אותו. לפעמים זה הדבר שמחכים לו הכי הרבה.</p>
+              <h3 {...e("card_flowers_title")}>{t("card_flowers_title")}</h3>
+              <p {...e("card_flowers_text")}>{t("card_flowers_text")}</p>
             </div>
           </article>
           <article className="card card--stat">
-            <span className="big">100%</span>
+            <span className="big" {...e("card_stat_big")}>{t("card_stat_big")}</span>
             <div>
-              <h3>מהתרומה מגיעים אליהם</h3>
-              <p>העמותה פועלת בהתנדבות מלאה כבר יותר משני עשורים, ולכן כל שקל הופך לשובר ולזר.</p>
+              <h3 {...e("card_stat_title")}>{t("card_stat_title")}</h3>
+              <p {...e("card_stat_text")}>{t("card_stat_text")}</p>
             </div>
           </article>
         </div>

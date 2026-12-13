@@ -256,3 +256,7 @@ label.btn:focus-within { outline: 3px solid var(--pink); outline-offset: 2px; }
   .pe-side { position: static; max-height: none; }
   .pe-stage iframe { height: 65vh; }
 }
+.pe-group-title { font-size: .95rem; color: var(--forest); margin: 1.2rem 0 .5rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.pe-group-title:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.pe-body:has(.pe-stage[hidden]) { grid-template-columns: minmax(0, 46rem); }
+.pe-body:has(.pe-stage[hidden]) .pe-side { position: static; max-height: none; }

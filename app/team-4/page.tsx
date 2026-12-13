@@ -3,10 +3,17 @@
 // הכתובת באתר: /gallery
 //
 // הצבעים והפונטים (--night, --paper, --f-text...) מגיעים מהעיצוב המשותף ב-app/_shared/chrome.ts.
+// הטקסטים בעמוד נמצאים ב-content/pages/gallery.json, והעמותה עורכת אותם בפאנל הניהול (עמודים → גלריה).
+// מתקנים טקסט שם, לא כאן.
 
 import type { Metadata } from "next";
 import PhotoGrid from "./_components/PhotoGrid";
 import { photos } from "./_components/photos";
+import { pageText } from "@/app/_shared/editable";
+import EditBridge from "@/app/_shared/EditBridge";
+import pageData from "@/content/pages/gallery.json";
+
+const { t, e } = pageText("gallery", pageData);
 
 export const metadata: Metadata = {
   title: "גלריה - קבוצת שורשים",
@@ -43,6 +50,7 @@ const pageStyles = `
 export default function GalleryPage() {
   return (
     <main className="gallery-page flex-1 bg-[var(--paper)] text-[var(--ink)]">
+      <EditBridge />
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />
 
       {/* פתיחה: הטקסט מימין, הצורות של השפה העיצובית בצד שמאל */}
@@ -51,30 +59,37 @@ export default function GalleryPage() {
         <span aria-hidden="true" className="g-mark m2" />
         <span aria-hidden="true" className="g-mark m3" />
         {/* רווחים בפסקאות כ-padding: העיצוב המשותף מאפס margin של p */}
-        <p className="relative pb-5 font-semibold text-[var(--forest)]">גלריה</p>
-        <h1 className="relative text-[clamp(2.5rem,1.6rem+4vw,4.75rem)] text-[var(--night)]">קבוצת שורשים בתמונות.</h1>
-        <p className="relative max-w-[38ch] pt-6 text-[var(--ink-2)]">
-          הצצה לחלוקות שלנו לפני החגים: שובר מזון, זר פרחים והרבה אנשים טובים. תודה לכל התורמים והמתנדבים - בלעדיכם זה
-          לא היה קורה.
+        <p className="relative pb-5 font-semibold text-[var(--forest)]" {...e("eyebrow")}>
+          {t("eyebrow")}
+        </p>
+        <h1 className="relative text-[clamp(2.5rem,1.6rem+4vw,4.75rem)] text-[var(--night)]" {...e("title")}>
+          {t("title")}
+        </h1>
+        <p className="relative max-w-[38ch] pt-6 text-[var(--ink-2)]" {...e("intro")}>
+          {t("intro")}
         </p>
       </header>
 
       {/* תמונות */}
       <section aria-labelledby="h-photos" className="wrap pb-16 md:pb-24">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="h-photos" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)] text-[var(--night)]">
-            רגעים מהחלוקות
+          <h2 id="h-photos" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)] text-[var(--night)]" {...e("photos_title")}>
+            {t("photos_title")}
           </h2>
-          <p className="text-base text-[var(--ink-2)]">לחצו על תמונה כדי להגדיל אותה ולראות את שם הצלם.</p>
+          <p className="text-base text-[var(--ink-2)]" {...e("photos_hint")}>
+            {t("photos_hint")}
+          </p>
         </div>
         <PhotoGrid photos={photos} />
         <p className="flex flex-wrap gap-x-6 gap-y-2 pt-8 text-base">
-          <span className="text-[var(--ink-2)]">עוד תמונות מכל החלוקות:</span>
+          <span className="text-[var(--ink-2)]" {...e("more_photos")}>
+            {t("more_photos")}
+          </span>
           <a href={LINKS.facebook} target="_blank" rel="noopener" className="font-semibold text-[var(--forest)] underline underline-offset-4">
-            באלבומים שלנו בפייסבוק
+            <span {...e("facebook_link")}>{t("facebook_link")}</span>
           </a>
           <a href={LINKS.instagram} target="_blank" rel="noopener" className="font-semibold text-[var(--forest)] underline underline-offset-4">
-            באינסטגרם
+            <span {...e("instagram_link")}>{t("instagram_link")}</span>
           </a>
         </p>
       </section>
@@ -82,13 +97,15 @@ export default function GalleryPage() {
       {/* הנעה לפעולה */}
       <section aria-labelledby="h-cta" className="bg-[var(--night)] py-16 text-[var(--paper)] md:py-20">
         <div className="wrap flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-          <h2 id="h-cta" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)]">רוצים להיות בתמונה הבאה?</h2>
+          <h2 id="h-cta" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)]" {...e("cta_title")}>
+            {t("cta_title")}
+          </h2>
           <div className="flex flex-wrap gap-3">
             <a href="/donate" className="inline-flex min-h-14 items-center rounded-full bg-[var(--pink)] px-7 text-lg font-semibold text-[var(--paper)] transition hover:brightness-110">
-              לתרומה
+              <span {...e("cta_donate")}>{t("cta_donate")}</span>
             </a>
             <a href="/volunteer" className="inline-flex min-h-14 items-center rounded-full border-[1.5px] border-[var(--paper)]/60 px-7 text-lg font-semibold transition hover:bg-[var(--paper)] hover:text-[var(--night)]">
-              להתנדבות
+              <span {...e("cta_volunteer")}>{t("cta_volunteer")}</span>
             </a>
           </div>
         </div>

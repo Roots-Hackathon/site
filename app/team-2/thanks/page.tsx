@@ -2,10 +2,16 @@
 // קומפוננטות של הצוות: app/team-2/_components · תמונות: public/team-2
 // הכתובת באתר: /thanks
 // מגיעים לכאן אחרי תרומה (כתובת החזרה שמוגדרת ב-PayPlus) ואחרי שליחת טופס התנדבות (צוות 3).
+// הטקסטים: content/pages/thanks.json (נערכים בפאנל הניהול).
 import type { Metadata } from "next";
 import Link from "next/link";
 import "../_components/donate.css";
 import Arrow from "../_components/Arrow";
+import EditBridge from "@/app/_shared/EditBridge";
+import { pageText } from "@/app/_shared/editable";
+import thanks from "@/content/pages/thanks.json";
+
+const { t, e } = pageText("thanks", thanks);
 
 export const metadata: Metadata = {
   title: "תודה · קבוצת שורשים",
@@ -15,23 +21,22 @@ export const metadata: Metadata = {
 export default function ThanksPage() {
   return (
     <main className="dn dn-doc dn-thanks" id="main">
+      <EditBridge />
       <div className="dn-wrap">
         <div className="panel">
           <h1>
-            תודה רבה! <em>זה כבר בדרך לשולחן החג</em>
+            <span {...e("title")}>{t("title")}</span> <em {...e("title_accent")}>{t("title_accent")}</em>
           </h1>
-          <p>
-            בזכותכם עוד בית בתל אביב-יפו יקבל לחג שובר וזר פרחים, וידע שמישהו זוכר אותו. אם תרמתם, הקבלה עם אישור סעיף 46 תישלח אליכם.
-          </p>
+          <p {...e("text")}>{t("text")}</p>
           <div className="actions">
             <a className="dn-btn" href="https://www.instagram.com/shorashimgroup" target="_blank" rel="noopener">
-              <span>לראות את החלוקות באינסטגרם</span>
+              <span {...e("instagram_btn")}>{t("instagram_btn")}</span>
               <span className="dn-ar">
                 <Arrow />
               </span>
             </a>
             <Link className="dn-btn dn-btn--ghost" href="/">
-              חזרה לדף הבית
+              <span {...e("home_btn")}>{t("home_btn")}</span>
             </Link>
           </div>
         </div>
