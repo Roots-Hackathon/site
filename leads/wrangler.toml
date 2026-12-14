@@ -8,7 +8,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "shorashim-leads"
-database_id = "00000000-0000-0000-0000-000000000000" # [חסר] מתקבל מ-wrangler d1 create
+database_id = "460db189-8618-4eef-9211-94a57b0553c7"
 migrations_dir = "migrations"
 
 [vars]
