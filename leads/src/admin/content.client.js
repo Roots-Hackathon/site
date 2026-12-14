@@ -113,12 +113,44 @@
   });
 
   /* ---------- תמונות: הקטנה בדפדפן והעלאה ---------- */
-  async function prepareImage(file, { max, square }) {
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("סוג קובץ לא נתמך. אפשר JPG, PNG או WebP.");
-    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
-    let sx = 0, sy = 0, sw = bmp.width, sh = bmp.height;
+  // SVG (לוגו) מצויר לתמונה רגילה: לא שומרים SVG באתר, כי הוא יכול להכיל קוד
+  // הפרופורציות נלקחות מה-viewBox (או מ-width/height), והקובץ מצויר בדיוק בגודל היעד, כדי שלא ייחתך
+  async function loadSvg(file, max) {
+    const doc = new DOMParser().parseFromString(await file.text(), "image/svg+xml");
+    const svg = doc.documentElement;
+    if (svg.nodeName.toLowerCase() !== "svg") throw new Error("לא הצלחנו לקרוא את קובץ ה-SVG.");
+    const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+    let w = vb.length === 4 ? vb[2] : parseFloat(svg.getAttribute("width"));
+    let h = vb.length === 4 ? vb[3] : parseFloat(svg.getAttribute("height"));
+    if (!(w > 0 && h > 0)) throw new Error("בקובץ ה-SVG חסר גודל (viewBox). נסו לייצא אותו שוב, או להעלות PNG.");
+    if (vb.length !== 4) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const r = max / Math.max(w, h);
+    w = Math.round(w * r); h = Math.round(h * r);
+    svg.setAttribute("width", w);
+    svg.setAttribute("height", h);
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return img;
+    } catch {
+      throw new Error("לא הצלחנו לקרוא את קובץ ה-SVG.");
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  }
+
+  async function prepareImage(file, { max, square, logo }) {
+    const types = logo ? /^image\/(jpeg|png|webp|svg\+xml)$/ : /^image\/(jpeg|png|webp)$/;
+    if (!types.test(file.type)) throw new Error(logo ? "סוג קובץ לא נתמך. אפשר PNG, SVG, WebP או JPG." : "סוג קובץ לא נתמך. אפשר JPG, PNG או WebP.");
+    const svg = file.type === "image/svg+xml";
+    const bmp = svg ? await loadSvg(file, max) : await createImageBitmap(file, { imageOrientation: "from-image" });
+    let sx = 0, sy = 0, sw = bmp.naturalWidth || bmp.width, sh = bmp.naturalHeight || bmp.height;
+    if (!sw || !sh) throw new Error("לא הצלחנו לקרוא את גודל התמונה.");
     if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
-    const r = Math.min(1, max / Math.max(sw, sh));
+    // SVG אפשר להגדיל בלי לאבד חדות
+    const r = svg ? max / Math.max(sw, sh) : Math.min(1, max / Math.max(sw, sh));
     const w = Math.round(sw * r), h = Math.round(sh * r);
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
@@ -126,7 +158,7 @@
     let q = 0.82, blob;
     for (;;) {
       blob = await new Promise((res) => c.toBlob(res, "image/webp", q));
-      if (!blob || blob.type !== "image/webp") blob = await new Promise((res) => c.toBlob(res, "image/jpeg", q));
+      if (!blob || blob.type !== "image/webp") blob = await new Promise((res) => c.toBlob(res, logo ? "image/png" : "image/jpeg", q));
       if (blob.size <= 1_400_000 || q < 0.45) break;
       q -= 0.12;
     }
@@ -141,7 +173,8 @@
   }
 
   async function upload(kind, file) {
-    const img = await prepareImage(file, kind === "member" ? { max: 600, square: true } : { max: 1600 });
+    const opts = kind === "member" ? { max: 600, square: true } : kind === "logo" ? { max: 800, logo: true } : { max: 1600 };
+    const img = await prepareImage(file, opts);
     const res = await api("/api/admin/upload", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -176,7 +209,7 @@
       const img = el("img", { alt: "", src: preview(state[f.key]) || undefined });
       if (!state[f.key]) img.hidden = true;
       const status = el("span", { class: "hint", role: "status" });
-      const input = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp", id, class: "sr" });
+      const input = el("input", { type: "file", accept: f.kind === "logo" ? "image/png,image/svg+xml,image/webp,image/jpeg" : "image/jpeg,image/png,image/webp", id, class: "sr" });
       const pick = el("label", { class: "btn btn-ghost", for: id }, state[f.key] ? "החלפת תמונה" : "העלאת תמונה", input);
       const remove = el("button", { type: "button", class: "btn btn-ghost", text: "הסרת התמונה", hidden: !state[f.key] || undefined });
       input.addEventListener("change", async () => {
@@ -190,14 +223,16 @@
           img.src = URL.createObjectURL(file);
           img.hidden = false;
           remove.hidden = false;
+          pick.firstChild.textContent = "החלפת תמונה";
           status.textContent = "הועלתה.";
         } catch (e) {
           status.textContent = e.message && !/^[a-z_]+$/.test(e.message) ? e.message : "ההעלאה נכשלה.";
         }
         input.value = "";
       });
-      remove.addEventListener("click", () => { state[f.key] = ""; img.hidden = true; remove.hidden = true; });
-      return el("div", { class: "f" }, label, el("div", { class: "photo-field" }, img, pick, remove), f.hint && el("span", { class: "hint", text: f.hint }), status);
+      remove.addEventListener("click", () => { state[f.key] = ""; img.hidden = true; remove.hidden = true; pick.firstChild.textContent = "העלאת תמונה"; });
+      const box = "photo-field" + (f.kind === "logo" ? " logo-field" + (f.dark ? " on-dark" : "") : "");
+      return el("div", { class: "f" + (f.kind === "logo" ? " wide" : "") }, label, el("div", { class: box }, img, pick, remove), f.hint && el("span", { class: "hint", text: f.hint }), status);
     }
     let input;
     if (f.type === "textarea") input = el("textarea", { id, rows: f.rows || 5 });
@@ -318,6 +353,10 @@
     { key: "linkedin", label: "לינקדאין", ltr: true },
     { key: "registration", label: "מספר עמותה", ltr: true },
     { key: "copyright", label: "שורת זכויות יוצרים", wide: true },
+    { key: "logo_light", label: "לוגו על רקע בהיר", type: "photo", kind: "logo", dark: false,
+      hint: "מוצג בראש העמוד. כדאי קובץ PNG או SVG עם רקע שקוף. בלי קובץ: הלוגו המקורי של האתר." },
+    { key: "logo_dark", label: "לוגו על רקע כהה", type: "photo", kind: "logo", dark: true,
+      hint: "מוצג בפוטר ובראש העמוד מעל אזורים כהים. בלי קובץ: הלוגו לרקע בהיר, ואם גם הוא ריק, המקורי." },
   ];
   let siteRendered = false;
   function renderSite() {

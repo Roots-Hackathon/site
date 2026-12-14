@@ -216,6 +216,8 @@ label.btn:focus-within { outline: 3px solid var(--pink); outline-offset: 2px; }
 #e-fields .f { margin-bottom: .9rem; }
 .photo-field { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .photo-field img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; background: #e6e2dc; }
+.logo-field img { width: auto; max-width: 240px; height: 72px; object-fit: contain; padding: 10px 14px; background: #fbf8f3; border: 1px solid #e6e2dc; }
+.logo-field.on-dark img { background: #14352b; border-color: #14352b; }
 .ltr-input { direction: ltr; text-align: end; }
 
 @media (max-width: 760px) {

@@ -34,14 +34,18 @@ const SITE_FIELDS = [
   "registration", "copyright",
 ];
 const URL_FIELDS = new Set(["whatsapp_group", "whatsapp_chat", "instagram", "facebook", "youtube", "linkedin"]);
+// לוגו מתחלף: נתיב לתמונה שהועלתה מהפאנל (ריק = הלוגו המקורי של האתר)
+const LOGO_FIELDS = ["logo_light", "logo_dark"];
+const LOGO_RE = /^\/brand\/logo-[\w-]+\.(webp|png)$/;
 
 const UPLOAD = {
   member: { dir: "public/team-1/members", url: "/team-1/members", prefix: "m" },
   gallery: { dir: "public/team-4", url: "/team-4", prefix: "g" },
+  logo: { dir: "public/brand", url: "/brand", prefix: "logo", png: true }, // לוגו צריך רקע שקוף: WebP או PNG, לא JPEG
 };
 const MAX_IMAGE_BYTES = 1_500_000;
 // תמונות שמותר להציג במסך הניהול (תצוגה מקדימה)
-const VIEWABLE = /^\/(team-1\/members|team-4|home|uploads)\/[\w.\-]+\.(webp|jpe?g|png|gif)$/i;
+const VIEWABLE = /^\/(team-1\/members|team-4|home|uploads|brand)\/[\w.\-]+\.(webp|jpe?g|png|gif)$/i;
 
 export async function contentRoute(request, env, url, path, admin, json) {
   const m = request.method;
@@ -114,7 +118,8 @@ export async function contentRoute(request, env, url, path, admin, json) {
       return json({ ok: false, error: "bad_image" }, 400);
     }
     if (bytes.length > MAX_IMAGE_BYTES) return json({ ok: false, error: "too_large" }, 413);
-    const ext = isWebp(bytes) ? "webp" : isJpeg(bytes) ? "jpg" : null; // הדפדפן ממיר ל-WebP, ו-JPEG כגיבוי (ספארי ישן)
+    // הדפדפן ממיר ל-WebP, ו-JPEG כגיבוי (ספארי ישן). ללוגו PNG במקום JPEG, כדי לשמור על רקע שקוף
+    const ext = isWebp(bytes) ? "webp" : target.png ? (isPng(bytes) ? "png" : null) : isJpeg(bytes) ? "jpg" : null;
     if (!ext) return json({ ok: false, error: "bad_image_type" }, 415);
 
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
@@ -247,6 +252,12 @@ function validate(name, data, prev) {
       if (v && k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) errors.push("מייל: כתובת לא תקינה");
       out[k] = v;
     }
+    for (const k of LOGO_FIELDS) {
+      if (!(k in data)) continue;
+      const v = typeof data[k] === "string" ? data[k].trim() : "";
+      if (v && !LOGO_RE.test(v)) errors.push(`${k}: קובץ לוגו לא תקין`);
+      else out[k] = v;
+    }
     for (const k of ["name", "phone", "email"]) if (!out[k]) errors.push(`${k}: חובה`);
     return { errors, data: out };
   }
@@ -256,6 +267,9 @@ function validate(name, data, prev) {
 
 function isJpeg(b) {
   return b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+}
+function isPng(b) {
+  return b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
 }
 function isWebp(b) {
   return b.length > 12 &&
