@@ -128,12 +128,6 @@ export default function VolunteerForm({ whatsappChat, whatsappGroup }: { whatsap
           <p className="form-msg" role="status" aria-live="polite">
             {msg}
           </p>
-          <p className="alt">
-            <span {...e("alt_prefer")}>{t("alt_prefer")}</span>{" "}
-            <a href={whatsappGroup} target="_blank" rel="noopener" {...e("alt_link")}>
-              {t("alt_link")}
-            </a>
-          </p>
         </form>
       </div>
     </section>
