@@ -53,26 +53,32 @@
 .t1-about .t1-hero-lead { margin-top: 22px; max-width: 34ch; opacity: 0.9; }
 .t1-hero-pics { position: relative; aspect-ratio: 1.2; margin-block: 4% 0; }
 .t1-hero-box > * { min-width: 0; }
-/* הצורות לפי דף הבית: הסימן של הלוגו (public/home/mark-square.png) כמסכה */
+/* התמונה והאבנים: אותה קומפוזיציה כמו ההירו של דף הבית (תמונה בסימן הלוגו המסובב, אבן ורודה ואבן חול מעליה, ותמונה שנייה כחותמת בפינה) */
+.t1-hero-pics { position: relative; aspect-ratio: 1.32; margin-block: clamp(40px, 3.6vw, 60px); }
 .t1-blob, .t1-mk {
   -webkit-mask: url("/home/mark-square.png") center / 100% 100% no-repeat;
   mask: url("/home/mark-square.png") center / 100% 100% no-repeat;
 }
-.t1-blob { position: absolute; aspect-ratio: 752 / 856; background: var(--c); rotate: var(--rt); }
-.t1-blob.pink { --c: var(--pink); --rt: -33deg; width: 17%; inset-block-start: -6%; inset-inline-end: -3%; }
-.t1-blob.sand { --c: var(--sand); --rt: -124deg; width: 12%; inset-block-start: -5%; inset-inline-start: 30%; }
+.t1-blob { position: absolute; aspect-ratio: 752 / 856; background: var(--c); rotate: var(--rt); z-index: 2; }
+.t1-blob.pink { --c: var(--pink); --rt: -33deg; width: 20%; left: -6.1%; top: -14.8%; }
+.t1-blob.sand { --c: var(--sand); --rt: -124deg; width: 15%; left: 52.5%; top: -10.5%; }
 .t1-pic { position: absolute; }
 .t1-mk { position: absolute; inset: 0; display: block; }
 .t1-pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 /* תמונה ראשית לרוחב: הסימן מסובב ב-90 מעלות, כמו בדף הבית */
-.t1-pic.a { inset-block-start: 0; inset-inline-start: 0; width: 100%; aspect-ratio: 1.32; }
+.t1-pic.a { inset: 0; }
 .t1-pic.a .t1-mk { inset: auto; left: 50%; top: 50%; width: 75.76%; aspect-ratio: 1 / 1.32; translate: -50% -50%; rotate: 90deg; }
 .t1-about .t1-hero .t1-pic.a img { position: absolute; max-width: none; left: 50%; top: 50%; width: 132%; height: 75.76%; translate: -50% -50%; rotate: -90deg; object-position: 50% 40%; }
-/* תמונה משנית לגובה */
-.t1-pic.b { inset-block-end: -4%; inset-inline-end: -3%; width: 34%; aspect-ratio: 752 / 856; filter: drop-shadow(0 14px 24px rgba(0,0,0,.35)); }
-.t1-pic.b img { object-position: 60% 50%; }
+/* תמונה שנייה: חותמת בפינה, במקום שבו בדף הבית יושבת החותמת המסתובבת */
+.t1-pic.b { left: -4%; top: 58%; width: 31%; aspect-ratio: 752 / 856; z-index: 3; filter: drop-shadow(0 16px 26px rgba(0,0,0,.4)); }
+.t1-pic.b .t1-mk { inset: 0; }
+.t1-pic.b img { object-position: 60% 45%; }
 @media (min-width: 900px) {
-  .t1-hero-box { grid-template-columns: 1fr 1.05fr; }
+  .t1-hero-box { grid-template-columns: 1fr 1.2fr; padding-block: clamp(20px, 2.5vw, 40px); }
+}
+@media (max-width: 899px) {
+  .t1-hero-pics { order: -1; width: 96%; justify-self: center; margin-block: 8px 0; }
+  .t1-pic.b { width: 28%; top: 62%; left: -3%; }
 }
 
 /* ---------- מספרים ---------- */
@@ -102,9 +108,14 @@
 @media (min-width: 1040px) { .t1-grid { grid-template-columns: repeat(3, 1fr); } }
 
 .t1-member { background: var(--paper); border-radius: var(--r); padding: 28px 24px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.t1-avatar { position: relative; width: 148px; height: 148px; flex: none; }
-.t1-avatar::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px dashed var(--mint); }
-.t1-avatar img, .t1-avatar .t1-initial { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; display: block; }
+/* תמונת חבר/ה: בצורת הסימן של הלוגו, עם אבן בצבע המותג מאחור (כמו האבנים בהירו) */
+.t1-avatar { position: relative; width: 150px; aspect-ratio: 752 / 856; flex: none; }
+.t1-avatar::before { content: ""; position: absolute; width: 46%; aspect-ratio: 752 / 856; background: var(--stone-c, var(--pink)); rotate: var(--stone-r, -33deg); inset-block-start: -8%; inset-inline-end: -14%;
+  -webkit-mask: url("/home/mark-square.png") center / 100% 100% no-repeat; mask: url("/home/mark-square.png") center / 100% 100% no-repeat; }
+.t1-member:nth-child(3n+2) .t1-avatar::before { --stone-c: var(--sand); --stone-r: -124deg; inset-inline-end: auto; inset-inline-start: -14%; }
+.t1-member:nth-child(3n) .t1-avatar::before { --stone-c: var(--mint); --stone-r: 28deg; inset-block-start: auto; inset-block-end: -6%; }
+.t1-avatar img, .t1-avatar .t1-initial { position: relative; width: 100%; height: 100%; object-fit: cover; display: block;
+  -webkit-mask: url("/home/mark-square.png") center / 100% 100% no-repeat; mask: url("/home/mark-square.png") center / 100% 100% no-repeat; }
 .t1-initial { display: flex !important; align-items: center; justify-content: center; background: var(--mint); color: var(--night); font-family: var(--f-display); font-weight: 700; font-size: 3.4rem; }
 .t1-about .t1-member h3 { margin-top: 22px; font-size: 1.5rem; color: var(--night); }
 .t1-about .t1-role { margin-top: 10px; background: var(--pink); color: var(--paper); font-size: 0.85rem; font-weight: 600; padding: 3px 14px; border-radius: 999px; }
