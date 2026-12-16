@@ -6,7 +6,9 @@ export default function MemberCard({ member }: { member: Member }) {
     <article className="t1-member">
       <div className="t1-avatar">
         {member.photo ? (
-          <Image src={member.photo} alt={member.name} width={300} height={300} sizes="148px" />
+          <span className="t1-face" data-photo={member.photo.split("/").pop()?.replace(/\.\w+$/, "")}>
+            <Image src={member.photo} alt={member.name} width={300} height={300} sizes="300px" />
+          </span>
         ) : (
           <div className="t1-initial" aria-hidden>
             {member.name.charAt(0)}

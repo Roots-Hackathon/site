@@ -114,7 +114,13 @@
   -webkit-mask: url("/home/mark-square.png") center / 100% 100% no-repeat; mask: url("/home/mark-square.png") center / 100% 100% no-repeat; }
 .t1-member:nth-child(3n+2) .t1-avatar::before { --stone-c: var(--sand); --stone-r: -124deg; inset-inline-end: auto; inset-inline-start: -14%; }
 .t1-member:nth-child(3n) .t1-avatar::before { --stone-c: var(--mint); --stone-r: 28deg; inset-block-start: auto; inset-block-end: -6%; }
-.t1-avatar img, .t1-avatar .t1-initial { position: relative; width: 100%; height: 100%; object-fit: cover; display: block;
+/* המסכה על עטיפת התמונה, כדי שאפשר יהיה להגדיל ולמרכז את הפנים בתוכה */
+.t1-face { position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
+  -webkit-mask: url("/home/mark-square.png") center / 100% 100% no-repeat; mask: url("/home/mark-square.png") center / 100% 100% no-repeat; }
+.t1-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* פנים שלא במרכז התמונה: הגדלה והזזה לכל תמונה לפי שם הקובץ */
+.t1-face[data-photo="yifat"] img { object-position: 0 0; transform: translate(33.7%, 38.6%) scale(1.8); }
+.t1-avatar .t1-initial { position: relative; width: 100%; height: 100%; object-fit: cover; display: block;
   -webkit-mask: url("/home/mark-square.png") center / 100% 100% no-repeat; mask: url("/home/mark-square.png") center / 100% 100% no-repeat; }
 .t1-initial { display: flex !important; align-items: center; justify-content: center; background: var(--mint); color: var(--night); font-family: var(--f-display); font-weight: 700; font-size: 3.4rem; }
 .t1-about .t1-member h3 { margin-top: 22px; font-size: 1.5rem; color: var(--night); }
