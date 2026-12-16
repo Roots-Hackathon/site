@@ -228,3 +228,12 @@
 
 /* ישור קו עם דף הבית: מעל 1440 הרוחב גדל באותו יחס (--zl מהעיצוב המשותף) */
 @media (min-width:1441px){ .dn-wrap{ zoom: var(--zl, 1); } }
+
+
+/* ===== "איך זה עובד" באוויר: כרטיסים על רקע אבן בהיר בלי מסגרת, והקופסאות התחתונות בגובה התוכן ===== */
+.dn-steps .dn-steps-list{gap:24px}
+.dn-steps .dn-steps-list li{background:rgba(219,212,203,.35);border:0;padding:32px}
+.dn-steps .dn-join-more{gap:24px;margin-top:24px;align-items:start}
+.dn .dn-steps .dn-join-more > div{padding:26px 30px}
+.dn-steps .dn-join-more .share{background:none;border:1px solid var(--line)}
+.dn-steps .dn-join-more .give .dn-btn{margin-top:16px}
