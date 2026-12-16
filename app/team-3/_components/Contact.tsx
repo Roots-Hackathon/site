@@ -21,7 +21,15 @@ const styles = `
   animation:c-float 9s ease-in-out infinite alternate}
 .c-mark.m1{background:var(--pink);width:30%;inset-block-start:-9%;inset-inline-end:-7%;rotate:-34deg;z-index:2}
 .c-mark.m2{background:var(--sand);width:22%;inset-block-end:-10%;inset-inline-start:-6%;rotate:20deg;z-index:2;animation-delay:-3s}
-.c-mark.m3{background:var(--mint);width:13%;inset-block-end:14%;inset-inline-end:-2%;rotate:62deg;z-index:0;animation-delay:-6s}
+.c-mark.m3{background:var(--mint);width:13%;inset-block-end:14%;inset-inline-end:7%;rotate:62deg;z-index:0;animation-delay:-6s}
+/* התמונה בתוך הסימן של הלוגו (שוכב, כמו בהירו של דף הבית), גדולה כמו העמודה של הטקסט */
+.c-photo{aspect-ratio:1.32}
+.c-photo-mk{position:absolute;left:12.12%;top:-6.85%;width:75.76%;aspect-ratio:752/856;rotate:90deg;overflow:hidden;
+  -webkit-mask:url("/home/mark-square.png") center/100% 100% no-repeat;mask:url("/home/mark-square.png") center/100% 100% no-repeat}
+.c-photo-mk img{position:absolute;max-width:none;width:113.8%;height:87.9%;left:50%;top:50%;translate:-50% -50%;rotate:-90deg;object-fit:cover;object-position:50% 60%}
+@media (min-width:1024px){.c-photo-col{align-self:start;position:sticky;top:110px;margin-top:clamp(40px,6vw,96px)}}
+.c-mark.m1{width:17%;inset-block-start:0;inset-inline-end:7%}
+.c-mark.m2{width:15%;inset-block-end:2%;inset-inline-start:6%}
 @keyframes c-float{to{translate:0 -8px}}
 @media (prefers-reduced-motion:reduce){.c-mark{animation:none}}
 `;
@@ -67,7 +75,7 @@ export default function Contact() {
       <EditBridge />
 
       {/* פתיחה: טקסט ודרכי קשר מימין, תמונה עם הצורות משמאל */}
-      <section aria-labelledby="h-contact" className="wrap grid items-center gap-12 overflow-x-clip pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+      <section aria-labelledby="h-contact" className="wrap grid items-center gap-12 overflow-x-clip pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           {/* רווחים בפסקאות כ-padding: העיצוב המשותף מאפס margin של p */}
           <p className="pb-5 font-semibold text-[var(--forest)]" {...e("eyebrow")}>
@@ -111,21 +119,22 @@ export default function Contact() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[640px] px-4 py-6 lg:px-0">
+        <div className="c-photo-col relative mx-auto w-full px-4 py-6 lg:px-0">
           <span aria-hidden="true" className="c-mark m1" />
           <span aria-hidden="true" className="c-mark m2" />
           <span aria-hidden="true" className="c-mark m3" />
-          <figure className="relative z-[1] m-0 -rotate-2">
-            <Image
-              src="/team-3/contact.webp"
-              alt={t("hero_alt")}
-              {...e("hero_alt", "alt")}
-              width={1600}
-              height={1067}
-              sizes="(min-width: 1024px) 40vw, 92vw"
-              priority
-              className="h-auto w-full rounded-[28px] shadow-[0_24px_50px_-24px_rgba(17,54,40,.45)]"
-            />
+          <figure className="c-photo relative z-[1] m-0">
+            <span className="c-photo-mk">
+              <Image
+                src="/team-3/contact.webp"
+                alt={t("hero_alt")}
+                {...e("hero_alt", "alt")}
+                width={1600}
+                height={1067}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                priority
+              />
+            </span>
           </figure>
         </div>
       </section>
@@ -134,13 +143,13 @@ export default function Contact() {
       <VolunteerForm whatsappChat={site.whatsapp_chat} whatsappGroup={site.whatsapp_group} />
 
       {/* רשתות ועוד */}
-      <section aria-labelledby="h-follow" className="bg-[var(--night)] text-[var(--paper)]">
+      <section aria-labelledby="h-follow" className="bg-[var(--paper)] text-[var(--night)]">
         <div className="wrap flex flex-wrap items-center justify-between gap-8 py-14 md:py-20">
           <div>
             <h2 id="h-follow" className="text-[clamp(1.75rem,1.3rem+2vw,2.75rem)]" {...e("follow_title")}>
               {t("follow_title")}
             </h2>
-            <p className="max-w-[44ch] pt-4 opacity-85" {...e("follow_text")}>
+            <p className="max-w-[44ch] pt-4 text-[var(--ink-2)]" {...e("follow_text")}>
               {t("follow_text")}
             </p>
           </div>
@@ -149,7 +158,7 @@ export default function Contact() {
               href={site.facebook}
               target="_blank"
               rel="noopener"
-              className="rounded-full border border-[var(--paper)]/60 px-6 py-3 font-semibold no-underline transition hover:bg-[var(--paper)] hover:text-[var(--night)]"
+              className="rounded-full border border-[var(--night)]/35 px-6 py-3 font-semibold text-[var(--night)] no-underline transition hover:bg-[var(--night)] hover:text-[var(--paper)]"
               {...e("facebook")}
             >
               {t("facebook")}
@@ -158,12 +167,12 @@ export default function Contact() {
               href={site.instagram}
               target="_blank"
               rel="noopener"
-              className="rounded-full border border-[var(--paper)]/60 px-6 py-3 font-semibold no-underline transition hover:bg-[var(--paper)] hover:text-[var(--night)]"
+              className="rounded-full border border-[var(--night)]/35 px-6 py-3 font-semibold text-[var(--night)] no-underline transition hover:bg-[var(--night)] hover:text-[var(--paper)]"
               {...e("instagram")}
             >
               {t("instagram")}
             </a>
-            <a href="/donate" className="rounded-full bg-[var(--pink)] px-6 py-3 font-semibold text-[var(--paper)] no-underline transition hover:brightness-110" {...e("donate")}>
+            <a href="/donate" className="rounded-full bg-[var(--pink)] px-6 py-3 font-semibold !text-[var(--paper)] no-underline transition hover:brightness-110" {...e("donate")}>
               {t("donate")}
             </a>
           </div>
