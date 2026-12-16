@@ -15,7 +15,7 @@ const { t, e } = pageText("volunteer", data);
 // הצורות של השפה העיצובית: הסימן של הלוגו כמסכה על צבע, כמו בדף הבית
 const styles = `
 .contact-page{font-family:var(--f-text);font-size:1.1875rem;line-height:1.65}
-:root .contact-page :is(h1,h2,h3){font-family:var(--f-text);font-weight:600;line-height:1.1;text-wrap:balance}
+:root .contact-page :is(h1,h2,h3){font-family:var(--f-display);font-weight:700;line-height:1.1;text-wrap:balance}
 .c-mark{position:absolute;aspect-ratio:752/700;pointer-events:none;
   -webkit-mask:url("/team-3/mark.png") center/100% 100% no-repeat;mask:url("/team-3/mark.png") center/100% 100% no-repeat;
   animation:c-float 9s ease-in-out infinite alternate}
