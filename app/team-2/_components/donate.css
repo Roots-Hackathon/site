@@ -237,3 +237,20 @@
 .dn .dn-steps .dn-join-more > div{padding:26px 30px}
 .dn-steps .dn-join-more .share{background:none;border:1px solid var(--line)}
 .dn-steps .dn-join-more .give .dn-btn{margin-top:16px}
+
+/* ===== עמוד התודה: אבנים בצבעי המותג שמרחפות סביב הכותרת, ומרווח נדיב מהפוטר ===== */
+.dn-thanks{padding-block:clamp(24px,4vw,56px) clamp(96px,12vw,180px)}
+.dn-thanks .panel{position:relative;overflow:hidden;padding-block:clamp(72px,9vw,140px)}
+.dn-thanks .panel > *:not(.dn-blob){position:relative;z-index:1}
+.dn-thanks .dn-blob{z-index:0;animation:dn-float 8s ease-in-out infinite alternate}
+.dn-thanks .dn-blob.pink{width:clamp(90px,11vw,170px);left:auto;right:6%;top:12%}
+.dn-thanks .dn-blob.sand{width:clamp(70px,8vw,120px);left:7%;top:auto;bottom:12%;animation-delay:-3s}
+.dn-thanks .dn-blob.mint{--c:var(--mint);--rt:28deg;width:clamp(44px,4.5vw,70px);left:14%;top:14%;animation-delay:-5s}
+@keyframes dn-float{to{translate:0 -12px}}
+@media (max-width:700px){
+  .dn-thanks .panel{padding-block:120px 110px}
+  .dn-thanks .dn-blob.pink{width:72px;right:10%;top:22px}
+  .dn-thanks .dn-blob.mint{width:40px;left:14%;top:34px}
+  .dn-thanks .dn-blob.sand{width:58px;left:10%;bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){.dn-thanks .dn-blob{animation:none}}

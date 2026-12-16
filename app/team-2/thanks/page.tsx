@@ -24,6 +24,9 @@ export default function ThanksPage() {
       <EditBridge />
       <div className="dn-wrap">
         <div className="panel">
+          <span className="dn-blob pink" aria-hidden="true" />
+          <span className="dn-blob sand" aria-hidden="true" />
+          <span className="dn-blob mint" aria-hidden="true" />
           <h1>
             <span {...e("title")}>{t("title")}</span> <em {...e("title_accent")}>{t("title_accent")}</em>
           </h1>
