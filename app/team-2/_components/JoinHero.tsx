@@ -45,6 +45,9 @@ export default function JoinHero() {
           </div>
           <JoinForm />
           <figure className="photo">
+            <span className="dn-blob pink" aria-hidden="true" />
+            <span className="dn-blob sand" aria-hidden="true" />
+            <span className="dn-mk">
             <Image
               src={photo}
               alt={t("photo_alt")}
@@ -54,6 +57,7 @@ export default function JoinHero() {
               placeholder="blur"
               className="dn-join-photo"
             />
+            </span>
             <figcaption {...e("photo_credit")}>{t("photo_credit")}</figcaption>
           </figure>
         </div>

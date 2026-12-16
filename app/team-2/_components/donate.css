@@ -188,6 +188,22 @@
 .dn-join-more .give{background:var(--night);color:var(--paper)}
 .dn-join-more .give p{color:rgba(246,243,238,.82)}
 .dn-join-more .give .dn-btn{width:auto;display:inline-flex;margin-top:20px}
+/* ===== שפת המותג בעמוד ההצטרפות: התמונה בצורת סימן הלוגו עם אבנים, והמספרים בתוך אבנים (כמו בדף הבית) ===== */
+.dn-hero .photo:has(.dn-mk){aspect-ratio:1.32;border-radius:0;overflow:visible;margin-block:clamp(8px,2vw,24px) 0}
+.dn-mk{position:absolute;left:12.12%;top:-6.85%;width:75.76%;aspect-ratio:752/856;rotate:90deg;overflow:hidden;
+  -webkit-mask:url("/home/mark-square.png") center/100% 100% no-repeat;mask:url("/home/mark-square.png") center/100% 100% no-repeat}
+.dn-mk img{max-width:none!important;right:auto!important;bottom:auto!important;width:113.8%!important;height:87.9%!important;left:50%!important;top:50%!important;translate:-50% -50%;rotate:-90deg}
+.dn-blob{position:absolute;aspect-ratio:752/856;z-index:2;background:var(--c);rotate:var(--rt);pointer-events:none;
+  -webkit-mask:url("/home/mark-square.png") center/100% 100% no-repeat;mask:url("/home/mark-square.png") center/100% 100% no-repeat}
+.dn-blob.pink{--c:var(--pink);--rt:-33deg;width:17%;left:-4%;top:-10%}
+.dn-blob.sand{--c:var(--sand);--rt:-124deg;width:13%;left:70%;top:-11%}
+.dn-hero .photo:has(.dn-mk) figcaption{z-index:3;inset-block-end:5%;inset-inline-start:12%}
+.dn-steps-list .n{position:relative;width:58px;height:auto;aspect-ratio:752/856;border-radius:0;background:none;color:var(--paper);isolation:isolate}
+.dn-steps-list .n::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c,var(--pink));rotate:var(--rt,-33deg);
+  -webkit-mask:url("/home/mark-square.png") center/100% 100% no-repeat;mask:url("/home/mark-square.png") center/100% 100% no-repeat}
+.dn-steps-list li:nth-child(2) .n,.dn-steps-list li:nth-child(3) .n{color:var(--night)}
+.dn-steps-list li:nth-child(2) .n::before{--c:var(--sand);--rt:-124deg}
+.dn-steps-list li:nth-child(3) .n::before{--c:var(--mint);--rt:28deg}
 @media (min-width:768px){
   .dn-steps-list{grid-template-columns:repeat(3,1fr)}
   .dn-join-more{grid-template-columns:1.3fr 1fr}
