@@ -1,8 +1,7 @@
 // התבנית המשותפת לעמודי המערכת: 404 ושגיאה. שייך לצוות 4 (צוות גלריה ותקשורת).
-// כרטיס ירוק כמו ההירו בדף הבית: טקסט וכפתורים בצד אחד, ואיור של שובר ופרח בצד השני.
+// כרטיס ירוק כמו ההירו בדף הבית: טקסט וכפתורים בצד אחד, ואבנים בצבעי המותג בצד השני.
 // פרטי הקשר (וואטסאפ, טלפון) מגיעים מ-content/site.json, שהעמותה מעדכנת בדף הניהול.
 import type { ReactNode } from "react";
-import Image from "next/image";
 import "./system-pages.css";
 
 export type SystemPageProps = {
@@ -20,7 +19,7 @@ export type SystemPageProps = {
     external?: boolean;
     editKey?: string;
   }[];
-  art: "envelope" | "bouquet"; // 404 = מעטפה (הגעתם לכתובת לא נכונה), שגיאה = זר פרחים
+  art: "envelope" | "bouquet"; // 404 = אבן עם המספר בתוכה, שגיאה = אבן בלבד
   footnote?: ReactNode;
   // עריכה בפאנל הניהול (app/_shared/editable.ts). בלי זה העמוד מוצג כרגיל.
   edit?: (key: string) => Record<string, string>;
@@ -124,53 +123,12 @@ export default function SystemPage(p: SystemPageProps) {
         </div>
 
         <div className="sp-art" aria-hidden="true">
-          {p.art === "envelope" ? (
-            <>
-              <span className="sp-num">404</span>
-              <Image
-                className="sp-daisy"
-                src="/team-4/system/cut-daisy.webp"
-                alt=""
-                width={304}
-                height={468}
-              />
-              <Image
-                className="sp-env"
-                src="/team-4/system/cut-envelope.webp"
-                alt=""
-                width={760}
-                height={507}
-                priority
-              />
-              <Image
-                className="sp-leaf"
-                src="/team-4/system/cut-leaf.webp"
-                alt=""
-                width={256}
-                height={640}
-              />
-            </>
-          ) : (
-            <>
-              <span className="sp-blob sp-blob--pink" />
-              <span className="sp-blob sp-blob--sand" />
-              <Image
-                className="sp-bq"
-                src="/team-4/system/cut-bouquet.webp"
-                alt=""
-                width={700}
-                height={1050}
-                priority
-              />
-              <Image
-                className="sp-tulip"
-                src="/team-4/system/cut-tulip-pink.webp"
-                alt=""
-                width={252}
-                height={740}
-              />
-            </>
-          )}
+          {/* האבנים בצורת סימן הלוגו, כמו בדף הבית. ב-404 האפס הוא אבן ורודה */}
+          {/* אבן אחת גדולה בצורת סימן הלוגו. ב-404 המספר כתוב בתוכה */}
+          <span className="sp-badge">
+            <i className="sp-stone" />
+            {p.art === "envelope" && <span className="sp-num">404</span>}
+          </span>
         </div>
       </section>
     </main>
