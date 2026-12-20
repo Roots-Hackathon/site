@@ -15,12 +15,12 @@ migrations_dir = "migrations"
 
 [vars]
 # מאיזה אתרים מותר לשלוח טפסים (מופרד בפסיקים)
-ALLOWED_ORIGINS = "https://roots-hackathon.vercel.app,http://localhost:3000"
+ALLOWED_ORIGINS = "https://roots-hackathon.vercel.app,https://shorashim-site.shorashim.workers.dev,http://localhost:3000"
 # לאן מעבירים אחרי שליחה רגילה (בלי JavaScript)
 THANKS_URL = "https://roots-hackathon.vercel.app/thanks"
-# Cloudflare Access: הדומיין של הצוות וה-AUD של האפליקציה [חסר]
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+# Cloudflare Access: הדומיין של הצוות וה-AUD של האפליקציה (בחשבון של העמותה)
+ACCESS_TEAM_DOMAIN = "autumn-glitter-3757.cloudflareaccess.com"
+ACCESS_AUD = "ed0c739b3d8fd642bbb4ef43a6662e17aa244ca83bb6f530a64d21da840b60ac"
 # עריכת התוכן: הריפו שאליו נשמרים השינויים, והאתר (לתצוגה מקדימה של תמונות)
 GITHUB_REPO = "Roots-Hackathon/site"
 GITHUB_BRANCH = "main"
