@@ -45,3 +45,7 @@ next-env.d.ts
 
 # which team this computer belongs to (local only)
 .team
+
+# cloudflare (opennext)
+/.open-next/
+/.wrangler/

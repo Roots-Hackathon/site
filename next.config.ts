@@ -15,8 +15,9 @@ const nextConfig: NextConfig = {
       { source: "/gallery/:path*", destination: "/team-4/:path*" },
     ];
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // ב-Cloudflare (CLOUDFLARE_BUILD=1) שתי אלה כבויות: עוד לא נתמכות שם. ב-Vercel הן נשארות כמו שהיו.
+  cacheComponents: !process.env.CLOUDFLARE_BUILD,
+  partialPrefetching: !process.env.CLOUDFLARE_BUILD,
   turbopack: {
     rules: {
       "*.css": {

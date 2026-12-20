@@ -1,0 +1,22 @@
+// האתר ב-Cloudflare (עותק במקביל ל-Vercel). לא משפיע על Vercel.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shorashim-site",
+  "account_id": "7405665d3b8e603d053478259158d30c",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "shorashim-site"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  }
+}
