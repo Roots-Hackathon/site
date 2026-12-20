@@ -9,7 +9,8 @@ const PANEL_ORIGINS = [
   "http://127.0.0.1:8787",
   "http://localhost:8787",
   "http://127.0.0.1:8790",
-  "https://shorashim-leads.shorashim.workers.dev", // הפאנל באוויר, בחשבון של העמותה. עוברים לדומיין? מוסיפים כאן
+  "https://shorashim-leads.shorashim.workers.dev", // הפאנל באוויר, בחשבון של העמותה
+  "https://shorashim-site.shorashim.workers.dev", // הפאנל בכתובת האתר/admin. עוברים לדומיין? מוסיפים כאן
 ];
 
 const P = "shorashim-edit:";

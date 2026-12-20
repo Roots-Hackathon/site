@@ -24,7 +24,7 @@ ACCESS_AUD = "ed0c739b3d8fd642bbb4ef43a6662e17aa244ca83bb6f530a64d21da840b60ac"
 # עריכת התוכן: הריפו שאליו נשמרים השינויים, והאתר (לתצוגה מקדימה של תמונות)
 GITHUB_REPO = "Roots-Hackathon/site"
 GITHUB_BRANCH = "main"
-SITE_URL = "https://roots-hackathon.vercel.app"
+SITE_URL = "https://shorashim-site.shorashim.workers.dev"
 
 # סודות (לא בקובץ הזה! מגדירים עם wrangler secret put):
 #   IP_SALT           מחרוזת אקראית לגיבוב כתובות IP
