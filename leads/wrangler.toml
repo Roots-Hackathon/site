@@ -3,12 +3,14 @@
 
 name = "shorashim-leads"
 main = "src/index.js"
+# החשבון של העמותה ב-Cloudflare
+account_id = "7405665d3b8e603d053478259158d30c"
 compatibility_date = "2026-12-01"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "shorashim-leads"
-database_id = "460db189-8618-4eef-9211-94a57b0553c7"
+database_id = "6067444f-80a7-43b3-bf0c-f0287f24d97e"
 migrations_dir = "migrations"
 
 [vars]
